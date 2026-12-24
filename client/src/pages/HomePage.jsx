@@ -33,37 +33,58 @@ const HERO_SLIDES = [
 export default function HomePage() {
   const { settings, isAdmin } = useSite();
   const [selectedSlug, setSelectedSlug] = useState(SERVICE_DIVISIONS[0].slug);
+  const heroSlidesImages = [
+    ...(Array.isArray(settings.images.heroBannerUrls) ? settings.images.heroBannerUrls : []),
+    ...(settings.images.heroBannerUrl &&
+    !(settings.images.heroBannerUrls || []).includes(settings.images.heroBannerUrl)
+      ? [settings.images.heroBannerUrl]
+      : []),
+  ].filter(Boolean);
+
+  const slideCount = Math.max(HERO_SLIDES.length, heroSlidesImages.length);
   const [heroIndex, setHeroIndex] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+      setHeroIndex((prev) => (prev + 1) % slideCount);
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, [slideCount]);
 
-  const currentHero = HERO_SLIDES[heroIndex];
+  const currentHero = HERO_SLIDES[heroIndex % HERO_SLIDES.length];
+  const currentHeroImage =
+    heroSlidesImages.length > 0 ? heroSlidesImages[heroIndex % heroSlidesImages.length] : '';
   const selectedDivision =
     SERVICE_DIVISIONS.find((d) => d.slug === selectedSlug) || SERVICE_DIVISIONS[0];
 
-  const heroBannerUrl = settings.images.heroBannerUrl;
   const divisionImageUrl = settings.images.divisionImages?.[selectedDivision.slug];
   const lifeImageUrl = settings.images.lifeAtKrodaImageUrl;
 
   return (
     <div>
-      {/* 01 - Main Banner with Text Slider */}
-      <section
-        className="bg-[var(--kroda-navy)] text-white relative bg-cover bg-center transition-colors"
-        style={heroBannerUrl ? { backgroundImage: `linear-gradient(rgba(11,37,69,0.78), rgba(11,37,69,0.82)), url(${heroBannerUrl})` } : undefined}
-      >
-        <div className="kroda-container pt-24 pb-16 sm:pt-36 sm:pb-20 flex flex-col items-start gap-5">
+      {/* 01 - Main Banner with Auto-Sliding Images & Text */}
+      <section className="bg-[var(--kroda-navy)] text-white relative overflow-hidden transition-colors">
+        {heroSlidesImages.map((imgUrl, idx) => {
+          const isCurrent = idx === heroIndex % heroSlidesImages.length;
+          return (
+            <div
+              key={`${imgUrl}-${idx}`}
+              className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
+                isCurrent ? 'opacity-100' : 'opacity-0'
+              }`}
+              style={{
+                backgroundImage: `linear-gradient(rgba(11,37,69,0.72), rgba(11,37,69,0.82)), url(${imgUrl})`,
+              }}
+            />
+          );
+        })}
+        <div className="kroda-container relative z-10 pt-24 pb-16 sm:pt-36 sm:pb-20 flex flex-col items-start gap-5">
           {isAdmin && (
             <Link
               to="/admin?tab=images"
               className="inline-flex items-center gap-1.5 bg-[var(--kroda-orange)] text-[#0b2545] text-[12px] font-medium px-3 py-1.5 rounded-[4px]"
             >
-              <Pencil className="w-3.5 h-3.5" /> Edit Hero Image
+              <Pencil className="w-3.5 h-3.5" /> Edit Hero Slides ({heroSlidesImages.length})
             </Link>
           )}
           <div key={heroIndex} className="animate-slide-up flex flex-col gap-4 max-w-3xl">
@@ -88,10 +109,10 @@ export default function HomePage() {
               Request a Quote
             </Link>
           </div>
-          <div className="flex items-center gap-2 pt-3" aria-label="Hero text slider controls">
-            {HERO_SLIDES.map((slide, idx) => (
+          <div className="flex items-center gap-2 pt-3" aria-label="Hero slider controls">
+            {Array.from({ length: slideCount }).map((_, idx) => (
               <button
-                key={slide.headline}
+                key={idx}
                 type="button"
                 onClick={() => setHeroIndex(idx)}
                 aria-label={`Hero slide ${idx + 1}`}

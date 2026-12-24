@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ShieldAlert, MapPin, Lock, WifiOff, RefreshCw, CheckCircle2 } from 'lucide-react';
+import { ShieldAlert, MapPin, Lock, WifiOff, RefreshCw, CheckCircle2, Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import { useSite } from '../context/SiteContext';
 
 const WORKFLOW_STEPS = [
   'Client Portal Access & Login',
@@ -24,6 +25,9 @@ const ANTI_FRAUD_FEATURES = [
 ];
 
 export function TechnologyPage() {
+  const { settings, isAdmin } = useSite();
+  const techImage = settings.images.technologyImageUrl;
+
   return (
     <div>
       <PageBanner
@@ -32,7 +36,37 @@ export function TechnologyPage() {
         subtitle="In-house Android verification apps, client visibility portals, and customizable CRM systems."
       />
       <section className="bg-white">
-        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="kroda-container pt-12 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-64 relative overflow-hidden flex items-end p-3">
+            {techImage && (
+              <img src={techImage} alt="Kroda Verification App & Technology" className="absolute inset-0 w-full h-full object-cover" />
+            )}
+            <div className="relative z-10 flex items-center justify-between w-full">
+              <span className="text-[12px] font-medium bg-white/90 text-[#0b2545] px-2.5 py-1">
+                Android App &amp; Client Portal
+              </span>
+              {isAdmin && (
+                <Link
+                  to="/admin?tab=images"
+                  className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-1 rounded-[4px]"
+                >
+                  <Pencil className="w-3 h-3" /> Edit Image
+                </Link>
+              )}
+            </div>
+          </div>
+          <div className="lg:col-span-7 flex flex-col gap-3">
+            <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">
+              Built In-House for Transparency
+            </h2>
+            <p className="text-[16px] text-[#222] leading-relaxed">
+              Our proprietary Android verification platform, real-time client visibility portals,
+              and customizable CRM eliminate external development dependencies and enforce strict
+              GPS, timestamp, and anti-spoofing controls.
+            </p>
+          </div>
+        </div>
+        <div className="kroda-container pb-12 pt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
             <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
               Android Verification Platform

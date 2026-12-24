@@ -10,6 +10,11 @@ const careerApplicationSchema = new mongoose.Schema(
     experienceYears: { type: String, trim: true, default: '' },
     portfolioOrResumeLink: { type: String, trim: true, default: '' },
     notes: { type: String, trim: true, default: '' },
+    status: {
+      type: String,
+      enum: ['new', 'pending', 'working', 'solved'],
+      default: 'new',
+    },
   },
   { timestamps: true }
 );

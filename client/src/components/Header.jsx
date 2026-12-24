@@ -284,11 +284,28 @@ export default function Header() {
 
               {/* Right Column: Promo Card (matching Figma 1:245) */}
               <div className="col-span-4 flex flex-col gap-3">
-                <div className="bg-[#c9d8ea] h-[200px] p-5 flex flex-col justify-between border border-[#cbd5e1]">
-                  <span className="text-[13px] font-medium text-[#0b2545] uppercase tracking-wider">
-                    {activeDivision.code} — Division Overview
-                  </span>
-                  <p className="font-heading text-[22px] font-medium text-[#0b2545] leading-snug">
+                <div className="bg-[#c9d8ea] h-[200px] p-5 flex flex-col justify-between border border-[#cbd5e1] relative overflow-hidden">
+                  {settings.images.divisionImages?.[activeDivision.slug] && (
+                    <img
+                      src={settings.images.divisionImages[activeDivision.slug]}
+                      alt={activeDivision.title}
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  )}
+                  <div className="relative z-10 flex items-center justify-between gap-2">
+                    <span className="text-[12px] font-medium text-[#0b2545] bg-white/90 px-2.5 py-0.5 uppercase tracking-wider">
+                      {activeDivision.code} — Division
+                    </span>
+                    {isAdmin && (
+                      <Link
+                        to="/admin?tab=images"
+                        className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-0.5 rounded-[4px]"
+                      >
+                        <Pencil className="w-3 h-3" /> Edit
+                      </Link>
+                    )}
+                  </div>
+                  <p className="relative z-10 font-heading text-[20px] font-medium text-[#0b2545] bg-white/90 px-3 py-1.5 leading-snug">
                     {activeDivision.title}
                   </p>
                 </div>

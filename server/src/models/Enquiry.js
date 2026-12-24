@@ -17,6 +17,11 @@ const enquirySchema = new mongoose.Schema(
     monthlyVolume: { type: String, trim: true, default: '' },
     message: { type: String, required: true, trim: true },
     consent: { type: Boolean, default: true },
+    status: {
+      type: String,
+      enum: ['new', 'pending', 'working', 'solved'],
+      default: 'new',
+    },
   },
   { timestamps: true }
 );

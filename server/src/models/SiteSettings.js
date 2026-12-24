@@ -22,9 +22,16 @@ const siteSettingsSchema = new mongoose.Schema(
     images: {
       logoUrl: { type: String, default: '/kroda-logo.png' },
       heroBannerUrl: { type: String, default: '' },
+      heroBannerUrls: { type: [String], default: [] },
       aboutImageUrl: { type: String, default: '' },
       lifeAtKrodaImageUrl: { type: String, default: '' },
+      technologyImageUrl: { type: String, default: '' },
       divisionImages: {
+        type: Map,
+        of: String,
+        default: {},
+      },
+      industryImages: {
         type: Map,
         of: String,
         default: {},

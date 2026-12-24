@@ -30,9 +30,12 @@ const DEFAULT_SETTINGS = {
   images: {
     logoUrl: '/kroda-logo.png',
     heroBannerUrl: '',
+    heroBannerUrls: [],
     aboutImageUrl: '',
     lifeAtKrodaImageUrl: '',
+    technologyImageUrl: '',
     divisionImages: {},
+    industryImages: {},
   },
   theme: {
     navy: '#0b2545',
@@ -71,6 +74,10 @@ function normalizeSettings(doc) {
     plain.images?.divisionImages instanceof Map
       ? Object.fromEntries(plain.images.divisionImages)
       : plain.images?.divisionImages || {};
+  const industryImages =
+    plain.images?.industryImages instanceof Map
+      ? Object.fromEntries(plain.images.industryImages)
+      : plain.images?.industryImages || {};
 
   return {
     contact: {
@@ -84,7 +91,14 @@ function normalizeSettings(doc) {
     images: {
       ...DEFAULT_SETTINGS.images,
       ...(plain.images || {}),
-      divisionImages,
+      divisionImages: {
+        ...DEFAULT_SETTINGS.images.divisionImages,
+        ...divisionImages,
+      },
+      industryImages: {
+        ...DEFAULT_SETTINGS.images.industryImages,
+        ...industryImages,
+      },
     },
     theme: {
       ...DEFAULT_SETTINGS.theme,
@@ -162,12 +176,20 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
           doc.images?.divisionImages instanceof Map
             ? Object.fromEntries(doc.images.divisionImages)
             : doc.images?.divisionImages || {};
+        const currentIndImages =
+          doc.images?.industryImages instanceof Map
+            ? Object.fromEntries(doc.images.industryImages)
+            : doc.images?.industryImages || {};
         doc.images = {
           ...doc.images.toObject(),
           ...images,
           divisionImages: {
             ...currentDivImages,
             ...(images.divisionImages || {}),
+          },
+          industryImages: {
+            ...currentIndImages,
+            ...(images.industryImages || {}),
           },
         };
       }
@@ -198,6 +220,10 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
         divisionImages: {
           ...memoryStore.siteSettings.images.divisionImages,
           ...(images.divisionImages || {}),
+        },
+        industryImages: {
+          ...memoryStore.siteSettings.images.industryImages,
+          ...(images.industryImages || {}),
         },
       };
     }
@@ -255,10 +281,10 @@ router.get('/admin/submissions', requireAdmin, async (_req, res) => {
   try {
     if (isDbConnected()) {
       const [enquiries, applications, fraudReports, grievances] = await Promise.all([
-        Enquiry.find().sort({ createdAt: -1 }).limit(50),
-        CareerApplication.find().sort({ createdAt: -1 }).limit(50),
-        FraudReport.find().sort({ createdAt: -1 }).limit(50),
-        Grievance.find().sort({ createdAt: -1 }).limit(50),
+        Enquiry.find().sort({ createdAt: -1 }).limit(100),
+        CareerApplication.find().sort({ createdAt: -1 }).limit(100),
+        FraudReport.find().sort({ createdAt: -1 }).limit(100),
+        Grievance.find().sort({ createdAt: -1 }).limit(100),
       ]);
       return res.json({ success: true, enquiries, applications, fraudReports, grievances });
     }
@@ -271,6 +297,53 @@ router.get('/admin/submissions', requireAdmin, async (_req, res) => {
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: 'Failed to load submissions', error: error.message });
+  }
+});
+
+const SUBMISSION_MODELS = {
+  enquiries: { model: Enquiry, key: 'enquiries' },
+  applications: { model: CareerApplication, key: 'applications' },
+  fraudReports: { model: FraudReport, key: 'fraudReports' },
+  grievances: { model: Grievance, key: 'grievances' },
+};
+
+const ALLOWED_STATUSES = new Set(['new', 'pending', 'working', 'solved']);
+
+// Admin Update Submission Status
+router.patch('/admin/submissions/:type/:id/status', requireAdmin, async (req, res) => {
+  try {
+    const { type, id } = req.params;
+    const { status } = req.body || {};
+
+    if (!SUBMISSION_MODELS[type]) {
+      return res.status(400).json({ success: false, message: 'Invalid submission type.' });
+    }
+    if (!ALLOWED_STATUSES.has(status)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid status. Allowed: new, pending, working, solved.',
+      });
+    }
+
+    const { model, key } = SUBMISSION_MODELS[type];
+
+    if (isDbConnected()) {
+      const updated = await model.findByIdAndUpdate(id, { status }, { new: true });
+      if (!updated) {
+        return res.status(404).json({ success: false, message: 'Submission not found.' });
+      }
+      return res.json({ success: true, item: updated });
+    }
+
+    const list = memoryStore[key];
+    const target = list.find((entry) => entry._id === id);
+    if (!target) {
+      return res.status(404).json({ success: false, message: 'Submission not found.' });
+    }
+    target.status = status;
+    return res.json({ success: true, item: target });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to update status', error: error.message });
   }
 });
 
@@ -328,6 +401,7 @@ router.post('/careers/apply', async (req, res) => {
       experienceYears,
       portfolioOrResumeLink,
       notes,
+      status: 'new',
       createdAt: new Date().toISOString(),
     };
     memoryStore.applications.push(record);
@@ -383,6 +457,7 @@ router.post('/enquiries', async (req, res) => {
       monthlyVolume,
       message,
       consent: Boolean(consent),
+      status: 'new',
       createdAt: new Date().toISOString(),
     };
     memoryStore.enquiries.push(record);
@@ -430,6 +505,7 @@ router.post('/fraud-reports', async (req, res) => {
       visitDate,
       executiveNameOrId,
       description,
+      status: 'new',
       createdAt: new Date().toISOString(),
     };
     memoryStore.fraudReports.push(record);
@@ -475,6 +551,7 @@ router.post('/grievances', async (req, res) => {
       category,
       referenceNumber,
       details,
+      status: 'new',
       createdAt: new Date().toISOString(),
     };
     memoryStore.grievances.push(record);

@@ -9,6 +9,11 @@ const fraudReportSchema = new mongoose.Schema(
     visitDate: { type: String, trim: true, default: '' },
     executiveNameOrId: { type: String, trim: true, default: '' },
     description: { type: String, required: true, trim: true },
+    status: {
+      type: String,
+      enum: ['new', 'pending', 'working', 'solved'],
+      default: 'new',
+    },
   },
   { timestamps: true }
 );

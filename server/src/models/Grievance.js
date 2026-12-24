@@ -8,6 +8,11 @@ const grievanceSchema = new mongoose.Schema(
     category: { type: String, required: true, trim: true },
     referenceNumber: { type: String, trim: true, default: '' },
     details: { type: String, required: true, trim: true },
+    status: {
+      type: String,
+      enum: ['new', 'pending', 'working', 'solved'],
+      default: 'new',
+    },
   },
   { timestamps: true }
 );

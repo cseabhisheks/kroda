@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Lock, LogOut, Image as ImageIcon, Phone, Inbox, Upload, Save } from 'lucide-react';
+import { Lock, LogOut, Image as ImageIcon, Phone, Inbox, Upload, Save, Trash2, Plus } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import { useSite } from '../context/SiteContext';
-import { SERVICE_DIVISIONS } from '../data/krodaData';
+import { SERVICE_DIVISIONS, INDUSTRIES } from '../data/krodaData';
 
 export default function AdminPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -37,10 +37,14 @@ export default function AdminPage() {
   const [imageForm, setImageForm] = useState({
     logoUrl: '',
     heroBannerUrl: '',
+    heroBannerUrls: [],
     aboutImageUrl: '',
     lifeAtKrodaImageUrl: '',
+    technologyImageUrl: '',
     divisionImages: {},
+    industryImages: {},
   });
+  const [newHeroUrl, setNewHeroUrl] = useState('');
 
   const [saveMessage, setSaveMessage] = useState({ type: '', text: '' });
   const [saving, setSaving] = useState(false);
@@ -52,6 +56,9 @@ export default function AdminPage() {
     fraudReports: [],
     grievances: [],
   });
+  const [subCategory, setSubCategory] = useState('all');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [updatingStatusId, setUpdatingStatusId] = useState('');
 
   useEffect(() => {
     setContactForm({
@@ -67,9 +74,14 @@ export default function AdminPage() {
     setImageForm({
       logoUrl: settings.images.logoUrl || '/kroda-logo.png',
       heroBannerUrl: settings.images.heroBannerUrl || '',
+      heroBannerUrls: Array.isArray(settings.images.heroBannerUrls)
+        ? settings.images.heroBannerUrls
+        : [],
       aboutImageUrl: settings.images.aboutImageUrl || '',
       lifeAtKrodaImageUrl: settings.images.lifeAtKrodaImageUrl || '',
+      technologyImageUrl: settings.images.technologyImageUrl || '',
       divisionImages: settings.images.divisionImages || {},
+      industryImages: settings.images.industryImages || {},
     });
   }, [settings]);
 
@@ -89,7 +101,7 @@ export default function AdminPage() {
             });
           }
         })
-        .catch(() => {});
+        .catch(() => { });
     }
   }, [isAdmin, activeTab, adminToken]);
 
@@ -145,16 +157,21 @@ export default function AdminPage() {
     }
   }
 
-  async function handleFileUpload(file, fieldKey, isDivision = false) {
+  async function handleFileUpload(file, fieldKey, group = 'root') {
     if (!file) return;
     setUploadingKey(fieldKey);
     setSaveMessage({ type: '', text: '' });
     try {
       const url = await uploadImageFile(file);
-      if (isDivision) {
+      if (group === 'division') {
         setImageForm((prev) => ({
           ...prev,
           divisionImages: { ...prev.divisionImages, [fieldKey]: url },
+        }));
+      } else if (group === 'industry') {
+        setImageForm((prev) => ({
+          ...prev,
+          industryImages: { ...prev.industryImages, [fieldKey]: url },
         }));
       } else {
         setImageForm((prev) => ({ ...prev, [fieldKey]: url }));
@@ -168,6 +185,76 @@ export default function AdminPage() {
     } finally {
       setUploadingKey('');
     }
+  }
+
+  async function handleStatusChange(type, id, nextStatus) {
+    setUpdatingStatusId(id);
+    setSaveMessage({ type: '', text: '' });
+    try {
+      const res = await fetch(`/api/admin/submissions/${type}/${id}/status`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-token': adminToken,
+        },
+        body: JSON.stringify({ status: nextStatus }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to update status');
+      setSubmissions((prev) => ({
+        ...prev,
+        [type]: prev[type].map((item) =>
+          item._id === id ? { ...item, status: nextStatus } : item
+        ),
+      }));
+    } catch (err) {
+      setSaveMessage({ type: 'error', text: err.message });
+    } finally {
+      setUpdatingStatusId('');
+    }
+  }
+
+  async function handleMultiHeroUpload(fileList) {
+    const files = Array.from(fileList || []);
+    if (files.length === 0) return;
+    setUploadingKey('heroBannerUrls');
+    setSaveMessage({ type: '', text: '' });
+    try {
+      const uploadedUrls = [];
+      for (const file of files) {
+        const url = await uploadImageFile(file);
+        uploadedUrls.push(url);
+      }
+      setImageForm((prev) => ({
+        ...prev,
+        heroBannerUrls: [...(prev.heroBannerUrls || []), ...uploadedUrls],
+      }));
+      setSaveMessage({
+        type: 'success',
+        text: `${uploadedUrls.length} hero slide(s) uploaded. Click "Save All Images" to publish.`,
+      });
+    } catch (err) {
+      setSaveMessage({ type: 'error', text: err.message });
+    } finally {
+      setUploadingKey('');
+    }
+  }
+
+  function handleAddHeroUrl() {
+    const trimmed = newHeroUrl.trim();
+    if (!trimmed) return;
+    setImageForm((prev) => ({
+      ...prev,
+      heroBannerUrls: [...(prev.heroBannerUrls || []), trimmed],
+    }));
+    setNewHeroUrl('');
+  }
+
+  function handleRemoveHeroSlide(indexToRemove) {
+    setImageForm((prev) => ({
+      ...prev,
+      heroBannerUrls: (prev.heroBannerUrls || []).filter((_, i) => i !== indexToRemove),
+    }));
   }
 
   if (!isAdmin) {
@@ -239,11 +326,10 @@ export default function AdminPage() {
                   setSaveMessage({ type: '', text: '' });
                   setSearchParams({ tab: 'contact' });
                 }}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 text-[14px] rounded-[4px] border cursor-pointer ${
-                  activeTab === 'contact'
-                    ? 'bg-[#0b2545] text-white border-[#0b2545]'
-                    : 'bg-white text-[#0b2545] border-[#cbd5e1]'
-                }`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 text-[14px] rounded-[4px] border cursor-pointer ${activeTab === 'contact'
+                  ? 'bg-[#0b2545] text-white border-[#0b2545]'
+                  : 'bg-white text-[#0b2545] border-[#cbd5e1]'
+                  }`}
               >
                 <Phone className="w-4 h-4" /> Edit Contact Details
               </button>
@@ -253,11 +339,10 @@ export default function AdminPage() {
                   setSaveMessage({ type: '', text: '' });
                   setSearchParams({ tab: 'images' });
                 }}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 text-[14px] rounded-[4px] border cursor-pointer ${
-                  activeTab === 'images'
-                    ? 'bg-[#0b2545] text-white border-[#0b2545]'
-                    : 'bg-white text-[#0b2545] border-[#cbd5e1]'
-                }`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 text-[14px] rounded-[4px] border cursor-pointer ${activeTab === 'images'
+                  ? 'bg-[#0b2545] text-white border-[#0b2545]'
+                  : 'bg-white text-[#0b2545] border-[#cbd5e1]'
+                  }`}
               >
                 <ImageIcon className="w-4 h-4" /> Edit Website Images
               </button>
@@ -267,11 +352,10 @@ export default function AdminPage() {
                   setSaveMessage({ type: '', text: '' });
                   setSearchParams({ tab: 'submissions' });
                 }}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 text-[14px] rounded-[4px] border cursor-pointer ${
-                  activeTab === 'submissions'
-                    ? 'bg-[#0b2545] text-white border-[#0b2545]'
-                    : 'bg-white text-[#0b2545] border-[#cbd5e1]'
-                }`}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 text-[14px] rounded-[4px] border cursor-pointer ${activeTab === 'submissions'
+                  ? 'bg-[#0b2545] text-white border-[#0b2545]'
+                  : 'bg-white text-[#0b2545] border-[#cbd5e1]'
+                  }`}
               >
                 <Inbox className="w-4 h-4" /> View Submissions
               </button>
@@ -293,11 +377,10 @@ export default function AdminPage() {
 
           {saveMessage.text && (
             <div
-              className={`p-3.5 text-[14px] border ${
-                saveMessage.type === 'success'
-                  ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                  : 'bg-red-50 border-red-300 text-red-900'
-              }`}
+              className={`p-3.5 text-[14px] border ${saveMessage.type === 'success'
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                : 'bg-red-50 border-red-300 text-red-900'
+                }`}
             >
               {saveMessage.text}
             </div>
@@ -416,12 +499,84 @@ export default function AdminPage() {
                 </button>
               </div>
 
+              {/* Multi-Image Hero Slider Section */}
+              <div className="border border-[#cbd5e1] p-5 bg-[#f2f5f9] flex flex-col gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="font-heading text-[17px] font-medium text-[#0b2545]">
+                      Home Hero Banner Slides (Auto-Sliding Carousel)
+                    </p>
+                    <p className="text-[13px] text-[#64748b]">
+                      Upload multiple images or add URLs. They will automatically slide in the Home Hero section.
+                    </p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-[13px] bg-[#1b75bc] hover:bg-[#145d96] text-white px-4 py-2 rounded-[4px] cursor-pointer">
+                    <Upload className="w-4 h-4" />
+                    <span>
+                      {uploadingKey === 'heroBannerUrls' ? 'Uploading...' : 'Upload Hero Pictures (Multiple)'}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="hidden"
+                      onChange={(e) => handleMultiHeroUpload(e.target.files)}
+                    />
+                  </label>
+                </div>
+
+                <div className="flex gap-2">
+                  {/* <input
+                    type="text"
+                    value={newHeroUrl}
+                    onChange={(e) => setNewHeroUrl(e.target.value)}
+                    placeholder="Or paste an image URL (https://... or /uploads/...)"
+                    className="flex-1 border border-[#cbd5e1] bg-white px-3 py-2 text-[14px]"
+                  /> */}
+                  {/* <button
+                    type="button"
+                    onClick={handleAddHeroUrl}
+                    className="inline-flex items-center gap-1.5 bg-white border border-[#cbd5e1] hover:border-[#1b75bc] text-[#0b2545] px-4 py-2 text-[14px] rounded-[4px] cursor-pointer"
+                  >
+                    <Plus className="w-4 h-4" /> Add Slide
+                  </button> */}
+                </div>
+
+                {(imageForm.heroBannerUrls || []).length === 0 ? (
+                  <p className="text-[13px] text-[#64748b] italic">
+                    No hero slides added yet. Upload one or more pictures above.
+                  </p>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {(imageForm.heroBannerUrls || []).map((url, idx) => (
+                      <div key={`${url}-${idx}`} className="bg-white border border-[#cbd5e1] p-3 flex flex-col gap-2">
+                        <img
+                          src={url}
+                          alt={`Hero Slide ${idx + 1}`}
+                          className="h-32 w-full object-cover border border-[#cbd5e1]"
+                        />
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[12px] font-medium text-[#0b2545]">Slide #{idx + 1}</span>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveHeroSlide(idx)}
+                            className="inline-flex items-center gap-1 text-[12px] text-red-700 hover:underline cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" /> Remove
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {[
                   { key: 'logoUrl', label: 'Website Logo (Header & Footer)' },
-                  { key: 'heroBannerUrl', label: 'Home Hero Banner Background' },
                   { key: 'aboutImageUrl', label: 'About Us — Company Overview Photo' },
                   { key: 'lifeAtKrodaImageUrl', label: 'Home — Life at Kroda Team Photo' },
+                  { key: 'technologyImageUrl', label: 'Technology & Verification Platform Photo' },
                 ].map((slot) => (
                   <div key={slot.key} className="border border-[#cbd5e1] p-4 flex flex-col gap-3 bg-[#f2f5f9]">
                     <p className="font-heading text-[16px] font-medium text-[#0b2545]">{slot.label}</p>
@@ -446,7 +601,7 @@ export default function AdminPage() {
                         type="file"
                         accept="image/*"
                         className="hidden"
-                        onChange={(e) => handleFileUpload(e.target.files?.[0], slot.key, false)}
+                        onChange={(e) => handleFileUpload(e.target.files?.[0], slot.key, 'root')}
                       />
                     </label>
                   </div>
@@ -491,7 +646,54 @@ export default function AdminPage() {
                             type="file"
                             accept="image/*"
                             className="hidden"
-                            onChange={(e) => handleFileUpload(e.target.files?.[0], div.slug, true)}
+                            onChange={(e) => handleFileUpload(e.target.files?.[0], div.slug, 'division')}
+                          />
+                        </label>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="border-t border-[#cbd5e1] pt-6">
+                <h3 className="font-heading text-[18px] font-medium text-[#0b2545] mb-4">
+                  Industries We Serve Images (06)
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {INDUSTRIES.map((ind) => {
+                    const currentUrl = imageForm.industryImages?.[ind.id] || '';
+                    return (
+                      <div key={ind.id} className="border border-[#cbd5e1] p-4 flex flex-col gap-2.5">
+                        <p className="font-heading text-[15px] font-medium text-[#0b2545]">
+                          {ind.title}
+                        </p>
+                        {currentUrl && (
+                          <img
+                            src={currentUrl}
+                            alt={ind.title}
+                            className="h-28 w-full object-cover border border-[#cbd5e1]"
+                          />
+                        )}
+                        <input
+                          type="text"
+                          value={currentUrl}
+                          onChange={(e) =>
+                            setImageForm((prev) => ({
+                              ...prev,
+                              industryImages: { ...prev.industryImages, [ind.id]: e.target.value },
+                            }))
+                          }
+                          placeholder="Paste image URL or upload below"
+                          className="w-full border border-[#cbd5e1] px-3 py-2 text-[14px]"
+                        />
+                        <label className="inline-flex items-center gap-2 text-[13px] bg-[#f2f5f9] border border-[#cbd5e1] hover:border-[#1b75bc] px-3 py-1.5 w-fit cursor-pointer">
+                          <Upload className="w-4 h-4 text-[#1b75bc]" />
+                          <span>{uploadingKey === ind.id ? 'Uploading...' : 'Upload Image'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) => handleFileUpload(e.target.files?.[0], ind.id, 'industry')}
                           />
                         </label>
                       </div>
@@ -505,47 +707,212 @@ export default function AdminPage() {
           {/* Tab 3: Submissions */}
           {activeTab === 'submissions' && (
             <div className="flex flex-col gap-6">
+              {/* Summary Cards (click to filter) */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div className="border border-[#cbd5e1] p-4">
-                  <p className="font-heading text-[22px] text-[#0b2545]">{submissions.enquiries.length}</p>
-                  <p className="text-[14px] text-[#64748b]">Enquiries &amp; Quotes</p>
+                {[
+                  { key: 'enquiries', label: 'Enquiries & Quotes', count: submissions.enquiries.length },
+                  { key: 'applications', label: 'Career Applications', count: submissions.applications.length },
+                  { key: 'fraudReports', label: 'Fraud Reports', count: submissions.fraudReports.length },
+                  { key: 'grievances', label: 'Grievances', count: submissions.grievances.length },
+                ].map((card) => (
+                  <button
+                    key={card.key}
+                    type="button"
+                    onClick={() => setSubCategory(subCategory === card.key ? 'all' : card.key)}
+                    className={`text-left border p-4 transition-colors cursor-pointer ${subCategory === card.key
+                      ? 'border-[#1b75bc] bg-[#f2f5f9]'
+                      : 'border-[#cbd5e1] hover:border-[#1b75bc]'
+                      }`}
+                  >
+                    <p className="font-heading text-[24px] font-medium text-[#0b2545]">{card.count}</p>
+                    <p className="text-[14px] text-[#64748b]">{card.label}</p>
+                  </button>
+                ))}
+              </div>
+
+              {/* Filter Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-4 border border-[#cbd5e1] p-4 bg-[#f2f5f9]">
+                <div className="flex flex-wrap items-center gap-2">
+                  {[
+                    { id: 'all', label: 'All Types' },
+                    { id: 'enquiries', label: 'Enquiries & Quotes' },
+                    { id: 'applications', label: 'Career Applications' },
+                    { id: 'fraudReports', label: 'Fraud Reports' },
+                    { id: 'grievances', label: 'Grievances' },
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setSubCategory(tab.id)}
+                      className={`px-3 py-1.5 text-[13px] rounded-[4px] border cursor-pointer ${subCategory === tab.id
+                        ? 'bg-[#0b2545] text-white border-[#0b2545]'
+                        : 'bg-white text-[#222] border-[#cbd5e1]'
+                        }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
                 </div>
-                <div className="border border-[#cbd5e1] p-4">
-                  <p className="font-heading text-[22px] text-[#0b2545]">{submissions.applications.length}</p>
-                  <p className="text-[14px] text-[#64748b]">Career Applications</p>
-                </div>
-                <div className="border border-[#cbd5e1] p-4">
-                  <p className="font-heading text-[22px] text-[#0b2545]">{submissions.fraudReports.length}</p>
-                  <p className="text-[14px] text-[#64748b]">Fraud Reports</p>
-                </div>
-                <div className="border border-[#cbd5e1] p-4">
-                  <p className="font-heading text-[22px] text-[#0b2545]">{submissions.grievances.length}</p>
-                  <p className="text-[14px] text-[#64748b]">Grievances</p>
+
+                <div className="flex items-center gap-2">
+                  <span className="text-[13px] font-medium text-[#0b2545]">Status:</span>
+                  <select
+                    value={statusFilter}
+                    onChange={(e) => setStatusFilter(e.target.value)}
+                    className="border border-[#cbd5e1] bg-white px-3 py-1.5 text-[13px] rounded-[4px]"
+                  >
+                    <option value="all">All Statuses</option>
+                    <option value="new">New</option>
+                    <option value="pending">Pending</option>
+                    <option value="working">Working</option>
+                    <option value="solved">Solved</option>
+                  </select>
                 </div>
               </div>
 
-              <div className="border border-[#cbd5e1] p-5">
-                <h3 className="font-heading text-[18px] font-medium text-[#0b2545] mb-3">
-                  Recent Business Enquiries &amp; Quote Requests
-                </h3>
-                {submissions.enquiries.length === 0 ? (
-                  <p className="text-[14px] text-[#64748b]">No enquiries submitted yet.</p>
-                ) : (
-                  <div className="divide-y divide-[#cbd5e1]">
-                    {submissions.enquiries.map((item) => (
-                      <div key={item._id} className="py-3 text-[14px]">
-                        <p className="font-medium text-[#0b2545]">
-                          {item.name} ({item.company || 'Individual'}) — {item.serviceDivision}
+              {/* Sections */}
+              {[
+                {
+                  type: 'enquiries',
+                  title: 'Enquiries & Quotes',
+                  items: submissions.enquiries,
+                  renderDetails: (item) => (
+                    <>
+                      <p className="font-medium text-[#0b2545]">
+                        {item.name} ({item.company || 'Individual'}) —{' '}
+                        <span className="text-[#1b75bc]">{item.serviceDivision}</span>
+                        {item.subService ? ` / ${item.subService}` : ''}
+                      </p>
+                      <p className="text-[13px] text-[#64748b]">
+                        {item.email} • {item.phone}
+                        {item.cityOrStates ? ` • ${item.cityOrStates}` : ''}
+                        {item.monthlyVolume ? ` • Vol: ${item.monthlyVolume}` : ''}
+                      </p>
+                      <p className="text-[14px] text-[#222] mt-1">{item.message}</p>
+                    </>
+                  ),
+                },
+                {
+                  type: 'applications',
+                  title: 'Career Applications',
+                  items: submissions.applications,
+                  renderDetails: (item) => (
+                    <>
+                      <p className="font-medium text-[#0b2545]">
+                        {item.fullName} — <span className="text-[#1b75bc]">{item.roleApplied}</span>
+                      </p>
+                      <p className="text-[13px] text-[#64748b]">
+                        {item.email} • {item.phone} • {item.city}
+                        {item.experienceYears ? ` • Exp: ${item.experienceYears}` : ''}
+                      </p>
+                      {item.portfolioOrResumeLink && (
+                        <p className="text-[13px] text-[#1b75bc] mt-1 break-all">
+                          Resume: {item.portfolioOrResumeLink}
                         </p>
-                        <p className="text-[#64748b]">
-                          {item.email} • {item.phone}
-                        </p>
-                        <p className="text-[#222] mt-1">{item.message}</p>
+                      )}
+                      {item.notes && <p className="text-[14px] text-[#222] mt-1">{item.notes}</p>}
+                    </>
+                  ),
+                },
+                {
+                  type: 'fraudReports',
+                  title: 'Fraud Reports',
+                  items: submissions.fraudReports,
+                  renderDetails: (item) => (
+                    <>
+                      <p className="font-medium text-[#0b2545]">
+                        {item.reporterName} — <span className="text-[#1b75bc]">{item.cityOrPinCode}</span>
+                      </p>
+                      <p className="text-[13px] text-[#64748b]">
+                        {item.phone}
+                        {item.email ? ` • ${item.email}` : ''}
+                        {item.executiveNameOrId ? ` • Exec: ${item.executiveNameOrId}` : ''}
+                        {item.visitDate ? ` • Visit: ${item.visitDate}` : ''}
+                      </p>
+                      <p className="text-[14px] text-[#222] mt-1">{item.description}</p>
+                    </>
+                  ),
+                },
+                {
+                  type: 'grievances',
+                  title: 'Grievances',
+                  items: submissions.grievances,
+                  renderDetails: (item) => (
+                    <>
+                      <p className="font-medium text-[#0b2545]">
+                        {item.name} — <span className="text-[#1b75bc]">{item.category}</span>
+                      </p>
+                      <p className="text-[13px] text-[#64748b]">
+                        {item.email} • {item.phone}
+                        {item.referenceNumber ? ` • Ref: ${item.referenceNumber}` : ''}
+                      </p>
+                      <p className="text-[14px] text-[#222] mt-1">{item.details}</p>
+                    </>
+                  ),
+                },
+              ]
+                .filter((section) => subCategory === 'all' || subCategory === section.type)
+                .map((section) => {
+                  const filteredItems = section.items.filter(
+                    (it) => statusFilter === 'all' || (it.status || 'new') === statusFilter
+                  );
+                  return (
+                    <div key={section.type} className="border border-[#cbd5e1] p-5">
+                      <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3 mb-3">
+                        <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">
+                          {section.title} ({filteredItems.length})
+                        </h3>
                       </div>
-                    ))}
-                  </div>
-                )}
-              </div>
+
+                      {filteredItems.length === 0 ? (
+                        <p className="text-[14px] text-[#64748b]">No records matching this filter.</p>
+                      ) : (
+                        <div className="divide-y divide-[#cbd5e1]">
+                          {filteredItems.map((item) => {
+                            const st = item.status || 'new';
+                            const badgeClasses =
+                              st === 'solved'
+                                ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+                                : st === 'working'
+                                  ? 'bg-sky-100 text-sky-800 border-sky-300'
+                                  : st === 'pending'
+                                    ? 'bg-amber-100 text-amber-800 border-amber-300'
+                                    : 'bg-slate-100 text-slate-800 border-slate-300';
+                            return (
+                              <div
+                                key={item._id}
+                                className="py-3.5 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
+                              >
+                                <div className="flex-1">{section.renderDetails(item)}</div>
+                                <div className="flex items-center gap-2 shrink-0">
+                                  <span
+                                    className={`text-[12px] font-medium uppercase px-2.5 py-1 border rounded-[4px] ${badgeClasses}`}
+                                  >
+                                    {st}
+                                  </span>
+                                  <select
+                                    value={st}
+                                    disabled={updatingStatusId === item._id}
+                                    onChange={(e) =>
+                                      handleStatusChange(section.type, item._id, e.target.value)
+                                    }
+                                    aria-label={`Change status for ${item._id}`}
+                                    className="border border-[#cbd5e1] bg-white px-2.5 py-1 text-[13px] rounded-[4px] cursor-pointer"
+                                  >
+                                    <option value="new">New</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="working">Working</option>
+                                    <option value="solved">Solved</option>
+                                  </select>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
             </div>
           )}
         </div>

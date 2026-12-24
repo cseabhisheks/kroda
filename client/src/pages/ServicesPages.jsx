@@ -1,9 +1,12 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import { SERVICE_DIVISIONS, APPROACH_STEPS } from '../data/krodaData';
+import { useSite } from '../context/SiteContext';
 
 export function AllServicesPage() {
+  const { settings, isAdmin } = useSite();
+
   return (
     <div>
       <PageBanner
@@ -13,39 +16,57 @@ export function AllServicesPage() {
       />
       <section className="bg-white">
         <div className="kroda-container py-12 flex flex-col gap-8">
-          {SERVICE_DIVISIONS.map((div) => (
-            <div key={div.slug} className="border border-[#cbd5e1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-5 flex flex-col gap-3">
-                <span className="text-[13px] font-medium text-[#1b75bc] uppercase tracking-wider">
-                  {div.code}
-                </span>
-                <h2 className="font-heading text-[24px] font-medium text-[#0b2545]">
-                  {div.title}
-                </h2>
-                <p className="text-[15px] text-[#222] leading-relaxed">{div.summary}</p>
-                <div className="pt-2">
-                  <Link
-                    to={`/services/${div.slug}`}
-                    className="inline-flex items-center gap-2 bg-[#1b75bc] hover:bg-[#145d96] text-white text-[14px] px-5 py-2.5 rounded-[4px]"
-                  >
-                    Explore {div.title} <ArrowRight className="w-4 h-4" />
-                  </Link>
+          {SERVICE_DIVISIONS.map((div) => {
+            const imgUrl = settings.images.divisionImages?.[div.slug];
+            return (
+              <div key={div.slug} className="border border-[#cbd5e1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="lg:col-span-5 flex flex-col gap-3">
+                  <div className="bg-[#c9d8ea] border border-[#cbd5e1] h-44 relative overflow-hidden flex items-end p-3">
+                    {imgUrl && (
+                      <img src={imgUrl} alt={div.title} className="absolute inset-0 w-full h-full object-cover" />
+                    )}
+                    <div className="relative z-10 flex items-center justify-between w-full">
+                      <span className="text-[12px] font-medium bg-white/90 text-[#1b75bc] px-2.5 py-0.5 uppercase tracking-wider">
+                        {div.code}
+                      </span>
+                      {isAdmin && (
+                        <Link
+                          to="/admin?tab=images"
+                          className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-1 rounded-[4px]"
+                        >
+                          <Pencil className="w-3 h-3" /> Edit Image
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                  <h2 className="font-heading text-[24px] font-medium text-[#0b2545]">
+                    {div.title}
+                  </h2>
+                  <p className="text-[15px] text-[#222] leading-relaxed">{div.summary}</p>
+                  <div className="pt-2">
+                    <Link
+                      to={`/services/${div.slug}`}
+                      className="inline-flex items-center gap-2 bg-[#1b75bc] hover:bg-[#145d96] text-white text-[14px] px-5 py-2.5 rounded-[4px]"
+                    >
+                      Explore {div.title} <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
+                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 content-start">
+                  {div.subServices.map((sub) => (
+                    <Link
+                      key={sub.slug}
+                      to={`/services/${div.slug}/${sub.slug}`}
+                      className="border border-[#cbd5e1] hover:border-[#1b75bc] p-3.5 bg-[#f2f5f9] hover:bg-white transition-colors flex items-center justify-between gap-2"
+                    >
+                      <span className="text-[15px] font-medium text-[#0b2545]">{sub.title}</span>
+                      <ArrowRight className="w-4 h-4 text-[#1b75bc] shrink-0" />
+                    </Link>
+                  ))}
                 </div>
               </div>
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {div.subServices.map((sub) => (
-                  <Link
-                    key={sub.slug}
-                    to={`/services/${div.slug}/${sub.slug}`}
-                    className="border border-[#cbd5e1] hover:border-[#1b75bc] p-3.5 bg-[#f2f5f9] hover:bg-white transition-colors flex items-center justify-between gap-2"
-                  >
-                    <span className="text-[15px] font-medium text-[#0b2545]">{sub.title}</span>
-                    <ArrowRight className="w-4 h-4 text-[#1b75bc] shrink-0" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>
@@ -54,6 +75,7 @@ export function AllServicesPage() {
 
 export function ServiceDivisionPage() {
   const { divisionSlug } = useParams();
+  const { settings, isAdmin } = useSite();
   const division = SERVICE_DIVISIONS.find((d) => d.slug === divisionSlug);
 
   if (!division) {
@@ -80,8 +102,30 @@ export function ServiceDivisionPage() {
 
       {/* Overview */}
       <section className="bg-white">
-        <div className="kroda-container py-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-8 flex flex-col gap-4">
+        <div className="kroda-container py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-4 bg-[#c9d8ea] border border-[#cbd5e1] h-64 relative overflow-hidden flex items-end p-3">
+            {settings.images.divisionImages?.[division.slug] && (
+              <img
+                src={settings.images.divisionImages[division.slug]}
+                alt={division.title}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            )}
+            <div className="relative z-10 flex items-center justify-between w-full">
+              <span className="text-[12px] font-medium bg-white/90 text-[#0b2545] px-2.5 py-1">
+                {division.photoLabel}
+              </span>
+              {isAdmin && (
+                <Link
+                  to="/admin?tab=images"
+                  className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-1 rounded-[4px]"
+                >
+                  <Pencil className="w-3 h-3" /> Edit Image
+                </Link>
+              )}
+            </div>
+          </div>
+          <div className="lg:col-span-4 flex flex-col gap-4">
             <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">Overview</h2>
             <p className="text-[17px] text-[#222] leading-relaxed">{division.overview}</p>
           </div>

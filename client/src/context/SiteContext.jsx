@@ -14,9 +14,12 @@ const DEFAULT_SETTINGS = {
   images: {
     logoUrl: '/kroda-logo.png',
     heroBannerUrl: '',
+    heroBannerUrls: [],
     aboutImageUrl: '',
     lifeAtKrodaImageUrl: '',
+    technologyImageUrl: '',
     divisionImages: {},
+    industryImages: {},
   },
   theme: {
     navy: '#0b2545',
