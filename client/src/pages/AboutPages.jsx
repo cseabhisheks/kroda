@@ -1,0 +1,293 @@
+import { Link } from 'react-router-dom';
+import PageBanner from '../components/PageBanner';
+import {
+  COMPANY_INFO,
+  CORE_VALUES,
+  WHY_CHOOSE_US,
+  APPROACH_STEPS,
+  LEADERSHIP,
+  NETWORK_STATS,
+  HOME_STATS,
+} from '../data/krodaData';
+
+export function AboutOverviewPage() {
+  return (
+    <div>
+      <PageBanner
+        breadcrumbs={[{ label: 'About Us' }]}
+        title="About Kroda"
+        subtitle="Company Overview — Outsourcing, BPO, KPO, Verification and 3PL Logistics across India."
+      />
+
+      <section className="bg-white">
+        <div className="kroda-container py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[290px] p-6 flex flex-col justify-between">
+              <span className="text-[15px] text-[#0b2545] font-medium">Photo: Corporate Offices</span>
+              <div className="text-[14px] text-[#0b2545]">
+                <p className="font-semibold">{COMPANY_INFO.name}</p>
+                <p>CIN: {COMPANY_INFO.cin}</p>
+              </div>
+            </div>
+            <div className="lg:col-span-7 flex flex-col gap-3">
+              <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
+                Company overview
+              </h2>
+              <div className="border-t border-[#cbd5e1] py-3 text-[16px] text-[#222]">
+                Outsourcing, BPO, KPO and 3PL logistics services
+              </div>
+              <div className="border-t border-[#cbd5e1] py-3 text-[16px] text-[#222]">
+                Strategic advice and hands-on execution
+              </div>
+              <div className="border-t border-[#cbd5e1] py-3 text-[16px] text-[#222]">
+                Tailored services and technology solutions
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white">
+        <div className="kroda-container pb-12 flex flex-col gap-4">
+          <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">What we do</h2>
+          <p className="text-[17px] text-[#222] leading-relaxed max-w-4xl">
+            We offer a comprehensive suite of services designed around the needs of each client,
+            driving growth, operational excellence and profitability. As a trusted partner we provide
+            both strategic advice and hands-on execution, so businesses can focus on what they do best.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+            {HOME_STATS.map((s) => (
+              <div key={s.label} className="border border-[#cbd5e1] p-4">
+                <p className="font-heading text-[20px] font-medium text-[#0b2545]">{s.value}</p>
+                <p className="text-[15px] text-[#222]">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f2f5f9]">
+        <div className="kroda-container py-12">
+          <h2 className="font-heading text-[24px] font-medium text-[#0b2545] mb-6">
+            Explore more about Kroda
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[
+              { title: '03 – Our Mission & Vision', to: '/our-mission' },
+              { title: '04 – Our Values', to: '/our-values' },
+              { title: '07 – Why Choose Us', to: '/why-choose-us' },
+              { title: '08 – Our Approach', to: '/our-approach' },
+              { title: 'Leadership Team', to: '/about/leadership' },
+              { title: 'Pan-India Network', to: '/about/network' },
+            ].map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 font-heading text-[17px] text-[#0b2545] transition-colors"
+              >
+                {item.title} →
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function MissionPage() {
+  return (
+    <div>
+      <PageBanner
+        breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Our Mission' }]}
+        title="Our Mission & Vision"
+        subtitle="Building trusted, technology-led operational partnerships across India."
+      />
+      <section className="bg-white">
+        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="border border-[#cbd5e1] p-8 flex flex-col gap-3">
+            <span className="text-[13px] font-medium uppercase tracking-wider text-[#1b75bc]">
+              Our Mission
+            </span>
+            <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
+              Empowering enterprises through reliable execution
+            </h2>
+            <p className="text-[16px] text-[#222] leading-relaxed">
+              To deliver accurate, compliant, and cost-efficient outsourcing, verification, contact
+              centre, and 3PL logistics services—enabling banks, NBFCs, and enterprises to scale
+              with confidence across every Indian pin code.
+            </p>
+          </div>
+          <div className="border border-[#cbd5e1] p-8 flex flex-col gap-3 bg-[#f2f5f9]">
+            <span className="text-[13px] font-medium uppercase tracking-wider text-[#f7941d]">
+              Our Vision
+            </span>
+            <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
+              India’s most trusted one-stop operational partner
+            </h2>
+            <p className="text-[16px] text-[#222] leading-relaxed">
+              To set the industry benchmark for transparency, anti-fraud technology, and human
+              reliability across BPO, KPO, field operations, and supply-chain management—growing
+              together with our clients and people.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function ValuesPage() {
+  return (
+    <div>
+      <PageBanner
+        breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Our Values' }]}
+        title="Our Core Values"
+        subtitle="The principles that guide every field visit, call, audit, and delivery."
+      />
+      <section className="bg-white">
+        <div className="kroda-container py-12">
+          <div className="divide-y divide-[#cbd5e1] border-t border-b border-[#cbd5e1]">
+            {CORE_VALUES.map((val, idx) => (
+              <div key={val.title} className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+                <div className="md:col-span-4 flex items-center gap-3">
+                  <span className="font-heading text-[18px] text-[#f7941d] font-medium">
+                    0{idx + 1}
+                  </span>
+                  <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">
+                    {val.title}
+                  </h2>
+                </div>
+                <p className="md:col-span-8 text-[16px] text-[#222] leading-relaxed">
+                  {val.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function WhyChooseUsPage() {
+  return (
+    <div>
+      <PageBanner
+        breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Why Choose Us' }]}
+        title="Why Choose Us"
+        subtitle="Our strengths across people, process, technology, and national reach."
+      />
+      <section className="bg-white">
+        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {WHY_CHOOSE_US.map((item) => (
+            <div key={item.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-2">
+              <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">{item.title}</h2>
+              <p className="text-[15px] text-[#222] leading-relaxed">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function ApproachPage() {
+  return (
+    <div>
+      <PageBanner
+        breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Our Approach' }]}
+        title="Our Approach"
+        subtitle="A structured four-stage working process from consultation to continuous optimization."
+      />
+      <section className="bg-white">
+        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {APPROACH_STEPS.map((s) => (
+            <div key={s.step} className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
+              <span className="font-heading text-[28px] font-medium text-[#f7941d]">{s.step}</span>
+              <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">{s.title}</h2>
+              <p className="text-[15px] text-[#222] leading-relaxed">{s.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function LeadershipPage() {
+  return (
+    <div>
+      <PageBanner
+        breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Leadership' }]}
+        title="Leadership Team"
+        subtitle="Experienced leadership driving Kroda Infotech’s operations, finance, people, and technology."
+      />
+      <section className="bg-white">
+        <div className="kroda-container py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {LEADERSHIP.map((person) => (
+            <div key={person.name} className="border border-[#cbd5e1] p-6 flex flex-col gap-2">
+              <div className="bg-[#c9d8ea] h-40 mb-2 flex items-end p-4 border border-[#cbd5e1]">
+                <span className="text-[13px] font-medium text-[#0b2545]">{person.role}</span>
+              </div>
+              <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">{person.name}</h2>
+              <p className="text-[14px] text-[#1b75bc] font-medium">{person.role}</p>
+              <p className="text-[15px] text-[#222] leading-relaxed">{person.focus}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function NetworkPage() {
+  return (
+    <div>
+      <PageBanner
+        breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Pan-India Network' }]}
+        title="Pan-India Network"
+        subtitle="29 states of operation, 13 warehousing states, 8,000+ pin codes, and 300+ contact centre seats."
+      />
+      <section className="bg-[#0b2545] text-white">
+        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+          {NETWORK_STATS.map((stat) => (
+            <div key={stat.label} className="bg-white border border-[#cbd5e1] p-5">
+              <p className="font-heading text-[24px] font-medium text-[#0b2545]">{stat.value}</p>
+              <p className="text-[15px] text-[#222]">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section className="bg-white">
+        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="border border-[#cbd5e1] p-6">
+            <h2 className="font-heading text-[22px] font-medium text-[#0b2545] mb-3">
+              Corporate &amp; Operations Hubs
+            </h2>
+            <p className="text-[15px] text-[#222] mb-2">
+              <strong>Registered Office:</strong> {COMPANY_INFO.registeredOffice}
+            </p>
+            <p className="text-[15px] text-[#222] mb-2">
+              <strong>Administration Office:</strong> {COMPANY_INFO.adminOffice}
+            </p>
+            <p className="text-[15px] text-[#222]">
+              <strong>Records &amp; Archival Hub:</strong> 20,000 sq. ft. facility in Bhiwandi, Maharashtra (1,25,000 box capacity).
+            </p>
+          </div>
+          <div className="border border-[#cbd5e1] p-6 bg-[#f2f5f9]">
+            <h2 className="font-heading text-[22px] font-medium text-[#0b2545] mb-3">
+              National Reach Highlights
+            </h2>
+            <ul className="text-[15px] text-[#222] flex flex-col gap-2">
+              <li>• 2,500+ Feet-on-Street (FOS) field verification executives</li>
+              <li>• 8,000+ serviceable pin codes across metro, tier-2, and tier-3 towns</li>
+              <li>• 2,00,000 sq. ft. of 3PL warehousing across 13 Indian states</li>
+              <li>• Multi-location contact centres with 300+ seats</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

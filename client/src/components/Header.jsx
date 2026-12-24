@@ -1,0 +1,321 @@
+import { useState, useRef, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ChevronDown, Menu, X, Phone } from 'lucide-react';
+import { SERVICE_DIVISIONS, COMPANY_INFO } from '../data/krodaData';
+
+export default function Header() {
+  const location = useLocation();
+  const [openMenu, setOpenMenu] = useState(null); // 'services' | 'about' | null
+  const [activeDivisionSlug, setActiveDivisionSlug] = useState(SERVICE_DIVISIONS[0].slug);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef(null);
+
+  const activeDivision =
+    SERVICE_DIVISIONS.find((d) => d.slug === activeDivisionSlug) || SERVICE_DIVISIONS[0];
+
+  useEffect(() => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    }
+    function handleClickOutside(e) {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setOpenMenu(null);
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, []);
+
+  const isActive = (prefix) =>
+    prefix === '/' ? location.pathname === '/' : location.pathname.startsWith(prefix);
+
+  return (
+    <header ref={headerRef} className="sticky top-0 z-50 bg-white border-b border-[#cbd5e1]">
+      {/* Utility Bar */}
+      <div className="bg-[#0b2545] text-white text-[13px]">
+        <div className="kroda-container flex items-center justify-end gap-8 py-2.5">
+          <Link to="/technology/verification-platform" className="hover:text-[#f7941d] transition-colors">
+            Client login
+          </Link>
+          <Link to="/report-fraud" className="hover:text-[#f7941d] transition-colors">
+            Report fraud
+          </Link>
+          <Link to="/contact" className="hover:text-[#f7941d] transition-colors">
+            Contact
+          </Link>
+        </div>
+      </div>
+
+      {/* Main Navigation Bar */}
+      <div className="bg-white">
+        <div className="kroda-container flex items-center justify-between gap-6 py-3.5">
+          <Link
+            to="/"
+            className="font-heading text-[20px] sm:text-[22px] font-semibold tracking-tight text-[#1b75bc] shrink-0"
+          >
+            {COMPANY_INFO.shortName}
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setOpenMenu(openMenu === 'about' ? null : 'about')}
+                className={`font-heading text-[15px] font-medium flex items-center gap-1 transition-colors cursor-pointer ${
+                  isActive('/about') ||
+                  isActive('/our-mission') ||
+                  isActive('/our-values') ||
+                  isActive('/why-choose-us') ||
+                  isActive('/our-approach')
+                    ? 'text-[#f7941d]'
+                    : 'text-[#0b2545] hover:text-[#1b75bc]'
+                }`}
+              >
+                About Us <ChevronDown className="w-4 h-4" />
+              </button>
+
+              {openMenu === 'about' && (
+                <div className="absolute left-0 top-full mt-4 w-72 bg-white border border-[#cbd5e1] shadow-lg p-4 z-50">
+                  <div className="flex flex-col divide-y divide-[#cbd5e1]">
+                    <Link to="/about" className="py-2.5 text-[15px] text-[#222] hover:text-[#1b75bc]">
+                      Company Overview
+                    </Link>
+                    <Link to="/our-mission" className="py-2.5 text-[15px] text-[#222] hover:text-[#1b75bc]">
+                      Our Mission &amp; Vision
+                    </Link>
+                    <Link to="/our-values" className="py-2.5 text-[15px] text-[#222] hover:text-[#1b75bc]">
+                      Our Values
+                    </Link>
+                    <Link to="/why-choose-us" className="py-2.5 text-[15px] text-[#222] hover:text-[#1b75bc]">
+                      Why Choose Us
+                    </Link>
+                    <Link to="/our-approach" className="py-2.5 text-[15px] text-[#222] hover:text-[#1b75bc]">
+                      Our Approach
+                    </Link>
+                    <Link to="/about/leadership" className="py-2.5 text-[15px] text-[#222] hover:text-[#1b75bc]">
+                      Leadership Team
+                    </Link>
+                    <Link to="/about/network" className="py-2.5 text-[15px] text-[#222] hover:text-[#1b75bc]">
+                      Pan-India Network
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setOpenMenu(openMenu === 'services' ? null : 'services')}
+              className={`font-heading text-[15px] font-medium flex items-center gap-1 transition-colors cursor-pointer ${
+                isActive('/services') || isActive('/our-services') || isActive('/businesses')
+                  ? 'text-[#f7941d]'
+                  : 'text-[#0b2545] hover:text-[#1b75bc]'
+              }`}
+            >
+              Services <ChevronDown className="w-4 h-4" />
+            </button>
+
+            <Link
+              to="/industries"
+              className={`font-heading text-[15px] font-medium transition-colors ${
+                isActive('/industries') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+              }`}
+            >
+              Industries
+            </Link>
+
+            <Link
+              to="/technology"
+              className={`font-heading text-[15px] font-medium transition-colors ${
+                isActive('/technology') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+              }`}
+            >
+              Technology
+            </Link>
+
+            <Link
+              to="/clients"
+              className={`font-heading text-[15px] font-medium transition-colors ${
+                isActive('/clients') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+              }`}
+            >
+              Our Clients
+            </Link>
+
+            <Link
+              to="/careers"
+              className={`font-heading text-[15px] font-medium transition-colors ${
+                isActive('/careers') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+              }`}
+            >
+              Careers
+            </Link>
+
+            <Link
+              to="/request-a-quote"
+              className="bg-[#1b75bc] hover:bg-[#145d96] text-white text-[15px] px-5 py-3 rounded-[4px] transition-colors shrink-0"
+            >
+              Request a Quote
+            </Link>
+          </nav>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle navigation menu"
+            className="lg:hidden p-2 text-[#0b2545] border border-[#cbd5e1] rounded-[4px]"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Desktop Services Mega Menu (matching Figma 1:201) */}
+      {openMenu === 'services' && (
+        <div className="hidden lg:block bg-white border-t border-[#cbd5e1] shadow-xl">
+          <div className="kroda-container py-10">
+            <div className="grid grid-cols-12 gap-10 items-start">
+              {/* Left Column: 8 Service Divisions (13.1 - 13.8) */}
+              <div className="col-span-4 flex flex-col">
+                <div className="flex items-center justify-between pb-3 border-b border-[#cbd5e1]">
+                  <span className="font-heading text-[13px] uppercase tracking-wider text-[#64748b]">
+                    Service Divisions
+                  </span>
+                  <Link
+                    to="/our-services"
+                    className="text-[13px] text-[#1b75bc] hover:underline font-medium"
+                  >
+                    View all services →
+                  </Link>
+                </div>
+                {SERVICE_DIVISIONS.map((div) => {
+                  const selected = div.slug === activeDivision.slug;
+                  return (
+                    <button
+                      key={div.slug}
+                      type="button"
+                      onMouseEnter={() => setActiveDivisionSlug(div.slug)}
+                      onClick={() => setActiveDivisionSlug(div.slug)}
+                      className={`text-left py-2.5 border-b border-[#cbd5e1] text-[15px] flex items-center justify-between transition-colors cursor-pointer ${
+                        selected ? 'text-[#1b75bc] font-semibold' : 'text-[#222] hover:text-[#1b75bc]'
+                      }`}
+                    >
+                      <span>{div.title}</span>
+                      <span className="text-[12px] text-[#64748b]">{div.code}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Middle Column: Sub-services of hovered/selected division */}
+              <div className="col-span-4 flex flex-col">
+                <div className="pb-3 border-b border-[#cbd5e1]">
+                  <span className="font-heading text-[13px] uppercase tracking-wider text-[#64748b]">
+                    {activeDivision.title}
+                  </span>
+                </div>
+                {activeDivision.subServices.map((sub) => (
+                  <Link
+                    key={sub.slug}
+                    to={`/services/${activeDivision.slug}/${sub.slug}`}
+                    className="py-2.5 border-b border-[#cbd5e1] text-[15px] text-[#222] hover:text-[#1b75bc] transition-colors"
+                  >
+                    {sub.title}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Right Column: Promo Card (matching Figma 1:245) */}
+              <div className="col-span-4 flex flex-col gap-3">
+                <div className="bg-[#c9d8ea] h-[200px] p-5 flex flex-col justify-between border border-[#cbd5e1]">
+                  <span className="text-[13px] font-medium text-[#0b2545] uppercase tracking-wider">
+                    {activeDivision.code} — Division Overview
+                  </span>
+                  <p className="font-heading text-[22px] font-medium text-[#0b2545] leading-snug">
+                    {activeDivision.title}
+                  </p>
+                </div>
+                <p className="text-[15px] text-[#222] leading-relaxed">{activeDivision.summary}</p>
+                <div>
+                  <Link
+                    to={`/services/${activeDivision.slug}`}
+                    className="inline-block bg-[#1b75bc] hover:bg-[#145d96] text-white text-[15px] px-6 py-3 rounded-[4px] transition-colors"
+                  >
+                    View division
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-white border-t border-[#cbd5e1] max-h-[80vh] overflow-y-auto">
+          <div className="kroda-container py-5 flex flex-col gap-4">
+            <div className="flex flex-col gap-2 border-b border-[#cbd5e1] pb-4">
+              <p className="font-heading text-[13px] uppercase text-[#64748b]">About Kroda</p>
+              <Link to="/about" className="py-1 text-[16px] text-[#0b2545]">About Us</Link>
+              <Link to="/our-mission" className="py-1 text-[16px] text-[#0b2545]">Our Mission</Link>
+              <Link to="/our-values" className="py-1 text-[16px] text-[#0b2545]">Our Values</Link>
+              <Link to="/why-choose-us" className="py-1 text-[16px] text-[#0b2545]">Why Choose Us</Link>
+              <Link to="/our-approach" className="py-1 text-[16px] text-[#0b2545]">Our Approach</Link>
+              <Link to="/about/leadership" className="py-1 text-[16px] text-[#0b2545]">Leadership</Link>
+              <Link to="/about/network" className="py-1 text-[16px] text-[#0b2545]">Pan-India Network</Link>
+            </div>
+
+            <div className="flex flex-col gap-2 border-b border-[#cbd5e1] pb-4">
+              <p className="font-heading text-[13px] uppercase text-[#64748b]">Services</p>
+              <Link to="/our-services" className="py-1 text-[16px] font-medium text-[#1b75bc]">
+                All Services Overview
+              </Link>
+              {SERVICE_DIVISIONS.map((div) => (
+                <Link key={div.slug} to={`/services/${div.slug}`} className="py-1 text-[15px] text-[#0b2545]">
+                  {div.code} – {div.title}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-2 border-b border-[#cbd5e1] pb-4">
+              <Link to="/industries" className="py-1 text-[16px] text-[#0b2545]">Industries We Serve</Link>
+              <Link to="/technology" className="py-1 text-[16px] text-[#0b2545]">Technology</Link>
+              <Link to="/clients" className="py-1 text-[16px] text-[#0b2545]">Our Clients</Link>
+              <Link to="/careers" className="py-1 text-[16px] text-[#0b2545]">Careers</Link>
+              <Link to="/contact" className="py-1 text-[16px] text-[#0b2545]">Contact Us</Link>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              <a
+                href={`tel:${COMPANY_INFO.phones[0]}`}
+                className="flex items-center justify-center gap-2 border border-[#0b2545] text-[#0b2545] py-3 px-4 rounded-[4px] text-[15px]"
+              >
+                <Phone className="w-4 h-4" /> {COMPANY_INFO.phones[0]}
+              </a>
+              <Link
+                to="/request-a-quote"
+                className="text-center bg-[#1b75bc] text-white py-3 px-4 rounded-[4px] text-[15px]"
+              >
+                Request a Quote
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

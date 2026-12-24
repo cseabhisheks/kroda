@@ -1,0 +1,140 @@
+import { Link } from 'react-router-dom';
+import { COMPANY_INFO, SERVICE_DIVISIONS } from '../data/krodaData';
+
+export default function Footer() {
+  return (
+    <footer className="mt-auto">
+      {/* Orange Enquiry Band (per design spec) */}
+      <section className="bg-[#f7941d] text-[#0b2545]">
+        <div className="kroda-container py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div>
+            <h2 className="font-heading text-[26px] sm:text-[32px] font-medium text-[#0b2545]">
+              Tell us what you need handled
+            </h2>
+            <p className="text-[16px] text-[#0b2545] mt-1">
+              Discuss field verification, contact centre, 3PL logistics, or back-office operations with our team.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              to="/request-a-quote"
+              className="bg-[#0b2545] hover:bg-[#133866] text-white px-6 py-3.5 rounded-[4px] text-[15px] transition-colors"
+            >
+              Request a Quote
+            </Link>
+            <a
+              href={`tel:${COMPANY_INFO.phones[0]}`}
+              className="font-heading font-medium text-[16px] text-[#0b2545] underline underline-offset-4"
+            >
+              {COMPANY_INFO.phones[0]} / {COMPANY_INFO.phones[1]}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Deep Navy Footer (matching Figma 1:172) */}
+      <div className="bg-[#0b2545] text-white">
+        <div className="kroda-container py-10 flex flex-col gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="flex flex-col gap-1.5">
+              <p className="font-heading text-[18px] font-medium mb-1">About</p>
+              <Link to="/about" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Company Overview
+              </Link>
+              <Link to="/our-mission" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Our Mission &amp; Vision
+              </Link>
+              <Link to="/our-values" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Our Values
+              </Link>
+              <Link to="/about/leadership" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Leadership
+              </Link>
+              <Link to="/about/network" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Pan-India Network
+              </Link>
+              <Link to="/why-choose-us" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Why Choose Us
+              </Link>
+              <Link to="/our-approach" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Our Approach
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <p className="font-heading text-[18px] font-medium mb-1">Our Services</p>
+              {SERVICE_DIVISIONS.map((div) => (
+                <Link
+                  key={div.slug}
+                  to={`/services/${div.slug}`}
+                  className="text-[14px] text-slate-200 hover:text-[#f7941d]"
+                >
+                  {div.title}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <p className="font-heading text-[18px] font-medium mb-1">Explore</p>
+              <Link to="/our-services" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                All Services Overview
+              </Link>
+              <Link to="/industries" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Industries We Serve
+              </Link>
+              <Link to="/technology" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Technology
+              </Link>
+              <Link to="/clients" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Our Clients
+              </Link>
+              <Link to="/careers" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Careers
+              </Link>
+              <Link to="/request-a-quote" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Request a Quote
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <p className="font-heading text-[18px] font-medium mb-1">Contact</p>
+              <a href={`tel:${COMPANY_INFO.phones[0]}`} className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                {COMPANY_INFO.phones[0]}
+              </a>
+              <a href={`tel:${COMPANY_INFO.phones[1]}`} className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                {COMPANY_INFO.phones[1]}
+              </a>
+              <Link to="/contact" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Contact Us &amp; Offices
+              </Link>
+              <Link to="/report-fraud" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Report fraud
+              </Link>
+              <Link to="/grievances" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                Grievances
+              </Link>
+            </div>
+          </div>
+
+          <div className="border-t border-slate-700 pt-6 text-[13px] text-slate-300 flex flex-col gap-1">
+            <p>Registered office: {COMPANY_INFO.registeredOffice}</p>
+            <p>Administration office: {COMPANY_INFO.adminOffice}</p>
+            <p className="flex flex-wrap gap-x-2 gap-y-1 mt-1">
+              <span>CIN {COMPANY_INFO.cin}</span>
+              <span>|</span>
+              <Link to="/privacy" className="hover:text-white">Privacy</Link>
+              <span>|</span>
+              <Link to="/terms" className="hover:text-white">Terms</Link>
+              <span>|</span>
+              <Link to="/data-security" className="hover:text-white">Data security</Link>
+              <span>|</span>
+              <Link to="/accessibility" className="hover:text-white">Accessibility</Link>
+              <span>|</span>
+              <span>© {new Date().getFullYear()} {COMPANY_INFO.name}</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

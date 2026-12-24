@@ -1,0 +1,252 @@
+import { useEffect, useState } from 'react';
+import PageBanner from '../components/PageBanner';
+import { COMPANY_INFO } from '../data/krodaData';
+
+export default function CareersPage() {
+  const [jobs, setJobs] = useState([]);
+  const [loadingJobs, setLoadingJobs] = useState(true);
+  const [selectedRole, setSelectedRole] = useState('');
+  const [form, setForm] = useState({
+    fullName: '',
+    email: '',
+    phone: '',
+    city: '',
+    roleApplied: '',
+    experienceYears: '',
+    portfolioOrResumeLink: '',
+    notes: '',
+  });
+  const [status, setStatus] = useState({ type: '', message: '' });
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/careers/jobs')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.jobs) {
+          setJobs(data.jobs);
+        }
+      })
+      .catch(() => {
+        setJobs([]);
+      })
+      .finally(() => setLoadingJobs(false));
+  }, []);
+
+  function handleSelectJob(title) {
+    setSelectedRole(title);
+    setForm((prev) => ({ ...prev, roleApplied: title }));
+    document.getElementById('apply-now-form')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setSubmitting(true);
+    setStatus({ type: '', message: '' });
+    try {
+      const res = await fetch('/api/careers/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Submission failed');
+      setStatus({
+        type: 'success',
+        message: `${data.message} (Ref: ${data.referenceId})`,
+      });
+      setForm({
+        fullName: '',
+        email: '',
+        phone: '',
+        city: '',
+        roleApplied: '',
+        experienceYears: '',
+        portfolioOrResumeLink: '',
+        notes: '',
+      });
+    } catch (err) {
+      setStatus({ type: 'error', message: err.message });
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div>
+      <PageBanner
+        breadcrumbs={[{ label: 'Careers' }]}
+        title="Careers at Kroda"
+        subtitle="Join 5,500+ professionals across Field Verification, Contact Centres, 3PL Logistics, HR, and IT."
+      />
+
+      {/* Job Openings */}
+      <section className="bg-white">
+        <div className="kroda-container py-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">Job Openings</h2>
+              <p className="text-[15px] text-[#64748b]">
+                Current opportunities across Gurgaon, Bhiwandi, and Pan-India hubs.
+              </p>
+            </div>
+            <span className="text-[14px] text-[#64748b]">HR Desk: {COMPANY_INFO.careersEmail}</span>
+          </div>
+
+          {loadingJobs ? (
+            <p className="text-[16px] text-[#64748b]">Loading current openings...</p>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {jobs.map((job) => (
+                <div key={job._id || job.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="font-heading text-[20px] font-medium text-[#0b2545]">{job.title}</h3>
+                    <span className="text-[12px] bg-[#f2f5f9] border border-[#cbd5e1] px-2.5 py-1 text-[#1b75bc] shrink-0">
+                      {job.employmentType}
+                    </span>
+                  </div>
+                  <p className="text-[14px] text-[#64748b]">
+                    {job.department} • {job.location} • Exp: {job.experience}
+                  </p>
+                  <p className="text-[15px] text-[#222] leading-relaxed">{job.summary}</p>
+                  <div className="pt-2 mt-auto">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectJob(job.title)}
+                      className="bg-[#1b75bc] hover:bg-[#145d96] text-white text-[14px] px-5 py-2.5 rounded-[4px] cursor-pointer"
+                    >
+                      Apply Now
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Apply Now Form */}
+      <section id="apply-now-form" className="bg-[#f2f5f9]">
+        <div className="kroda-container py-12 max-w-4xl">
+          <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-2">Apply Now</h2>
+          <p className="text-[15px] text-[#222] mb-6">
+            {selectedRole
+              ? `Applying for: ${selectedRole}`
+              : 'Submit your details and our HR team will reach out for matching roles.'}
+          </p>
+
+          <form onSubmit={handleSubmit} className="bg-white border border-[#cbd5e1] p-6 sm:p-8 flex flex-col gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[14px] font-medium text-[#0b2545] mb-1">Full Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.fullName}
+                  onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                  className="w-full border border-[#cbd5e1] px-3.5 py-2.5 text-[15px]"
+                />
+              </div>
+              <div>
+                <label className="block text-[14px] font-medium text-[#0b2545] mb-1">Email *</label>
+                <input
+                  type="email"
+                  required
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  className="w-full border border-[#cbd5e1] px-3.5 py-2.5 text-[15px]"
+                />
+              </div>
+              <div>
+                <label className="block text-[14px] font-medium text-[#0b2545] mb-1">Phone Number *</label>
+                <input
+                  type="tel"
+                  required
+                  value={form.phone}
+                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                  className="w-full border border-[#cbd5e1] px-3.5 py-2.5 text-[15px]"
+                />
+              </div>
+              <div>
+                <label className="block text-[14px] font-medium text-[#0b2545] mb-1">City / State *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.city}
+                  onChange={(e) => setForm({ ...form, city: e.target.value })}
+                  className="w-full border border-[#cbd5e1] px-3.5 py-2.5 text-[15px]"
+                />
+              </div>
+              <div>
+                <label className="block text-[14px] font-medium text-[#0b2545] mb-1">Role Applied For *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.roleApplied}
+                  onChange={(e) => setForm({ ...form, roleApplied: e.target.value })}
+                  placeholder="e.g. Field Verification Executive"
+                  className="w-full border border-[#cbd5e1] px-3.5 py-2.5 text-[15px]"
+                />
+              </div>
+              <div>
+                <label className="block text-[14px] font-medium text-[#0b2545] mb-1">Experience (Years)</label>
+                <input
+                  type="text"
+                  value={form.experienceYears}
+                  onChange={(e) => setForm({ ...form, experienceYears: e.target.value })}
+                  placeholder="e.g. 2 years"
+                  className="w-full border border-[#cbd5e1] px-3.5 py-2.5 text-[15px]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[14px] font-medium text-[#0b2545] mb-1">
+                Resume / LinkedIn Link
+              </label>
+              <input
+                type="text"
+                value={form.portfolioOrResumeLink}
+                onChange={(e) => setForm({ ...form, portfolioOrResumeLink: e.target.value })}
+                placeholder="https://..."
+                className="w-full border border-[#cbd5e1] px-3.5 py-2.5 text-[15px]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[14px] font-medium text-[#0b2545] mb-1">Additional Notes</label>
+              <textarea
+                rows={3}
+                value={form.notes}
+                onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                className="w-full border border-[#cbd5e1] px-3.5 py-2.5 text-[15px]"
+              />
+            </div>
+
+            {status.message && (
+              <div
+                className={`p-3.5 text-[14px] border ${
+                  status.type === 'success'
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                    : 'bg-red-50 border-red-300 text-red-900'
+                }`}
+              >
+                {status.message}
+              </div>
+            )}
+
+            <div>
+              <button
+                type="submit"
+                disabled={submitting}
+                className="bg-[#1b75bc] hover:bg-[#145d96] disabled:opacity-60 text-white px-6 py-3.5 rounded-[4px] text-[15px] cursor-pointer"
+              >
+                {submitting ? 'Submitting...' : 'Submit Application'}
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+  );
+}

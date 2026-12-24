@@ -1,0 +1,22 @@
+{
+  "name": "kroda-server",
+  "version": "1.0.0",
+  "description": "Backend API for Kroda Infotech Services Pvt. Ltd. (MERN Stack)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "keywords": ["kroda", "mern", "express", "mongodb"],
+  "author": "Kroda Infotech Services Pvt. Ltd.",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

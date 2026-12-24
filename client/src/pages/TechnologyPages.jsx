@@ -1,0 +1,148 @@
+import { Link } from 'react-router-dom';
+import { ShieldAlert, MapPin, Lock, WifiOff, RefreshCw, CheckCircle2 } from 'lucide-react';
+import PageBanner from '../components/PageBanner';
+
+const WORKFLOW_STEPS = [
+  'Client Portal Access & Login',
+  'Selection of Verification Type',
+  'Entry of Customer / Case Details',
+  'Allocation to Field Executive',
+  'App Notification to Executive',
+  'Physical Visit & Geo-Tagged Photos',
+  'Encrypted Visit Data Submission',
+  'Backend Quality Check & Cross-Validation',
+  'Revisit / Exception Resolution (if locked)',
+  'Final Report Download on Client Portal',
+];
+
+const ANTI_FRAUD_FEATURES = [
+  { icon: MapPin, title: 'GPS Location Stamp', desc: 'Every photograph and form submission is locked with verified latitude, longitude, and timestamp.' },
+  { icon: Lock, title: 'Gallery Lock', desc: 'Prevents uploading pre-saved gallery images; photos must be captured live on-site.' },
+  { icon: ShieldAlert, title: 'Fake GPS & Camera Protection', desc: 'Built-in device checks block mock-location apps and virtual camera spoofing.' },
+  { icon: WifiOff, title: 'Offline Submission', desc: 'Encrypted local caching allows field executives to complete visits in low-network areas.' },
+  { icon: RefreshCw, title: 'Revisit Reminders', desc: 'Automated scheduling and alerts when premises are locked or require follow-up.' },
+];
+
+export function TechnologyPage() {
+  return (
+    <div>
+      <PageBanner
+        breadcrumbs={[{ label: 'Technology' }]}
+        title="Technology & Platforms"
+        subtitle="In-house Android verification apps, client visibility portals, and customizable CRM systems."
+      />
+      <section className="bg-white">
+        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
+            <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
+              Android Verification Platform
+            </h2>
+            <p className="text-[15px] text-[#222] leading-relaxed">
+              Purpose-built mobile app for our 2,500+ field executives with GPS watermarking,
+              gallery lock, and anti-spoofing controls.
+            </p>
+            <Link
+              to="/technology/verification-platform"
+              className="text-[#1b75bc] font-medium text-[15px] hover:underline mt-auto"
+            >
+              View 10-step workflow →
+            </Link>
+          </div>
+          <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
+            <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
+              In-House Client Portals
+            </h2>
+            <p className="text-[15px] text-[#222] leading-relaxed">
+              Real-time case allocation, live visit tracking, SLA/TAT dashboards, and instant PDF/Excel
+              report downloads for banks and NBFCs.
+            </p>
+            <Link
+              to="/request-a-quote"
+              className="text-[#1b75bc] font-medium text-[15px] hover:underline mt-auto"
+            >
+              Request portal demo →
+            </Link>
+          </div>
+          <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
+            <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
+              Contact Centre IT &amp; CRM
+            </h2>
+            <p className="text-[15px] text-[#222] leading-relaxed">
+              Customizable CRM workflows, enterprise firewall/router architecture, and dialer
+              integrations for 300+ contact centre seats.
+            </p>
+            <Link
+              to="/services/contact-centre-solutions"
+              className="text-[#1b75bc] font-medium text-[15px] hover:underline mt-auto"
+            >
+              Explore Contact Centre →
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+export function VerificationPlatformPage() {
+  return (
+    <div>
+      <PageBanner
+        breadcrumbs={[
+          { label: 'Technology', to: '/technology' },
+          { label: 'Verification Platform' },
+        ]}
+        title="Android Verification Platform"
+        subtitle="End-to-end digital audit trail from client portal entry to final QC-approved report."
+      />
+      <section className="bg-white">
+        <div className="kroda-container py-12">
+          <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-6">
+            10-Step Verification Workflow
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {WORKFLOW_STEPS.map((step, i) => (
+              <div key={step} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9] flex flex-col gap-2">
+                <span className="font-heading text-[14px] font-semibold text-[#1b75bc]">
+                  STEP {String(i + 1).padStart(2, '0')}
+                </span>
+                <p className="text-[15px] font-medium text-[#0b2545]">{step}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#f2f5f9]">
+        <div className="kroda-container py-12">
+          <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-6">
+            Built-in Anti-Fraud Controls
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {ANTI_FRAUD_FEATURES.map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-2">
+                <Icon className="w-6 h-6 text-[#f7941d]" />
+                <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">{title}</h3>
+                <p className="text-[15px] text-[#222] leading-relaxed">{desc}</p>
+              </div>
+            ))}
+            <div className="bg-[#0b2545] text-white p-6 flex flex-col justify-between">
+              <div className="flex items-start gap-2">
+                <CheckCircle2 className="w-5 h-5 text-[#f7941d] shrink-0 mt-0.5" />
+                <p className="text-[15px]">
+                  Every visit report passes backend maker-checker verification before client release.
+                </p>
+              </div>
+              <Link
+                to="/request-a-quote"
+                className="mt-4 inline-block bg-[#f7941d] text-[#0b2545] font-medium text-[14px] px-4 py-2.5 rounded-[4px] text-center"
+              >
+                Schedule a Platform Walkthrough
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

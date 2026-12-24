@@ -1,0 +1,289 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ShieldCheck, Globe, Cpu } from 'lucide-react';
+import {
+  COMPANY_INFO,
+  HOME_STATS,
+  NETWORK_STATS,
+  SERVICE_DIVISIONS,
+  INDUSTRIES,
+  CLIENTS,
+} from '../data/krodaData';
+
+export default function HomePage() {
+  const [selectedSlug, setSelectedSlug] = useState(SERVICE_DIVISIONS[0].slug);
+  const selectedDivision =
+    SERVICE_DIVISIONS.find((d) => d.slug === selectedSlug) || SERVICE_DIVISIONS[0];
+
+  return (
+    <div>
+      {/* 01 - Main Banner (Figma 1:68) */}
+      <section className="bg-[#0b2545] text-white">
+        <div className="kroda-container pt-28 pb-16 sm:pt-44 sm:pb-20 flex flex-col items-start gap-5">
+          <h1 className="font-heading text-[40px] sm:text-[56px] font-medium leading-tight">
+            {COMPANY_INFO.tagline}
+          </h1>
+          <p className="text-[17px] sm:text-[18px] text-slate-100 max-w-2xl">
+            {COMPANY_INFO.heroSubtitle}
+          </p>
+          <div className="flex flex-wrap gap-4 pt-2">
+            <Link
+              to="/our-services"
+              className="bg-[#f7941d] hover:bg-[#e58412] text-[#0b2545] font-medium text-[15px] px-6 py-3.5 rounded-[4px] transition-colors"
+            >
+              Explore our services
+            </Link>
+            <Link
+              to="/request-a-quote"
+              className="border border-white/40 hover:border-white text-white text-[15px] px-6 py-3.5 rounded-[4px] transition-colors"
+            >
+              Request a Quote
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 01 - Company Introduction ("Who we are" Figma 4:2) */}
+      <section className="bg-white">
+        <div className="kroda-container py-10 flex flex-col gap-4">
+          <h2 className="font-heading text-[26px] sm:text-[28px] font-medium text-[#0b2545]">
+            Who we are
+          </h2>
+          <p className="text-[17px] text-[#222] leading-relaxed max-w-5xl">
+            {COMPANY_INFO.name} is a dynamic start-up providing outsourcing, BPO, KPO and 3PL logistics
+            services to businesses across industries. We help organisations streamline operations,
+            improve efficiency and reduce operational costs through tailored services and technology.
+          </p>
+        </div>
+      </section>
+
+      {/* Stats Grid (Figma 1:73) */}
+      <section className="bg-white">
+        <div className="kroda-container py-8 sm:py-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {HOME_STATS.map((stat) => (
+              <div
+                key={stat.label}
+                className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-1.5"
+              >
+                <p className="font-heading text-[22px] font-medium text-[#0b2545]">{stat.value}</p>
+                <p className="text-[15px] text-[#222]">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Services / Businesses Interactive Showcase (Figma 1:87) */}
+      <section className="bg-white">
+        <div className="kroda-container py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Index */}
+            <div className="lg:col-span-4 flex flex-col gap-2">
+              <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-2">
+                Our services
+              </h2>
+              {SERVICE_DIVISIONS.map((div) => {
+                const active = div.slug === selectedDivision.slug;
+                return (
+                  <button
+                    key={div.slug}
+                    type="button"
+                    onClick={() => setSelectedSlug(div.slug)}
+                    className={`text-left font-heading text-[16px] py-2 px-3 border-l-2 transition-colors cursor-pointer ${
+                      active
+                        ? 'border-[#f7941d] text-[#1b75bc] font-medium bg-[#f2f5f9]'
+                        : 'border-transparent text-[#0b2545] hover:text-[#1b75bc]'
+                    }`}
+                  >
+                    {div.title}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Middle Visual Panel */}
+            <div className="lg:col-span-4 bg-[#c9d8ea] border border-[#cbd5e1] h-[300px] p-6 flex flex-col justify-between">
+              <span className="text-[13px] font-medium text-[#0b2545] uppercase tracking-wider">
+                {selectedDivision.photoLabel}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {selectedDivision.subServices.slice(0, 4).map((sub) => (
+                  <span
+                    key={sub.slug}
+                    className="bg-white/90 text-[#0b2545] text-[13px] px-2.5 py-1 border border-[#cbd5e1]"
+                  >
+                    {sub.title}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Summary */}
+            <div className="lg:col-span-4 flex flex-col gap-4 items-start">
+              <h3 className="font-heading text-[22px] font-medium text-[#0b2545]">
+                {selectedDivision.title}
+              </h3>
+              <p className="text-[15px] text-[#222] leading-relaxed">
+                {selectedDivision.summary}
+              </p>
+              <ul className="text-[14px] text-[#222] flex flex-col gap-1.5">
+                {selectedDivision.highlights.slice(0, 3).map((item) => (
+                  <li key={item} className="flex items-start gap-2">
+                    <span className="text-[#f7941d] font-bold">•</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to={`/services/${selectedDivision.slug}`}
+                className="bg-[#1b75bc] hover:bg-[#145d96] text-white text-[15px] px-6 py-3.5 rounded-[4px] transition-colors inline-flex items-center gap-2"
+              >
+                View division <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* A Network Across India (Figma 1:104) */}
+      <section className="bg-[#0b2545] text-white">
+        <div className="kroda-container py-12 flex flex-col gap-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <h2 className="font-heading text-[28px] sm:text-[32px] font-medium">
+              A network across India
+            </h2>
+            <Link to="/about/network" className="text-[15px] text-[#f7941d] hover:underline">
+              Explore our Pan-India network →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {NETWORK_STATS.map((stat) => (
+              <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-1.5">
+                <p className="font-heading text-[22px] font-medium text-[#0b2545]">{stat.value}</p>
+                <p className="text-[15px] text-[#222]">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Industries We Serve (Figma 1:116) */}
+      <section className="bg-white">
+        <div className="kroda-container py-12 flex flex-col gap-5">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
+              Industries we serve
+            </h2>
+            <Link to="/industries" className="text-[15px] text-[#1b75bc] hover:underline">
+              All industries →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+            {INDUSTRIES.map((ind) => (
+              <Link
+                key={ind.id}
+                to="/industries"
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-4 transition-colors"
+              >
+                <p className="text-[16px] text-[#222] font-medium">{ind.title}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Technology and Strengths (Figma 1:131) */}
+      <section className="bg-white">
+        <div className="kroda-container py-12 flex flex-col gap-5">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
+              Technology and strengths
+            </h2>
+            <Link to="/technology" className="text-[15px] text-[#1b75bc] hover:underline">
+              Explore technology →
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Link
+              to="/technology/verification-platform"
+              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors"
+            >
+              <ShieldCheck className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
+              <span className="text-[16px] text-[#222]">In-house apps with anti-fraud features</span>
+            </Link>
+            <Link
+              to="/technology"
+              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors"
+            >
+              <Globe className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
+              <span className="text-[16px] text-[#222]">In-house portals with client visibility</span>
+            </Link>
+            <Link
+              to="/technology"
+              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors"
+            >
+              <Cpu className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
+              <span className="text-[16px] text-[#222]">Customizable CRM development</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Clients (Figma 1:140) */}
+      <section className="bg-[#f2f5f9]">
+        <div className="kroda-container py-12 flex flex-col gap-5">
+          <div className="flex items-center justify-between gap-4">
+            <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
+              Our clients
+            </h2>
+            <Link to="/clients" className="text-[15px] text-[#1b75bc] hover:underline">
+              See all clients →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            {CLIENTS.slice(0, 6).map((client) => (
+              <div key={client.name} className="bg-white border border-[#cbd5e1] p-4">
+                <p className="text-[16px] font-medium text-[#222]">{client.name}</p>
+                <p className="text-[13px] text-[#64748b] mt-1">{client.category}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Life at Kroda (Figma 1:155) */}
+      <section className="bg-white">
+        <div className="kroda-container py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[290px] p-6 flex flex-col justify-between">
+              <span className="text-[15px] text-[#0b2545] font-medium">Photo: Team</span>
+              <p className="font-heading text-[20px] text-[#0b2545]">
+                5,500+ professionals driving field, contact centre, and logistics operations across India.
+              </p>
+            </div>
+            <div className="lg:col-span-7 flex flex-col gap-3">
+              <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
+                Life at Kroda
+              </h2>
+              <div className="border-t border-[#cbd5e1] py-3 text-[16px] text-[#222]">
+                Teamwork and collaboration across regional hubs
+              </div>
+              <div className="border-t border-[#cbd5e1] py-3 text-[16px] text-[#222]">
+                Reward and recognition programs for field &amp; operations teams
+              </div>
+              <div className="border-t border-[#cbd5e1] pt-4">
+                <Link
+                  to="/careers"
+                  className="inline-flex items-center gap-2 text-[#1b75bc] font-medium text-[16px] hover:underline"
+                >
+                  See careers &amp; open positions <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
