@@ -57,6 +57,21 @@ export function applyThemeVars(theme) {
   root.style.setProperty('--kroda-dark-border', mixHex(navy, '#94a3b8', 0.25));
 }
 
+export async function parseApiResponse(res) {
+  const text = await res.text();
+  if (!text) return {};
+  try {
+    return JSON.parse(text);
+  } catch {
+    if (res.status >= 500) {
+      throw new Error(
+        'Cannot reach the backend API server (http://localhost:5000). Please start the server: cd server && npm run dev'
+      );
+    }
+    throw new Error(text.slice(0, 160));
+  }
+}
+
 const SiteContext = createContext(null);
 
 export function SiteProvider({ children }) {
@@ -91,7 +106,7 @@ export function SiteProvider({ children }) {
   async function fetchSettings() {
     try {
       const res = await fetch('/api/site-settings');
-      const data = await res.json();
+      const data = await parseApiResponse(res);
       if (res.ok && data.settings) {
         setSettings(data.settings);
       }
@@ -147,7 +162,7 @@ export function SiteProvider({ children }) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),
     });
-    const data = await res.json();
+    const data = await parseApiResponse(res);
     if (!res.ok) throw new Error(data.message || 'Login failed');
     localStorage.setItem('kroda_admin_token', data.token);
     setAdminToken(data.token);
@@ -176,7 +191,7 @@ export function SiteProvider({ children }) {
       },
       body: JSON.stringify(payload),
     });
-    const data = await res.json();
+    const data = await parseApiResponse(res);
     if (!res.ok) throw new Error(data.message || 'Update failed');
     if (data.settings) setSettings(data.settings);
     return data;
@@ -198,7 +213,7 @@ export function SiteProvider({ children }) {
       },
       body: JSON.stringify({ dataUrl, fileName: file.name }),
     });
-    const data = await res.json();
+    const data = await parseApiResponse(res);
     if (!res.ok) throw new Error(data.message || 'Image upload failed');
     return data.url;
   }

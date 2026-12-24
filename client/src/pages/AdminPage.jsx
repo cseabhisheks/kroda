@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Lock, LogOut, Image as ImageIcon, Phone, Inbox, Upload, Save, Trash2, Plus } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
-import { useSite } from '../context/SiteContext';
+import { useSite, parseApiResponse } from '../context/SiteContext';
 import { SERVICE_DIVISIONS, INDUSTRIES } from '../data/krodaData';
 
 export default function AdminPage() {
@@ -199,7 +199,7 @@ export default function AdminPage() {
         },
         body: JSON.stringify({ status: nextStatus }),
       });
-      const data = await res.json();
+      const data = await parseApiResponse(res);
       if (!res.ok) throw new Error(data.message || 'Failed to update status');
       setSubmissions((prev) => ({
         ...prev,
