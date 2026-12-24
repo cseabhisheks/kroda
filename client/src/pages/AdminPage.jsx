@@ -524,20 +524,20 @@ export default function AdminPage() {
                 </div>
 
                 <div className="flex gap-2">
-                  {/* <input
+                  <input
                     type="text"
                     value={newHeroUrl}
                     onChange={(e) => setNewHeroUrl(e.target.value)}
                     placeholder="Or paste an image URL (https://... or /uploads/...)"
                     className="flex-1 border border-[#cbd5e1] bg-white px-3 py-2 text-[14px]"
-                  /> */}
-                  {/* <button
+                  />
+                  <button
                     type="button"
                     onClick={handleAddHeroUrl}
                     className="inline-flex items-center gap-1.5 bg-white border border-[#cbd5e1] hover:border-[#1b75bc] text-[#0b2545] px-4 py-2 text-[14px] rounded-[4px] cursor-pointer"
                   >
                     <Plus className="w-4 h-4" /> Add Slide
-                  </button> */}
+                  </button>
                 </div>
 
                 {(imageForm.heroBannerUrls || []).length === 0 ? (
