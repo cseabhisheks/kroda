@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Briefcase } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import CardIcon from '../components/CardIcon';
 import { COMPANY_INFO } from '../data/krodaData';
+import { useSite } from '../context/SiteContext';
 import { apiUrl } from '../config/api';
 
 export default function CareersPage() {
+  const { isAdmin } = useSite();
   const [jobs, setJobs] = useState([]);
   const [loadingJobs, setLoadingJobs] = useState(true);
   const [selectedRole, setSelectedRole] = useState('');
@@ -91,7 +96,17 @@ export default function CareersPage() {
                 Current opportunities across Gurgaon, Bhiwandi, and Pan-India hubs.
               </p>
             </div>
-            <span className="text-[14px] text-[#64748b]">HR Desk: {COMPANY_INFO.careersEmail}</span>
+            <div className="flex items-center gap-3">
+              <span className="text-[14px] text-[#64748b]">HR Desk: {COMPANY_INFO.careersEmail}</span>
+              {isAdmin && (
+                <Link
+                  to="/admin/manage?tab=cards"
+                  className="inline-flex items-center gap-1.5 bg-[#f7941d] text-[#0b2545] text-[13px] font-medium px-3.5 py-1.5 rounded-[4px]"
+                >
+                  + Add Job Opening
+                </Link>
+              )}
+            </div>
           </div>
 
           {loadingJobs ? (
@@ -100,8 +115,11 @@ export default function CareersPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {jobs.map((job) => (
                 <div key={job._id || job.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="font-heading text-[20px] font-medium text-[#0b2545]">{job.title}</h3>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <CardIcon icon={Briefcase} />
+                      <h3 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">{job.title}</h3>
+                    </div>
                     <span className="text-[12px] bg-[#f2f5f9] border border-[#cbd5e1] px-2.5 py-1 text-[#1b75bc] shrink-0">
                       {job.employmentType}
                     </span>

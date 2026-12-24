@@ -1,8 +1,31 @@
 import { Link } from 'react-router-dom';
-import { Pencil } from 'lucide-react';
+import {
+  Pencil,
+  Users,
+  UserCheck,
+  MapPin,
+  Warehouse,
+  Target,
+  Eye,
+  Award,
+  Sliders,
+  TrendingDown,
+  Cpu,
+  Maximize2,
+  MessageSquare,
+  Compass,
+  Settings,
+  TrendingUp,
+  UserCircle2,
+  Map,
+  Building2,
+  Headphones,
+  Globe,
+} from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import AnimatedCounter from '../components/AnimatedCounter';
 import Reveal from '../components/Reveal';
+import CardIcon from '../components/CardIcon';
 import { useSite } from '../context/SiteContext';
 import {
   COMPANY_INFO,
@@ -82,14 +105,20 @@ export function AboutOverviewPage() {
             both strategic advice and hands-on execution, so businesses can focus on what they do best.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
-            {HOME_STATS.map((s) => (
-              <div key={s.label} className="border border-[#cbd5e1] p-4 kroda-card-lift">
-                <p className="font-heading text-[20px] font-medium text-[#0b2545]">
-                  <AnimatedCounter value={s.value} />
-                </p>
-                <p className="text-[15px] text-[#222]">{s.label}</p>
-              </div>
-            ))}
+            {HOME_STATS.map((s, idx) => {
+              const statIcons = [Users, UserCheck, MapPin, Warehouse];
+              return (
+                <div key={s.label} className="border border-[#cbd5e1] p-4 flex items-center gap-3.5 kroda-card-lift">
+                  <CardIcon icon={statIcons[idx % statIcons.length]} />
+                  <div>
+                    <p className="font-heading text-[20px] font-medium text-[#0b2545]">
+                      <AnimatedCounter value={s.value} />
+                    </p>
+                    <p className="text-[15px] text-[#222]">{s.label}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </Reveal>
       </section>
@@ -101,19 +130,20 @@ export function AboutOverviewPage() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { title: '03 – Our Mission & Vision', to: '/our-mission' },
-              { title: '04 – Our Values', to: '/our-values' },
-              { title: '07 – Why Choose Us', to: '/why-choose-us' },
-              { title: '08 – Our Approach', to: '/our-approach' },
-              { title: 'Leadership Team', to: '/about/leadership' },
-              { title: 'Pan-India Network', to: '/about/network' },
+              { title: '03 – Our Mission & Vision', to: '/our-mission', icon: Target },
+              { title: '04 – Our Values', to: '/our-values', icon: Award },
+              { title: '07 – Why Choose Us', to: '/why-choose-us', icon: Sliders },
+              { title: '08 – Our Approach', to: '/our-approach', icon: Compass },
+              { title: 'Leadership Team', to: '/about/leadership', icon: Users },
+              { title: 'Pan-India Network', to: '/about/network', icon: Map },
             ].map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 font-heading text-[17px] text-[#0b2545] transition-colors kroda-card-lift"
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 font-heading text-[17px] text-[#0b2545] transition-colors flex items-center gap-3 kroda-card-lift"
               >
-                {item.title} →
+                <CardIcon icon={item.icon} />
+                <span>{item.title} →</span>
               </Link>
             ))}
           </div>
@@ -133,10 +163,13 @@ export function MissionPage() {
       />
       <section className="bg-white">
         <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="border border-[#cbd5e1] p-8 flex flex-col gap-3">
-            <span className="text-[13px] font-medium uppercase tracking-wider text-[#1b75bc]">
-              Our Mission
-            </span>
+          <div className="border border-[#cbd5e1] p-8 flex flex-col gap-3 kroda-card-lift">
+            <div className="flex items-center gap-3">
+              <CardIcon icon={Target} />
+              <span className="text-[13px] font-medium uppercase tracking-wider text-[#1b75bc]">
+                Our Mission
+              </span>
+            </div>
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
               Empowering enterprises through reliable execution
             </h2>
@@ -146,10 +179,13 @@ export function MissionPage() {
               with confidence across every Indian pin code.
             </p>
           </div>
-          <div className="border border-[#cbd5e1] p-8 flex flex-col gap-3 bg-[#f2f5f9]">
-            <span className="text-[13px] font-medium uppercase tracking-wider text-[#f7941d]">
-              Our Vision
-            </span>
+          <div className="border border-[#cbd5e1] p-8 flex flex-col gap-3 bg-[#f2f5f9] kroda-card-lift">
+            <div className="flex items-center gap-3">
+              <CardIcon icon={Eye} />
+              <span className="text-[13px] font-medium uppercase tracking-wider text-[#f7941d]">
+                Our Vision
+              </span>
+            </div>
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
               India’s most trusted one-stop operational partner
             </h2>
@@ -208,12 +244,18 @@ export function WhyChooseUsPage() {
       />
       <section className="bg-white">
         <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {WHY_CHOOSE_US.map((item) => (
-            <div key={item.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-2">
-              <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">{item.title}</h2>
-              <p className="text-[15px] text-[#222] leading-relaxed">{item.description}</p>
-            </div>
-          ))}
+          {WHY_CHOOSE_US.map((item, idx) => {
+            const icons = [Sliders, Award, TrendingDown, Cpu, Maximize2];
+            return (
+              <div key={item.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+                <div className="flex items-center gap-3">
+                  <CardIcon icon={icons[idx % icons.length]} />
+                  <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">{item.title}</h2>
+                </div>
+                <p className="text-[15px] text-[#222] leading-relaxed">{item.description}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>
@@ -230,13 +272,19 @@ export function ApproachPage() {
       />
       <section className="bg-white">
         <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {APPROACH_STEPS.map((s) => (
-            <div key={s.step} className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
-              <span className="font-heading text-[28px] font-medium text-[#f7941d]">{s.step}</span>
-              <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">{s.title}</h2>
-              <p className="text-[15px] text-[#222] leading-relaxed">{s.description}</p>
-            </div>
-          ))}
+          {APPROACH_STEPS.map((s, idx) => {
+            const stepIcons = [MessageSquare, Compass, Settings, TrendingUp];
+            return (
+              <div key={s.step} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+                <div className="flex items-center justify-between">
+                  <span className="font-heading text-[28px] font-medium text-[#f7941d]">{s.step}</span>
+                  <CardIcon icon={stepIcons[idx % stepIcons.length]} />
+                </div>
+                <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">{s.title}</h2>
+                <p className="text-[15px] text-[#222] leading-relaxed">{s.description}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>
@@ -244,6 +292,8 @@ export function ApproachPage() {
 }
 
 export function LeadershipPage() {
+  const { settings, isAdmin } = useSite();
+
   return (
     <div>
       <PageBanner
@@ -253,16 +303,40 @@ export function LeadershipPage() {
       />
       <section className="bg-white">
         <div className="kroda-container py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {LEADERSHIP.map((person) => (
-            <div key={person.name} className="border border-[#cbd5e1] p-6 flex flex-col gap-2">
-              <div className="bg-[#c9d8ea] h-40 mb-2 flex items-end p-4 border border-[#cbd5e1]">
-                <span className="text-[13px] font-medium text-[#0b2545]">{person.role}</span>
+          {LEADERSHIP.map((person) => {
+            const photoUrl = settings.images.leadershipImages?.[person.name];
+            return (
+              <div key={person.name} className="border border-[#cbd5e1] p-6 flex flex-col gap-2 kroda-card-lift">
+                <div className="bg-[#c9d8ea] h-40 mb-2 flex items-end justify-between p-4 border border-[#cbd5e1] relative overflow-hidden">
+                  {photoUrl ? (
+                    <img
+                      src={photoUrl}
+                      alt={person.name}
+                      className="absolute inset-0 w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center text-[#0b2545]/35">
+                      <UserCircle2 className="w-16 h-16" />
+                    </div>
+                  )}
+                  <span className="relative z-10 text-[12px] font-medium bg-white/90 text-[#0b2545] px-2 py-0.5">
+                    {person.role}
+                  </span>
+                  {isAdmin && (
+                    <Link
+                      to="/admin/manage?tab=images"
+                      className="relative z-10 inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-0.5 rounded-[4px]"
+                    >
+                      <Pencil className="w-3 h-3" /> Edit
+                    </Link>
+                  )}
+                </div>
+                <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">{person.name}</h2>
+                <p className="text-[14px] text-[#1b75bc] font-medium">{person.role}</p>
+                <p className="text-[15px] text-[#222] leading-relaxed">{person.focus}</p>
               </div>
-              <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">{person.name}</h2>
-              <p className="text-[14px] text-[#1b75bc] font-medium">{person.role}</p>
-              <p className="text-[15px] text-[#222] leading-relaxed">{person.focus}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>
@@ -279,22 +353,31 @@ export function NetworkPage() {
       />
       <section className="bg-[#0b2545] text-white">
         <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-3 gap-4">
-          {NETWORK_STATS.map((stat) => (
-            <div key={stat.label} className="bg-white border border-[#cbd5e1] p-5">
-              <p className="font-heading text-[24px] font-medium text-[#0b2545]">
-                <AnimatedCounter value={stat.value} />
-              </p>
-              <p className="text-[15px] text-[#222]">{stat.label}</p>
-            </div>
-          ))}
+          {NETWORK_STATS.map((stat, idx) => {
+            const netIcons = [Map, Building2, Headphones];
+            return (
+              <div key={stat.label} className="bg-white border border-[#cbd5e1] p-5 flex items-center gap-3.5 kroda-card-lift">
+                <CardIcon icon={netIcons[idx % netIcons.length]} />
+                <div>
+                  <p className="font-heading text-[24px] font-medium text-[#0b2545]">
+                    <AnimatedCounter value={stat.value} />
+                  </p>
+                  <p className="text-[15px] text-[#222]">{stat.label}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
       <section className="bg-white">
         <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="border border-[#cbd5e1] p-6">
-            <h2 className="font-heading text-[22px] font-medium text-[#0b2545] mb-3">
-              Corporate &amp; Operations Hubs
-            </h2>
+          <div className="border border-[#cbd5e1] p-6 kroda-card-lift">
+            <div className="flex items-center gap-3 mb-3">
+              <CardIcon icon={Building2} />
+              <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
+                Corporate &amp; Operations Hubs
+              </h2>
+            </div>
             <p className="text-[15px] text-[#222] mb-2">
               <strong>Registered Office:</strong> {COMPANY_INFO.registeredOffice}
             </p>
@@ -305,10 +388,13 @@ export function NetworkPage() {
               <strong>Records &amp; Archival Hub:</strong> 20,000 sq. ft. facility in Bhiwandi, Maharashtra (1,25,000 box capacity).
             </p>
           </div>
-          <div className="border border-[#cbd5e1] p-6 bg-[#f2f5f9]">
-            <h2 className="font-heading text-[22px] font-medium text-[#0b2545] mb-3">
-              National Reach Highlights
-            </h2>
+          <div className="border border-[#cbd5e1] p-6 bg-[#f2f5f9] kroda-card-lift">
+            <div className="flex items-center gap-3 mb-3">
+              <CardIcon icon={Globe} />
+              <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
+                National Reach Highlights
+              </h2>
+            </div>
             <ul className="text-[15px] text-[#222] flex flex-col gap-2">
               <li>• 2,500+ Feet-on-Street (FOS) field verification executives</li>
               <li>• 8,000+ serviceable pin codes across metro, tier-2, and tier-3 towns</li>

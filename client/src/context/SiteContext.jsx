@@ -21,6 +21,13 @@ const DEFAULT_SETTINGS = {
     technologyImageUrl: '',
     divisionImages: {},
     industryImages: {},
+    clientImages: {},
+    leadershipImages: {},
+  },
+  customContent: {
+    industries: [],
+    technologies: [],
+    clients: [],
   },
   theme: {
     navy: '#0b2545',

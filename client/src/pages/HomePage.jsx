@@ -1,8 +1,28 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, Globe, Cpu, Pencil } from 'lucide-react';
+import {
+  ArrowRight,
+  ShieldCheck,
+  Globe,
+  Cpu,
+  Pencil,
+  Users,
+  UserCheck,
+  MapPin,
+  Warehouse,
+  Map,
+  Building2,
+  Headphones,
+  Landmark,
+  HeartPulse,
+  ShoppingBag,
+  Building,
+  Factory,
+  Briefcase,
+} from 'lucide-react';
 import AnimatedCounter from '../components/AnimatedCounter';
 import Reveal from '../components/Reveal';
+import CardIcon from '../components/CardIcon';
 import {
   COMPANY_INFO,
   HOME_STATS,
@@ -145,17 +165,24 @@ export default function HomePage() {
       <section className="bg-white">
         <Reveal className="kroda-container py-8 sm:py-12" delay={80}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {HOME_STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-1.5 kroda-card-lift"
-              >
-                <p className="font-heading text-[22px] font-medium text-[#0b2545]">
-                  <AnimatedCounter value={stat.value} />
-                </p>
-                <p className="text-[15px] text-[#222]">{stat.label}</p>
-              </div>
-            ))}
+            {HOME_STATS.map((stat, idx) => {
+              const statIcons = [Users, UserCheck, MapPin, Warehouse];
+              const StatIcon = statIcons[idx % statIcons.length];
+              return (
+                <div
+                  key={stat.label}
+                  className="bg-white border border-[#cbd5e1] p-4 flex items-center gap-3.5 kroda-card-lift"
+                >
+                  <CardIcon icon={StatIcon} />
+                  <div className="flex flex-col gap-0.5">
+                    <p className="font-heading text-[22px] font-medium text-[#0b2545]">
+                      <AnimatedCounter value={stat.value} />
+                    </p>
+                    <p className="text-[15px] text-[#222]">{stat.label}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </Reveal>
       </section>
@@ -261,14 +288,21 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {NETWORK_STATS.map((stat) => (
-              <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-1.5 kroda-card-lift">
-                <p className="font-heading text-[22px] font-medium text-[#0b2545]">
-                  <AnimatedCounter value={stat.value} />
-                </p>
-                <p className="text-[15px] text-[#222]">{stat.label}</p>
-              </div>
-            ))}
+            {NETWORK_STATS.map((stat, idx) => {
+              const netIcons = [Map, Building2, Headphones];
+              const NetIcon = netIcons[idx % netIcons.length];
+              return (
+                <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 flex items-center gap-3.5 kroda-card-lift">
+                  <CardIcon icon={NetIcon} />
+                  <div className="flex flex-col gap-0.5">
+                    <p className="font-heading text-[22px] font-medium text-[#0b2545]">
+                      <AnimatedCounter value={stat.value} />
+                    </p>
+                    <p className="text-[15px] text-[#222]">{stat.label}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </Reveal>
       </section>
@@ -285,15 +319,30 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
-            {INDUSTRIES.map((ind) => (
-              <Link
-                key={ind.id}
-                to="/industries"
-                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-4 transition-colors kroda-card-lift"
-              >
-                <p className="text-[16px] text-[#222] font-medium">{ind.title}</p>
-              </Link>
-            ))}
+            {[...INDUSTRIES, ...(settings.customContent?.industries || [])].map((ind) => {
+              const indIcons = {
+                'financial-services': Landmark,
+                healthcare: HeartPulse,
+                ecommerce: ShoppingBag,
+                government: Building,
+                technology: Cpu,
+                manufacturing: Factory,
+              };
+              return (
+                <Link
+                  key={ind.id}
+                  to="/industries"
+                  className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-4 flex flex-col gap-3 transition-colors kroda-card-lift"
+                >
+                  <CardIcon
+                    icon={indIcons[ind.id] || Building2}
+                    imageUrl={ind.imageUrl || settings.images.industryImages?.[ind.id]}
+                    alt={ind.title}
+                  />
+                  <p className="text-[16px] text-[#222] font-medium">{ind.title}</p>
+                </Link>
+              );
+            })}
           </div>
         </Reveal>
       </section>
@@ -331,6 +380,16 @@ export default function HomePage() {
               <Cpu className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
               <span className="text-[16px] text-[#222]">Customizable CRM development</span>
             </Link>
+            {(settings.customContent?.technologies || []).map((tech) => (
+              <Link
+                key={tech.id || tech.title}
+                to={tech.linkTo || '/technology'}
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors kroda-card-lift"
+              >
+                <Globe className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
+                <span className="text-[16px] text-[#222]">{tech.title}</span>
+              </Link>
+            ))}
           </div>
         </Reveal>
       </section>
@@ -347,10 +406,17 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {CLIENTS.slice(0, 6).map((client) => (
-              <div key={client.name} className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
-                <p className="text-[16px] font-medium text-[#222]">{client.name}</p>
-                <p className="text-[13px] text-[#64748b] mt-1">{client.category}</p>
+            {[...CLIENTS, ...(settings.customContent?.clients || [])].slice(0, 12).map((client) => (
+              <div key={client.id || client.name} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-2.5 kroda-card-lift">
+                <CardIcon
+                  icon={Briefcase}
+                  imageUrl={client.imageUrl || settings.images.clientImages?.[client.name]}
+                  alt={client.name}
+                />
+                <div>
+                  <p className="text-[16px] font-medium text-[#222]">{client.name}</p>
+                  <p className="text-[13px] text-[#64748b] mt-0.5">{client.category}</p>
+                </div>
               </div>
             ))}
           </div>

@@ -51,10 +51,13 @@ export default function Header() {
           <div className="kroda-container py-1.5 flex flex-wrap items-center justify-between gap-3">
             <span>Admin Mode Active — Quick edit options enabled across the site</span>
             <div className="flex items-center gap-4">
-              <Link to="/admin?tab=images" className="inline-flex items-center gap-1 underline">
+              <Link to="/admin" className="inline-flex items-center gap-1 underline">
+                Dashboard
+              </Link>
+              <Link to="/admin/manage?tab=images" className="inline-flex items-center gap-1 underline">
                 <Pencil className="w-3.5 h-3.5" /> Edit Images
               </Link>
-              <Link to="/admin?tab=contact" className="inline-flex items-center gap-1 underline">
+              <Link to="/admin/manage?tab=contact" className="inline-flex items-center gap-1 underline">
                 <Pencil className="w-3.5 h-3.5" /> Edit Contact
               </Link>
               <button

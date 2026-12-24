@@ -23,7 +23,8 @@ import ClientsPage from './pages/ClientsPage';
 import CareersPage from './pages/CareersPage';
 import { ContactUsPage, RequestQuotePage } from './pages/ContactAndQuotePages';
 import { ReportFraudPage, GrievancesPage, LegalPage } from './pages/TrustAndLegalPages';
-import AdminPage from './pages/AdminPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
+import AdminManagePage from './pages/AdminManagePage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -40,7 +41,8 @@ export default function App() {
         <ScrollToTop />
         <Layout>
           <Routes>
-            <Route path="/admin" element={<AdminPage />} />
+            <Route path="/admin" element={<AdminDashboardPage />} />
+            <Route path="/admin/manage" element={<AdminManagePage />} />
           {/* 01 - Home */}
           <Route path="/" element={<HomePage />} />
 

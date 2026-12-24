@@ -7,18 +7,29 @@ import { useSite } from '../context/SiteContext';
 
 export default function IndustriesPage() {
   const { settings, isAdmin } = useSite();
+  const allIndustries = [...INDUSTRIES, ...(settings.customContent?.industries || [])];
 
   return (
     <div>
       <PageBanner
         breadcrumbs={[{ label: 'Industries We Serve' }]}
         title="Industries We Serve"
-        subtitle="Domain-aligned outsourcing, verification, and logistics for six core sectors."
+        subtitle="Domain-aligned outsourcing, verification, and logistics for core enterprise sectors."
       />
       <section className="bg-white">
         <div className="kroda-container py-12 flex flex-col gap-6">
-          {INDUSTRIES.map((ind, idx) => {
-            const imgUrl = settings.images.industryImages?.[ind.id];
+          {isAdmin && (
+            <div className="flex justify-end">
+              <Link
+                to="/admin/manage?tab=cards"
+                className="inline-flex items-center gap-1.5 bg-[#f7941d] text-[#0b2545] text-[13px] font-medium px-4 py-2 rounded-[4px]"
+              >
+                + Add Industry Card
+              </Link>
+            </div>
+          )}
+          {allIndustries.map((ind, idx) => {
+            const imgUrl = ind.imageUrl || settings.images.industryImages?.[ind.id];
             return (
               <Reveal
                 key={ind.id}
@@ -56,7 +67,7 @@ export default function IndustriesPage() {
                     <strong>Typical Needs:</strong> {ind.needs}
                   </p>
                   <div className="flex flex-wrap gap-2 pt-1">
-                    {ind.relevantDivisions.map((divName) => {
+                    {(ind.relevantDivisions || []).map((divName) => {
                       const match = SERVICE_DIVISIONS.find((d) => d.title === divName);
                       return (
                         <Link

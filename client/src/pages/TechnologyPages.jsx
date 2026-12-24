@@ -1,6 +1,18 @@
 import { Link } from 'react-router-dom';
-import { ShieldAlert, MapPin, Lock, WifiOff, RefreshCw, CheckCircle2, Pencil } from 'lucide-react';
+import {
+  ShieldAlert,
+  MapPin,
+  Lock,
+  WifiOff,
+  RefreshCw,
+  CheckCircle2,
+  Pencil,
+  Smartphone,
+  Globe,
+  Headphones,
+} from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import CardIcon from '../components/CardIcon';
 import { useSite } from '../context/SiteContext';
 
 const WORKFLOW_STEPS = [
@@ -27,6 +39,7 @@ const ANTI_FRAUD_FEATURES = [
 export function TechnologyPage() {
   const { settings, isAdmin } = useSite();
   const techImage = settings.images.technologyImageUrl;
+  const customTechs = settings.customContent?.technologies || [];
 
   return (
     <div>
@@ -68,9 +81,12 @@ export function TechnologyPage() {
         </div>
         <div className="kroda-container pb-12 pt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
-            <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
-              Android Verification Platform
-            </h2>
+            <div className="flex items-center gap-3">
+              <CardIcon icon={Smartphone} />
+              <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">
+                Android Verification Platform
+              </h2>
+            </div>
             <p className="text-[15px] text-[#222] leading-relaxed">
               Purpose-built mobile app for our 2,500+ field executives with GPS watermarking,
               gallery lock, and anti-spoofing controls.
@@ -83,9 +99,12 @@ export function TechnologyPage() {
             </Link>
           </div>
           <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
-            <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
-              In-House Client Portals
-            </h2>
+            <div className="flex items-center gap-3">
+              <CardIcon icon={Globe} />
+              <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">
+                In-House Client Portals
+              </h2>
+            </div>
             <p className="text-[15px] text-[#222] leading-relaxed">
               Real-time case allocation, live visit tracking, SLA/TAT dashboards, and instant PDF/Excel
               report downloads for banks and NBFCs.
@@ -98,9 +117,12 @@ export function TechnologyPage() {
             </Link>
           </div>
           <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
-            <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
-              Contact Centre IT &amp; CRM
-            </h2>
+            <div className="flex items-center gap-3">
+              <CardIcon icon={Headphones} />
+              <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">
+                Contact Centre IT &amp; CRM
+              </h2>
+            </div>
             <p className="text-[15px] text-[#222] leading-relaxed">
               Customizable CRM workflows, enterprise firewall/router architecture, and dialer
               integrations for 300+ contact centre seats.
@@ -112,7 +134,36 @@ export function TechnologyPage() {
               Explore Contact Centre →
             </Link>
           </div>
+          {customTechs.map((tech) => (
+            <div key={tech.id || tech.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+              <div className="flex items-center gap-3">
+                <CardIcon icon={Globe} imageUrl={tech.imageUrl} alt={tech.title} />
+                <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">
+                  {tech.title}
+                </h2>
+              </div>
+              <p className="text-[15px] text-[#222] leading-relaxed">{tech.description}</p>
+              {tech.linkTo && (
+                <Link
+                  to={tech.linkTo}
+                  className="text-[#1b75bc] font-medium text-[15px] hover:underline mt-auto"
+                >
+                  {tech.linkLabel || 'Learn more'} →
+                </Link>
+              )}
+            </div>
+          ))}
         </div>
+        {isAdmin && (
+          <div className="kroda-container pb-10">
+            <Link
+              to="/admin/manage?tab=cards"
+              className="inline-flex items-center gap-1.5 bg-[#f7941d] text-[#0b2545] text-[13px] font-medium px-4 py-2 rounded-[4px]"
+            >
+              + Add Technology Card
+            </Link>
+          </div>
+        )}
       </section>
     </div>
   );

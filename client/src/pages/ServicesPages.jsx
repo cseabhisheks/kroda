@@ -1,7 +1,17 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Pencil } from 'lucide-react';
+import {
+  ArrowRight,
+  CheckCircle2,
+  Pencil,
+  Layers,
+  MessageSquare,
+  Compass,
+  Settings,
+  TrendingUp,
+} from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
+import CardIcon from '../components/CardIcon';
 import { SERVICE_DIVISIONS, APPROACH_STEPS } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
 
@@ -155,11 +165,18 @@ export function ServiceDivisionPage() {
               <Link
                 key={sub.slug}
                 to={`/services/${division.slug}/${sub.slug}`}
-                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex flex-col gap-2 transition-colors kroda-card-lift"
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex flex-col gap-3 transition-colors kroda-card-lift"
               >
-                <h3 className="font-heading text-[20px] font-medium text-[#0b2545]">
-                  {sub.title}
-                </h3>
+                <div className="flex items-center gap-3">
+                  <CardIcon
+                    icon={Layers}
+                    imageUrl={settings.images.divisionImages?.[division.slug]}
+                    alt={sub.title}
+                  />
+                  <h3 className="font-heading text-[20px] font-medium text-[#0b2545]">
+                    {sub.title}
+                  </h3>
+                </div>
                 <p className="text-[15px] text-[#222] leading-relaxed">{sub.summary}</p>
                 <ul className="text-[14px] text-[#64748b] mt-1 flex flex-col gap-1">
                   {sub.deliverables.map((del) => (
@@ -180,14 +197,20 @@ export function ServiceDivisionPage() {
         <div className="kroda-container py-12 flex flex-col gap-5">
           <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">How we engage</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {APPROACH_STEPS.map((s, idx) => (
-              <div key={s.step} className="bg-white border border-[#cbd5e1] p-4">
-                <p className="text-[16px] font-medium text-[#0b2545]">
-                  {idx + 1}. {s.title}
-                </p>
-                <p className="text-[14px] text-[#222] mt-1">{s.description}</p>
-              </div>
-            ))}
+            {APPROACH_STEPS.map((s, idx) => {
+              const stepIcons = [MessageSquare, Compass, Settings, TrendingUp];
+              return (
+                <div key={s.step} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-2.5 kroda-card-lift">
+                  <div className="flex items-center gap-3">
+                    <CardIcon icon={stepIcons[idx % stepIcons.length]} />
+                    <p className="text-[16px] font-medium text-[#0b2545] leading-snug">
+                      {idx + 1}. {s.title}
+                    </p>
+                  </div>
+                  <p className="text-[14px] text-[#222]">{s.description}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -237,7 +260,8 @@ export function SubServiceDetailPage() {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {subService.deliverables.map((del) => (
-                  <div key={del} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9]">
+                  <div key={del} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9] flex items-start gap-2.5 kroda-card-lift">
+                    <CheckCircle2 className="w-4 h-4 text-[#1b75bc] shrink-0 mt-0.5" />
                     <p className="text-[15px] font-medium text-[#0b2545]">{del}</p>
                   </div>
                 ))}

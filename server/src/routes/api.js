@@ -46,6 +46,13 @@ const DEFAULT_SETTINGS = {
     technologyImageUrl: '',
     divisionImages: {},
     industryImages: {},
+    clientImages: {},
+    leadershipImages: {},
+  },
+  customContent: {
+    industries: [],
+    technologies: [],
+    clients: [],
   },
   theme: {
     navy: '#0b2545',
@@ -62,6 +69,7 @@ const memoryStore = {
   applications: [],
   fraudReports: [],
   grievances: [],
+  jobs: [...defaultJobs],
   media: new Map(),
   siteSettings: structuredClone(DEFAULT_SETTINGS),
 };
@@ -91,6 +99,14 @@ function normalizeSettings(doc) {
     plain.images?.industryImages instanceof Map
       ? Object.fromEntries(plain.images.industryImages)
       : plain.images?.industryImages || {};
+  const clientImages =
+    plain.images?.clientImages instanceof Map
+      ? Object.fromEntries(plain.images.clientImages)
+      : plain.images?.clientImages || {};
+  const leadershipImages =
+    plain.images?.leadershipImages instanceof Map
+      ? Object.fromEntries(plain.images.leadershipImages)
+      : plain.images?.leadershipImages || {};
 
   return {
     contact: {
@@ -112,6 +128,25 @@ function normalizeSettings(doc) {
         ...DEFAULT_SETTINGS.images.industryImages,
         ...industryImages,
       },
+      clientImages: {
+        ...DEFAULT_SETTINGS.images.clientImages,
+        ...clientImages,
+      },
+      leadershipImages: {
+        ...DEFAULT_SETTINGS.images.leadershipImages,
+        ...leadershipImages,
+      },
+    },
+    customContent: {
+      industries: Array.isArray(plain.customContent?.industries)
+        ? plain.customContent.industries
+        : [],
+      technologies: Array.isArray(plain.customContent?.technologies)
+        ? plain.customContent.technologies
+        : [],
+      clients: Array.isArray(plain.customContent?.clients)
+        ? plain.customContent.clients
+        : [],
     },
     theme: {
       ...DEFAULT_SETTINGS.theme,
@@ -173,10 +208,10 @@ router.get('/site-settings', async (_req, res) => {
   }
 });
 
-// Admin Update Site Settings (Contact, Images & Theme)
+// Admin Update Site Settings (Contact, Images, Custom Cards & Theme)
 router.put('/site-settings', requireAdmin, async (req, res) => {
   try {
-    const { contact, images, theme } = req.body || {};
+    const { contact, images, customContent, theme } = req.body || {};
     if (isDbConnected()) {
       let doc = await SiteSettings.findOne({ key: 'default' });
       if (!doc) {
@@ -200,6 +235,14 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
           doc.images?.industryImages instanceof Map
             ? Object.fromEntries(doc.images.industryImages)
             : doc.images?.industryImages || {};
+        const currentClientImages =
+          doc.images?.clientImages instanceof Map
+            ? Object.fromEntries(doc.images.clientImages)
+            : doc.images?.clientImages || {};
+        const currentLeadershipImages =
+          doc.images?.leadershipImages instanceof Map
+            ? Object.fromEntries(doc.images.leadershipImages)
+            : doc.images?.leadershipImages || {};
         doc.images = {
           ...doc.images.toObject(),
           ...images,
@@ -211,9 +254,43 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
             ...currentIndImages,
             ...(images.industryImages || {}),
           },
+          clientImages: {
+            ...currentClientImages,
+            ...(images.clientImages || {}),
+          },
+          leadershipImages: {
+            ...currentLeadershipImages,
+            ...(images.leadershipImages || {}),
+          },
         };
       }
-      if (theme) {
+      if (customContent) {
+        doc.customContent = {
+          industries: Array.isArray(customContent.industries)
+            ? customContent.industries
+            : doc.customContent?.industries || [],
+          technologies: Array.isArray(customContent.technologies)
+            ? customContent.technologies
+            : doc.customContent?.technologies || [],
+          clients: Array.isArray(customContent.clients)
+            ? customContent.clients
+            : doc.customContent?.clients || [],
+        };
+      }
+      if (customContent) {
+      memoryStore.siteSettings.customContent = {
+        industries: Array.isArray(customContent.industries)
+          ? customContent.industries
+          : memoryStore.siteSettings.customContent.industries,
+        technologies: Array.isArray(customContent.technologies)
+          ? customContent.technologies
+          : memoryStore.siteSettings.customContent.technologies,
+        clients: Array.isArray(customContent.clients)
+          ? customContent.clients
+          : memoryStore.siteSettings.customContent.clients,
+      };
+    }
+    if (theme) {
         doc.theme = {
           ...(doc.theme ? doc.theme.toObject() : DEFAULT_SETTINGS.theme),
           ...theme,
@@ -245,6 +322,27 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
           ...memoryStore.siteSettings.images.industryImages,
           ...(images.industryImages || {}),
         },
+        clientImages: {
+          ...memoryStore.siteSettings.images.clientImages,
+          ...(images.clientImages || {}),
+        },
+        leadershipImages: {
+          ...memoryStore.siteSettings.images.leadershipImages,
+          ...(images.leadershipImages || {}),
+        },
+      };
+    }
+    if (customContent) {
+      memoryStore.siteSettings.customContent = {
+        industries: Array.isArray(customContent.industries)
+          ? customContent.industries
+          : memoryStore.siteSettings.customContent.industries,
+        technologies: Array.isArray(customContent.technologies)
+          ? customContent.technologies
+          : memoryStore.siteSettings.customContent.technologies,
+        clients: Array.isArray(customContent.clients)
+          ? customContent.clients
+          : memoryStore.siteSettings.customContent.clients,
       };
     }
     if (theme) {
@@ -412,9 +510,73 @@ router.get('/careers/jobs', async (_req, res) => {
       const jobs = await JobOpening.find({ isActive: true }).sort({ createdAt: -1 });
       return res.json({ success: true, source: 'mongodb', jobs });
     }
-    return res.json({ success: true, source: 'in-memory-fallback', jobs: defaultJobs });
+    return res.json({ success: true, source: 'in-memory-fallback', jobs: memoryStore.jobs });
   } catch (error) {
     return res.status(500).json({ success: false, message: 'Failed to load job openings', error: error.message });
+  }
+});
+
+// Admin Create Career Job Opening
+router.post('/admin/jobs', requireAdmin, async (req, res) => {
+  try {
+    const { title, department, location, employmentType, experience, summary } = req.body || {};
+    if (!title || !department || !location || !summary) {
+      return res.status(400).json({
+        success: false,
+        message: 'Title, department, location, and summary are required.',
+      });
+    }
+
+    if (isDbConnected()) {
+      const job = await JobOpening.create({
+        title,
+        department,
+        location,
+        employmentType: employmentType || 'Full-time',
+        experience: experience || '1-3 years',
+        summary,
+        isActive: true,
+      });
+      return res.status(201).json({ success: true, job });
+    }
+
+    const memJob = {
+      _id: `job-${Date.now()}`,
+      title,
+      department,
+      location,
+      employmentType: employmentType || 'Full-time',
+      experience: experience || '1-3 years',
+      summary,
+      isActive: true,
+    };
+    memoryStore.jobs.unshift(memJob);
+    return res.status(201).json({ success: true, job: memJob });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to create job opening', error: error.message });
+  }
+});
+
+// Admin Delete Career Job Opening
+router.delete('/admin/jobs/:id', requireAdmin, async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (isDbConnected()) {
+      const deleted = await JobOpening.findByIdAndDelete(id);
+      if (!deleted) {
+        return res.status(404).json({ success: false, message: 'Job opening not found.' });
+      }
+      return res.json({ success: true });
+    }
+
+    const before = memoryStore.jobs.length;
+    memoryStore.jobs = memoryStore.jobs.filter((j) => j._id !== id);
+    if (memoryStore.jobs.length === before) {
+      return res.status(404).json({ success: false, message: 'Job opening not found.' });
+    }
+    return res.json({ success: true });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to delete job opening', error: error.message });
   }
 });
 

@@ -36,6 +36,56 @@ const siteSettingsSchema = new mongoose.Schema(
         of: String,
         default: {},
       },
+      clientImages: {
+        type: Map,
+        of: String,
+        default: {},
+      },
+      leadershipImages: {
+        type: Map,
+        of: String,
+        default: {},
+      },
+    },
+    customContent: {
+      industries: {
+        type: [
+          {
+            id: String,
+            title: String,
+            summary: String,
+            needs: String,
+            relevantDivisions: [String],
+            imageUrl: String,
+          },
+        ],
+        default: [],
+      },
+      technologies: {
+        type: [
+          {
+            id: String,
+            title: String,
+            description: String,
+            linkLabel: String,
+            linkTo: String,
+            imageUrl: String,
+          },
+        ],
+        default: [],
+      },
+      clients: {
+        type: [
+          {
+            id: String,
+            name: String,
+            category: String,
+            work: String,
+            imageUrl: String,
+          },
+        ],
+        default: [],
+      },
     },
     theme: {
       navy: { type: String, default: '#0b2545' },

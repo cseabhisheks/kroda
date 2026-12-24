@@ -26,6 +26,7 @@ import {
   Clock,
   Globe,
 } from 'lucide-react';
+import PageBanner from '../components/PageBanner';
 import { useSite, parseApiResponse } from '../context/SiteContext';
 import { apiUrl } from '../config/api';
 import {
@@ -336,79 +337,75 @@ export default function AdminPage() {
     }));
   }
 
-  // Premium Login View
+  // Login View matching website style
   if (!isAdmin) {
     return (
-      <section className="min-h-[75vh] bg-[var(--kroda-mist)] flex items-center justify-center py-14 px-4">
-        <div className="w-full max-w-md bg-white border border-[#cbd5e1] rounded-xl shadow-xl overflow-hidden">
-          <div className="bg-[var(--kroda-navy)] text-white px-7 py-6 flex items-center justify-between">
-            <div>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[var(--kroda-orange)]">
-                <ShieldCheck className="w-3.5 h-3.5" /> Kroda Control Center
-              </span>
-              <h1 className="font-heading text-[24px] font-medium mt-1">Admin Sign In</h1>
-            </div>
-            <div className="w-11 h-11 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center">
-              <Lock className="w-5 h-5 text-[var(--kroda-orange)]" />
-            </div>
-          </div>
+      <div>
+        <PageBanner
+          breadcrumbs={[{ label: 'Admin Panel' }]}
+          title="Admin Login"
+          subtitle="Sign in to manage website images, hero slides, office contact details, and submissions."
+        />
+        <section className="bg-white">
+          <div className="kroda-container py-12 max-w-lg">
+            <form onSubmit={handleLogin} className="border border-[#cbd5e1] bg-white p-6 sm:p-8 flex flex-col gap-5">
+              <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-4">
+                <ShieldCheck className="w-5 h-5 text-[#1b75bc]" />
+                <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
+                  Administrator Sign In
+                </h2>
+              </div>
 
-          <form onSubmit={handleLogin} className="p-7 flex flex-col gap-5">
-            <p className="text-[14px] text-[#64748b] leading-relaxed">
-              Sign in to manage website images, hero carousel slides, office contact details, theme
-              colors, and customer submissions.
-            </p>
+              <div>
+                <label className="block text-[14px] font-medium text-[#0b2545] mb-1.5">
+                  Administrator Password
+                </label>
+                <div className="relative">
+                  <input
+                    type={showPassword ? 'text' : 'password'}
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="Enter admin password"
+                    className="w-full border border-[#cbd5e1] focus:border-[#1b75bc] focus:outline-none px-3.5 py-2.5 pr-11 text-[15px]"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-[#0b2545] cursor-pointer"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+                <p className="text-[13px] text-[#64748b] mt-1.5">
+                  Configured via server environment variable (<code>ADMIN_PASSWORD</code>).
+                </p>
+              </div>
 
-            <div>
-              <label className="block text-[13px] font-semibold text-[#0b2545] mb-1.5">
-                Administrator Password
-              </label>
-              <div className="relative">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter admin password"
-                  className="w-full border border-[#cbd5e1] focus:border-[#1b75bc] focus:outline-none rounded-lg px-4 py-3 pr-11 text-[15px]"
-                />
+              {loginError && (
+                <div className="flex items-start gap-2 p-3.5 text-[14px] bg-red-50 border border-red-300 text-red-900">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{loginError}</span>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-[#0b2545] cursor-pointer"
+                  type="submit"
+                  disabled={loggingIn}
+                  className="bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white py-3 px-6 rounded-[4px] text-[15px] transition-colors cursor-pointer"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  {loggingIn ? 'Authenticating...' : 'Sign In as Admin'}
                 </button>
+                <Link to="/" className="text-[14px] text-[#1b75bc] hover:underline">
+                  ← Back to Website
+                </Link>
               </div>
-              <p className="text-[12px] text-[#64748b] mt-1.5">
-                Configured via server environment variable (<code>ADMIN_PASSWORD</code>).
-              </p>
-            </div>
-
-            {loginError && (
-              <div className="flex items-start gap-2 p-3 text-[13px] bg-red-50 border border-red-200 text-red-800 rounded-lg">
-                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                <span>{loginError}</span>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loggingIn}
-              className="w-full bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white font-medium py-3 px-5 rounded-lg text-[15px] transition-all cursor-pointer shadow-sm"
-            >
-              {loggingIn ? 'Authenticating...' : 'Sign In to Admin Panel'}
-            </button>
-
-            <div className="text-center pt-1">
-              <Link to="/" className="text-[13px] text-[#64748b] hover:text-[#1b75bc]">
-                ← Return to Kroda Infotech Website
-              </Link>
-            </div>
-          </form>
-        </div>
-      </section>
+            </form>
+          </div>
+        </section>
+      </div>
     );
   }
 
@@ -438,7 +435,7 @@ export default function AdminPage() {
       searchable: (it) => `${it.name} ${it.company} ${it.email} ${it.phone} ${it.serviceDivision} ${it.message}`,
       renderDetails: (item) => (
         <>
-          <p className="font-semibold text-[15px] text-[#0b2545]">
+          <p className="font-medium text-[15px] text-[#0b2545]">
             {item.name}{' '}
             <span className="font-normal text-[#64748b]">({item.company || 'Individual'})</span>
             <span className="mx-2 text-[#cbd5e1]">•</span>
@@ -450,7 +447,7 @@ export default function AdminPage() {
             {item.cityOrStates ? ` • ${item.cityOrStates}` : ''}
             {item.monthlyVolume ? ` • Vol: ${item.monthlyVolume}` : ''}
           </p>
-          <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-lg px-3 py-2">
+          <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-[4px] px-3 py-2">
             {item.message}
           </p>
         </>
@@ -463,7 +460,7 @@ export default function AdminPage() {
       searchable: (it) => `${it.fullName} ${it.roleApplied} ${it.email} ${it.phone} ${it.city}`,
       renderDetails: (item) => (
         <>
-          <p className="font-semibold text-[15px] text-[#0b2545]">
+          <p className="font-medium text-[15px] text-[#0b2545]">
             {item.fullName}
             <span className="mx-2 text-[#cbd5e1]">•</span>
             <span className="text-[#1b75bc]">{item.roleApplied}</span>
@@ -478,7 +475,7 @@ export default function AdminPage() {
             </p>
           )}
           {item.notes && (
-            <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-lg px-3 py-2">
+            <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-[4px] px-3 py-2">
               {item.notes}
             </p>
           )}
@@ -492,7 +489,7 @@ export default function AdminPage() {
       searchable: (it) => `${it.reporterName} ${it.cityOrPinCode} ${it.phone} ${it.executiveNameOrId} ${it.description}`,
       renderDetails: (item) => (
         <>
-          <p className="font-semibold text-[15px] text-[#0b2545]">
+          <p className="font-medium text-[15px] text-[#0b2545]">
             {item.reporterName}
             <span className="mx-2 text-[#cbd5e1]">•</span>
             <span className="text-[#1b75bc]">{item.cityOrPinCode}</span>
@@ -503,7 +500,7 @@ export default function AdminPage() {
             {item.executiveNameOrId ? ` • Exec: ${item.executiveNameOrId}` : ''}
             {item.visitDate ? ` • Visit: ${item.visitDate}` : ''}
           </p>
-          <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-lg px-3 py-2">
+          <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-[4px] px-3 py-2">
             {item.description}
           </p>
         </>
@@ -516,7 +513,7 @@ export default function AdminPage() {
       searchable: (it) => `${it.name} ${it.category} ${it.email} ${it.phone} ${it.details}`,
       renderDetails: (item) => (
         <>
-          <p className="font-semibold text-[15px] text-[#0b2545]">
+          <p className="font-medium text-[15px] text-[#0b2545]">
             {item.name}
             <span className="mx-2 text-[#cbd5e1]">•</span>
             <span className="text-[#1b75bc]">{item.category}</span>
@@ -525,7 +522,7 @@ export default function AdminPage() {
             {item.email} • {item.phone}
             {item.referenceNumber ? ` • Ref: ${item.referenceNumber}` : ''}
           </p>
-          <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-lg px-3 py-2">
+          <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-[4px] px-3 py-2">
             {item.details}
           </p>
         </>
@@ -534,43 +531,43 @@ export default function AdminPage() {
   ];
 
   return (
-    <div className="bg-[var(--kroda-mist)] min-h-[82vh]">
-      {/* Executive Header Strip */}
-      <div className="bg-[var(--kroda-navy)] text-white border-b border-white/10">
-        <div className="kroda-container py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-[12px] uppercase tracking-widest text-[var(--kroda-orange)] font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Kroda Infotech • Administration</span>
-            </div>
-            <h1 className="font-heading text-[26px] sm:text-[32px] font-medium mt-1">
-              Website Control Panel
-            </h1>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
+    <div className="bg-white min-h-[82vh]">
+      <PageBanner
+        breadcrumbs={[{ label: 'Admin Panel' }]}
+        title="Website Control Panel"
+        subtitle="Manage live website images, hero slides, office contact details, submissions, and operational directory."
+      />
+
+      {/* Action Bar */}
+      <div className="bg-[#f2f5f9] border-b border-[#cbd5e1]">
+        <div className="kroda-container py-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-[14px] text-[#0b2545]">
+            Signed in as <strong>Administrator</strong>
+          </p>
+          <div className="flex items-center gap-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-[13px] bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 py-2 rounded-lg transition-colors"
+              className="inline-flex items-center gap-1.5 text-[14px] text-[#1b75bc] hover:underline"
             >
-              <ExternalLink className="w-3.5 h-3.5" /> View Live Site
+              <ExternalLink className="w-4 h-4" /> View Live Site
             </Link>
             <button
               type="button"
               onClick={logoutAdmin}
-              className="inline-flex items-center gap-1.5 text-[13px] bg-red-500/20 hover:bg-red-500/30 border border-red-400/30 text-white px-4 py-2 rounded-lg cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 text-[14px] border border-[#cbd5e1] bg-white hover:border-red-400 hover:text-red-700 text-[#0b2545] px-3.5 py-1.5 rounded-[4px] cursor-pointer transition-colors"
             >
-              <LogOut className="w-3.5 h-3.5" /> Sign Out
+              <LogOut className="w-4 h-4" /> Sign Out
             </button>
           </div>
         </div>
       </div>
 
       {/* Main Workspace */}
-      <div className="kroda-container py-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <div className="kroda-container py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Navigation Sidebar */}
-        <aside className="lg:col-span-3 bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-3 flex flex-col gap-1.5 lg:sticky lg:top-24">
-          <p className="px-3 pt-1 pb-2 text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
-            Workspace Sections
+        <aside className="lg:col-span-3 bg-[#f2f5f9] border border-[#cbd5e1] p-4 flex flex-col gap-1 lg:sticky lg:top-24">
+          <p className="font-heading text-[14px] font-medium text-[#0b2545] pb-2 mb-1 border-b border-[#cbd5e1]">
+            Admin Sections
           </p>
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -583,37 +580,25 @@ export default function AdminPage() {
                   setSaveMessage({ type: '', text: '' });
                   setSearchParams({ tab: item.id });
                 }}
-                className={`w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-lg text-left transition-all cursor-pointer ${
+                className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 border-l-2 text-left transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[var(--kroda-navy)] text-white shadow-sm'
-                    : 'text-[#0b2545] hover:bg-[#f8fafc]'
+                    ? 'border-[#f7941d] bg-white text-[#1b75bc]'
+                    : 'border-transparent text-[#0b2545] hover:bg-white/60'
                 }`}
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0">
                   <Icon
                     className={`w-4 h-4 shrink-0 ${
-                      active ? 'text-[var(--kroda-orange)]' : 'text-[#1b75bc]'
+                      active ? 'text-[#1b75bc]' : 'text-[#0b2545]'
                     }`}
                   />
                   <div className="truncate">
-                    <p className="font-heading text-[14px] font-medium truncate">{item.label}</p>
-                    <p
-                      className={`text-[11px] truncate ${
-                        active ? 'text-slate-300' : 'text-[#64748b]'
-                      }`}
-                    >
-                      {item.desc}
-                    </p>
+                    <p className="font-heading text-[15px] font-medium truncate">{item.label}</p>
+                    <p className="text-[12px] text-[#64748b] truncate">{item.desc}</p>
                   </div>
                 </div>
                 {typeof item.badge === 'number' && (
-                  <span
-                    className={`text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
-                      active
-                        ? 'bg-[var(--kroda-orange)] text-[#0b2545]'
-                        : 'bg-[#f2f5f9] text-[#0b2545] border border-[#cbd5e1]'
-                    }`}
-                  >
+                  <span className="text-[12px] font-medium px-2 py-0.5 bg-white border border-[#cbd5e1] text-[#0b2545] shrink-0">
                     {item.badge}
                   </span>
                 )}
@@ -626,51 +611,51 @@ export default function AdminPage() {
         <div className="lg:col-span-9 flex flex-col gap-6">
           {/* Live System & Queue Overview Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#cbd5e1] rounded-xl p-4 shadow-sm">
-              <div className="flex items-center justify-between text-[#64748b] text-[12px] font-medium">
+            <div className="bg-white border border-[#cbd5e1] p-4">
+              <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Backend Status</span>
-                <Activity className="w-4 h-4 text-emerald-600" />
+                <Activity className="w-4 h-4 text-[#1b75bc]" />
               </div>
-              <p className="font-heading text-[18px] font-semibold text-[#0b2545] mt-1 capitalize">
+              <p className="font-heading text-[20px] font-medium text-[#0b2545] mt-1 capitalize">
                 {healthInfo?.status === 'ok' ? 'Online' : 'Checking...'}
               </p>
-              <p className="text-[11px] text-[#64748b] mt-0.5 truncate">
+              <p className="text-[13px] text-[#64748b] mt-0.5 truncate">
                 DB: {healthInfo?.database || 'mongodb'}
               </p>
             </div>
-            <div className="bg-white border border-[#cbd5e1] rounded-xl p-4 shadow-sm">
-              <div className="flex items-center justify-between text-[#64748b] text-[12px] font-medium">
+            <div className="bg-white border border-[#cbd5e1] p-4">
+              <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Active Hero Slides</span>
                 <ImageIcon className="w-4 h-4 text-[#1b75bc]" />
               </div>
-              <p className="font-heading text-[18px] font-semibold text-[#0b2545] mt-1">
+              <p className="font-heading text-[20px] font-medium text-[#0b2545] mt-1">
                 {(imageForm.heroBannerUrls || []).length} Slides
               </p>
-              <p className="text-[11px] text-[#64748b] mt-0.5">
+              <p className="text-[13px] text-[#64748b] mt-0.5">
                 {Object.values(imageForm.divisionImages || {}).filter(Boolean).length}/8 Divisions set
               </p>
             </div>
-            <div className="bg-white border border-[#cbd5e1] rounded-xl p-4 shadow-sm">
-              <div className="flex items-center justify-between text-[#64748b] text-[12px] font-medium">
+            <div className="bg-white border border-[#cbd5e1] p-4">
+              <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Open Queue</span>
-                <Clock className="w-4 h-4 text-amber-600" />
+                <Clock className="w-4 h-4 text-[#f7941d]" />
               </div>
-              <p className="font-heading text-[18px] font-semibold text-[#0b2545] mt-1">
+              <p className="font-heading text-[20px] font-medium text-[#0b2545] mt-1">
                 {statusCounts.new + statusCounts.pending + statusCounts.working} Active
               </p>
-              <p className="text-[11px] text-[#64748b] mt-0.5">
+              <p className="text-[13px] text-[#64748b] mt-0.5">
                 {statusCounts.new} New • {statusCounts.working} Working
               </p>
             </div>
-            <div className="bg-white border border-[#cbd5e1] rounded-xl p-4 shadow-sm">
-              <div className="flex items-center justify-between text-[#64748b] text-[12px] font-medium">
+            <div className="bg-white border border-[#cbd5e1] p-4">
+              <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Solved Cases</span>
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                <CheckCircle2 className="w-4 h-4 text-[#1b75bc]" />
               </div>
-              <p className="font-heading text-[18px] font-semibold text-[#0b2545] mt-1">
+              <p className="font-heading text-[20px] font-medium text-[#0b2545] mt-1">
                 {statusCounts.solved} Resolved
               </p>
-              <p className="text-[11px] text-[#64748b] mt-0.5">
+              <p className="text-[13px] text-[#64748b] mt-0.5">
                 Out of {totalSubmissionsCount} total
               </p>
             </div>
@@ -678,7 +663,7 @@ export default function AdminPage() {
 
           {saveMessage.text && (
             <div
-              className={`flex items-start gap-2.5 p-4 text-[14px] rounded-xl border shadow-sm ${
+              className={`flex items-start gap-2.5 p-4 text-[14px] border ${
                 saveMessage.type === 'success'
                   ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
                   : 'bg-red-50 border-red-300 text-red-900'
@@ -696,7 +681,7 @@ export default function AdminPage() {
           {/* TAB 1: Contact & Offices */}
           {activeTab === 'contact' && (
             <form onSubmit={handleSaveContact} className="flex flex-col gap-6">
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-5">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-5">
                 <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-3.5">
                   <Phone className="w-5 h-5 text-[#1b75bc]" />
                   <div>
@@ -710,40 +695,40 @@ export default function AdminPage() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#0b2545] mb-1.5">
+                    <label className="block text-[13px] font-medium text-[#0b2545] mb-1.5">
                       Primary Phone
                     </label>
                     <input
                       type="text"
                       value={contactForm.phone1}
                       onChange={(e) => setContactForm({ ...contactForm, phone1: e.target.value })}
-                      className="w-full border border-[#cbd5e1] rounded-lg px-3.5 py-2.5 text-[15px]"
+                      className="w-full border border-[#cbd5e1] rounded-[4px] px-3.5 py-2.5 text-[15px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#0b2545] mb-1.5">
+                    <label className="block text-[13px] font-medium text-[#0b2545] mb-1.5">
                       Secondary Phone
                     </label>
                     <input
                       type="text"
                       value={contactForm.phone2}
                       onChange={(e) => setContactForm({ ...contactForm, phone2: e.target.value })}
-                      className="w-full border border-[#cbd5e1] rounded-lg px-3.5 py-2.5 text-[15px]"
+                      className="w-full border border-[#cbd5e1] rounded-[4px] px-3.5 py-2.5 text-[15px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#0b2545] mb-1.5">
+                    <label className="block text-[13px] font-medium text-[#0b2545] mb-1.5">
                       Business Email
                     </label>
                     <input
                       type="email"
                       value={contactForm.email}
                       onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                      className="w-full border border-[#cbd5e1] rounded-lg px-3.5 py-2.5 text-[15px]"
+                      className="w-full border border-[#cbd5e1] rounded-[4px] px-3.5 py-2.5 text-[15px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#0b2545] mb-1.5">
+                    <label className="block text-[13px] font-medium text-[#0b2545] mb-1.5">
                       Careers Email
                     </label>
                     <input
@@ -752,11 +737,11 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setContactForm({ ...contactForm, careersEmail: e.target.value })
                       }
-                      className="w-full border border-[#cbd5e1] rounded-lg px-3.5 py-2.5 text-[15px]"
+                      className="w-full border border-[#cbd5e1] rounded-[4px] px-3.5 py-2.5 text-[15px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#0b2545] mb-1.5">
+                    <label className="block text-[13px] font-medium text-[#0b2545] mb-1.5">
                       Grievance Email
                     </label>
                     <input
@@ -765,24 +750,24 @@ export default function AdminPage() {
                       onChange={(e) =>
                         setContactForm({ ...contactForm, grievanceEmail: e.target.value })
                       }
-                      className="w-full border border-[#cbd5e1] rounded-lg px-3.5 py-2.5 text-[15px]"
+                      className="w-full border border-[#cbd5e1] rounded-[4px] px-3.5 py-2.5 text-[15px]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[13px] font-semibold text-[#0b2545] mb-1.5">
+                    <label className="block text-[13px] font-medium text-[#0b2545] mb-1.5">
                       CIN Number
                     </label>
                     <input
                       type="text"
                       value={contactForm.cin}
                       onChange={(e) => setContactForm({ ...contactForm, cin: e.target.value })}
-                      className="w-full border border-[#cbd5e1] rounded-lg px-3.5 py-2.5 text-[15px]"
+                      className="w-full border border-[#cbd5e1] rounded-[4px] px-3.5 py-2.5 text-[15px]"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-4">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-4">
                 <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-3.5">
                   <Building2 className="w-5 h-5 text-[#1b75bc]" />
                   <div>
@@ -795,18 +780,18 @@ export default function AdminPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[13px] font-semibold text-[#0b2545] mb-1.5">
+                  <label className="block text-[13px] font-medium text-[#0b2545] mb-1.5">
                     Administration Office Address
                   </label>
                   <input
                     type="text"
                     value={contactForm.adminOffice}
                     onChange={(e) => setContactForm({ ...contactForm, adminOffice: e.target.value })}
-                    className="w-full border border-[#cbd5e1] rounded-lg px-3.5 py-2.5 text-[15px]"
+                    className="w-full border border-[#cbd5e1] rounded-[4px] px-3.5 py-2.5 text-[15px]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[13px] font-semibold text-[#0b2545] mb-1.5">
+                  <label className="block text-[13px] font-medium text-[#0b2545] mb-1.5">
                     Registered Office Address
                   </label>
                   <input
@@ -815,14 +800,14 @@ export default function AdminPage() {
                     onChange={(e) =>
                       setContactForm({ ...contactForm, registeredOffice: e.target.value })
                     }
-                    className="w-full border border-[#cbd5e1] rounded-lg px-3.5 py-2.5 text-[15px]"
+                    className="w-full border border-[#cbd5e1] rounded-[4px] px-3.5 py-2.5 text-[15px]"
                   />
                 </div>
                 <div className="pt-2">
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-2 bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white px-6 py-3 rounded-lg text-[15px] font-medium cursor-pointer shadow-sm"
+                    className="inline-flex items-center gap-2 bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white px-6 py-3 rounded-[4px] text-[15px] font-medium cursor-pointer shadow-sm"
                   >
                     <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save Contact Details'}
                   </button>
@@ -830,23 +815,23 @@ export default function AdminPage() {
               </div>
 
               {/* Live Contact Preview Card */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-3">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-3">
                 <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3">
                   <h3 className="font-heading text-[17px] font-medium text-[#0b2545]">
                     Live Website Footer &amp; Contact Preview
                   </h3>
                   <span className="text-[12px] text-[#64748b]">Real-time preview</span>
                 </div>
-                <div className="bg-[var(--kroda-navy)] text-white rounded-lg p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+                <div className="bg-[var(--kroda-navy)] text-white rounded-[4px] p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
                   <div>
-                    <p className="font-semibold text-[var(--kroda-orange)] mb-1">Phones &amp; Emails</p>
+                    <p className="font-medium text-[var(--kroda-orange)] mb-1">Phones &amp; Emails</p>
                     <p>Phones: {[contactForm.phone1, contactForm.phone2].filter(Boolean).join(' / ') || '—'}</p>
                     <p>Business: {contactForm.email || '—'}</p>
                     <p>Careers: {contactForm.careersEmail || '—'}</p>
                     <p>Grievance: {contactForm.grievanceEmail || '—'}</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-[var(--kroda-orange)] mb-1">Registered &amp; Admin Offices</p>
+                    <p className="font-medium text-[var(--kroda-orange)] mb-1">Registered &amp; Admin Offices</p>
                     <p>Admin: {contactForm.adminOffice || '—'}</p>
                     <p className="mt-1">Registered: {contactForm.registeredOffice || '—'}</p>
                     <p className="mt-1 text-slate-300">CIN: {contactForm.cin || '—'}</p>
@@ -860,7 +845,7 @@ export default function AdminPage() {
           {activeTab === 'images' && (
             <form onSubmit={handleSaveImages} className="flex flex-col gap-6">
               {/* Top Action Bar */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="bg-white border border-[#cbd5e1]  p-5 flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">
                     Media &amp; Image Manager
@@ -872,14 +857,14 @@ export default function AdminPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white px-5 py-2.5 rounded-lg text-[14px] font-medium cursor-pointer shadow-sm"
+                  className="inline-flex items-center gap-2 bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white px-5 py-2.5 rounded-[4px] text-[14px] font-medium cursor-pointer shadow-sm"
                 >
                   <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save All Images'}
                 </button>
               </div>
 
               {/* Multi-Image Hero Slider Card */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-4">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#cbd5e1] pb-4">
                   <div>
                     <p className="font-heading text-[18px] font-medium text-[#0b2545]">
@@ -889,7 +874,7 @@ export default function AdminPage() {
                       Upload multiple pictures to automatically slide in the Home Hero section.
                     </p>
                   </div>
-                  <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-[var(--kroda-navy)] hover:opacity-95 text-white px-4 py-2.5 rounded-lg cursor-pointer shadow-sm">
+                  <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-[var(--kroda-navy)] hover:opacity-95 text-white px-4 py-2.5 rounded-[4px] cursor-pointer shadow-sm">
                     <Upload className="w-4 h-4 text-[var(--kroda-orange)]" />
                     <span>
                       {uploadingKey === 'heroBannerUrls' ? 'Uploading...' : 'Upload Hero Pictures'}
@@ -910,19 +895,19 @@ export default function AdminPage() {
                     value={newHeroUrl}
                     onChange={(e) => setNewHeroUrl(e.target.value)}
                     placeholder="Or paste an image URL (https://... or /api/media/...)"
-                    className="flex-1 border border-[#cbd5e1] rounded-lg bg-white px-3.5 py-2.5 text-[14px]"
+                    className="flex-1 border border-[#cbd5e1] rounded-[4px] bg-white px-3.5 py-2.5 text-[14px]"
                   />
                   <button
                     type="button"
                     onClick={handleAddHeroUrl}
-                    className="inline-flex items-center justify-center gap-1.5 bg-[#f8fafc] border border-[#cbd5e1] hover:border-[#1b75bc] text-[#0b2545] font-medium px-4 py-2.5 text-[14px] rounded-lg cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#f8fafc] border border-[#cbd5e1] hover:border-[#1b75bc] text-[#0b2545] font-medium px-4 py-2.5 text-[14px] rounded-[4px] cursor-pointer"
                   >
                     <Plus className="w-4 h-4" /> Add Slide
                   </button>
                 </div>
 
                 {(imageForm.heroBannerUrls || []).length === 0 ? (
-                  <div className="border border-dashed border-[#cbd5e1] rounded-lg p-6 text-center text-[13px] text-[#64748b]">
+                  <div className="border border-dashed border-[#cbd5e1] rounded-[4px] p-6 text-center text-[13px] text-[#64748b]">
                     No hero slides added yet. Upload one or more pictures above to enable the auto-sliding hero banner.
                   </div>
                 ) : (
@@ -930,7 +915,7 @@ export default function AdminPage() {
                     {(imageForm.heroBannerUrls || []).map((url, idx) => (
                       <div
                         key={`${url}-${idx}`}
-                        className="bg-[#f8fafc] border border-[#cbd5e1] rounded-lg overflow-hidden flex flex-col"
+                        className="bg-[#f8fafc] border border-[#cbd5e1] rounded-[4px] overflow-hidden flex flex-col"
                       >
                         <div className="relative h-36 bg-slate-200">
                           <img
@@ -938,7 +923,7 @@ export default function AdminPage() {
                             alt={`Hero Slide ${idx + 1}`}
                             className="h-full w-full object-cover"
                           />
-                          <span className="absolute top-2 left-2 bg-[var(--kroda-navy)]/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded">
+                          <span className="absolute top-2 left-2 bg-[var(--kroda-navy)]/90 text-white text-[11px] font-medium px-2 py-0.5 rounded">
                             Slide #{idx + 1}
                           </span>
                         </div>
@@ -959,7 +944,7 @@ export default function AdminPage() {
               </div>
 
               {/* Core Brand & Page Slots */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-4">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-4">
                 <h3 className="font-heading text-[18px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
                   Brand &amp; Core Page Images
                 </h3>
@@ -972,7 +957,7 @@ export default function AdminPage() {
                   ].map((slot) => (
                     <div
                       key={slot.key}
-                      className="border border-[#cbd5e1] rounded-lg p-4 flex flex-col gap-3 bg-[#f8fafc]"
+                      className="border border-[#cbd5e1] rounded-[4px] p-4 flex flex-col gap-3 bg-[#f8fafc]"
                     >
                       <p className="font-heading text-[15px] font-medium text-[#0b2545]">
                         {slot.label}
@@ -993,9 +978,9 @@ export default function AdminPage() {
                         value={imageForm[slot.key] || ''}
                         onChange={(e) => setImageForm({ ...imageForm, [slot.key]: e.target.value })}
                         placeholder="Image URL (e.g. /kroda-logo.png or https://...)"
-                        className="w-full border border-[#cbd5e1] rounded-lg bg-white px-3 py-2 text-[13px]"
+                        className="w-full border border-[#cbd5e1] rounded-[4px] bg-white px-3 py-2 text-[13px]"
                       />
-                      <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-white border border-[#cbd5e1] hover:border-[#1b75bc] px-3.5 py-2 rounded-lg w-fit cursor-pointer">
+                      <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-white border border-[#cbd5e1] hover:border-[#1b75bc] px-3.5 py-2 rounded-[4px] w-fit cursor-pointer">
                         <Upload className="w-4 h-4 text-[#1b75bc]" />
                         <span>{uploadingKey === slot.key ? 'Uploading...' : 'Upload Image File'}</span>
                         <input
@@ -1011,7 +996,7 @@ export default function AdminPage() {
               </div>
 
               {/* Service Divisions 13.1 - 13.8 */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-4">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-4">
                 <h3 className="font-heading text-[18px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
                   Service Division Showcase Images (13.1 – 13.8)
                 </h3>
@@ -1021,7 +1006,7 @@ export default function AdminPage() {
                     return (
                       <div
                         key={div.slug}
-                        className="border border-[#cbd5e1] rounded-lg p-4 flex flex-col gap-2.5 bg-[#f8fafc]"
+                        className="border border-[#cbd5e1] rounded-[4px] p-4 flex flex-col gap-2.5 bg-[#f8fafc]"
                       >
                         <p className="font-heading text-[14px] font-medium text-[#0b2545]">
                           {div.code} – {div.title}
@@ -1043,9 +1028,9 @@ export default function AdminPage() {
                             }))
                           }
                           placeholder="Paste image URL or upload below"
-                          className="w-full border border-[#cbd5e1] rounded-lg bg-white px-3 py-2 text-[13px]"
+                          className="w-full border border-[#cbd5e1] rounded-[4px] bg-white px-3 py-2 text-[13px]"
                         />
-                        <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-white border border-[#cbd5e1] hover:border-[#1b75bc] px-3 py-1.5 rounded-lg w-fit cursor-pointer">
+                        <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-white border border-[#cbd5e1] hover:border-[#1b75bc] px-3 py-1.5 rounded-[4px] w-fit cursor-pointer">
                           <Upload className="w-4 h-4 text-[#1b75bc]" />
                           <span>{uploadingKey === div.slug ? 'Uploading...' : 'Upload Image'}</span>
                           <input
@@ -1062,7 +1047,7 @@ export default function AdminPage() {
               </div>
 
               {/* Industries We Serve */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-4">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-4">
                 <h3 className="font-heading text-[18px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
                   Industries We Serve Images (06)
                 </h3>
@@ -1072,7 +1057,7 @@ export default function AdminPage() {
                     return (
                       <div
                         key={ind.id}
-                        className="border border-[#cbd5e1] rounded-lg p-4 flex flex-col gap-2.5 bg-[#f8fafc]"
+                        className="border border-[#cbd5e1] rounded-[4px] p-4 flex flex-col gap-2.5 bg-[#f8fafc]"
                       >
                         <p className="font-heading text-[14px] font-medium text-[#0b2545]">
                           {ind.title}
@@ -1094,9 +1079,9 @@ export default function AdminPage() {
                             }))
                           }
                           placeholder="Paste image URL or upload below"
-                          className="w-full border border-[#cbd5e1] rounded-lg bg-white px-3 py-2 text-[13px]"
+                          className="w-full border border-[#cbd5e1] rounded-[4px] bg-white px-3 py-2 text-[13px]"
                         />
-                        <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-white border border-[#cbd5e1] hover:border-[#1b75bc] px-3 py-1.5 rounded-lg w-fit cursor-pointer">
+                        <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-white border border-[#cbd5e1] hover:border-[#1b75bc] px-3 py-1.5 rounded-[4px] w-fit cursor-pointer">
                           <Upload className="w-4 h-4 text-[#1b75bc]" />
                           <span>{uploadingKey === ind.id ? 'Uploading...' : 'Upload Image'}</span>
                           <input
@@ -1131,13 +1116,13 @@ export default function AdminPage() {
                       key={card.key}
                       type="button"
                       onClick={() => setSubCategory(active ? 'all' : card.key)}
-                      className={`text-left bg-white border rounded-xl p-4 shadow-sm transition-all cursor-pointer ${
+                      className={`text-left bg-white border  p-4 shadow-sm transition-all cursor-pointer ${
                         active
                           ? 'border-[#1b75bc] ring-2 ring-[#1b75bc]/20'
                           : 'border-[#cbd5e1] hover:border-[#1b75bc]'
                       }`}
                     >
-                      <p className="font-heading text-[26px] font-semibold text-[#0b2545]">
+                      <p className="font-heading text-[26px] font-medium text-[#0b2545]">
                         {card.count}
                       </p>
                       <p className="text-[13px] font-medium text-[#64748b] mt-0.5">{card.label}</p>
@@ -1147,10 +1132,10 @@ export default function AdminPage() {
               </div>
 
               {/* Search & Filter Toolbar */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-4 flex flex-col gap-3">
+              <div className="bg-white border border-[#cbd5e1]  p-4 flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#cbd5e1] pb-3">
                   <div className="flex flex-wrap items-center gap-2 text-[12px]">
-                    <span className="font-semibold text-[#0b2545]">Queue Breakdown:</span>
+                    <span className="font-medium text-[#0b2545]">Queue Breakdown:</span>
                     <span className="px-2.5 py-0.5 rounded-full border bg-slate-100 text-slate-800 border-slate-300">
                       New: {statusCounts.new}
                     </span>
@@ -1168,7 +1153,7 @@ export default function AdminPage() {
                     type="button"
                     onClick={fetchSubmissions}
                     disabled={refreshingSubs}
-                    className="inline-flex items-center gap-1.5 text-[12px] font-medium border border-[#cbd5e1] hover:border-[#1b75bc] px-3 py-1.5 rounded-lg cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-[12px] font-medium border border-[#cbd5e1] hover:border-[#1b75bc] px-3 py-1.5 rounded-[4px] cursor-pointer"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${refreshingSubs ? 'animate-spin' : ''}`} />
                     {refreshingSubs ? 'Refreshing...' : 'Refresh'}
@@ -1183,7 +1168,7 @@ export default function AdminPage() {
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search by name, email, phone, company, or message..."
-                      className="w-full border border-[#cbd5e1] rounded-lg pl-10 pr-3.5 py-2 text-[14px]"
+                      className="w-full border border-[#cbd5e1] rounded-[4px] pl-10 pr-3.5 py-2 text-[14px]"
                     />
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
@@ -1191,7 +1176,7 @@ export default function AdminPage() {
                     <select
                       value={statusFilter}
                       onChange={(e) => setStatusFilter(e.target.value)}
-                      className="border border-[#cbd5e1] bg-white rounded-lg px-3 py-2 text-[13px]"
+                      className="border border-[#cbd5e1] bg-white rounded-[4px] px-3 py-2 text-[13px]"
                     >
                       <option value="all">All Statuses</option>
                       <option value="new">New</option>
@@ -1214,7 +1199,7 @@ export default function AdminPage() {
                       key={tab.id}
                       type="button"
                       onClick={() => setSubCategory(tab.id)}
-                      className={`px-3 py-1.5 text-[12px] font-medium rounded-lg border cursor-pointer transition-colors ${
+                      className={`px-3 py-1.5 text-[12px] font-medium rounded-[4px] border cursor-pointer transition-colors ${
                         subCategory === tab.id
                           ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
                           : 'bg-[#f8fafc] text-[#222] border-[#cbd5e1] hover:border-[#1b75bc]'
@@ -1241,13 +1226,13 @@ export default function AdminPage() {
                   return (
                     <div
                       key={section.type}
-                      className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-5"
+                      className="bg-white border border-[#cbd5e1]  p-5"
                     >
                       <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3 mb-3">
                         <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">
                           {section.title}
                         </h3>
-                        <span className="text-[12px] font-semibold bg-[#f2f5f9] border border-[#cbd5e1] text-[#0b2545] px-2.5 py-0.5 rounded-full">
+                        <span className="text-[12px] font-medium bg-[#f2f5f9] border border-[#cbd5e1] text-[#0b2545] px-2.5 py-0.5 rounded-full">
                           {filteredItems.length}
                         </span>
                       </div>
@@ -1269,7 +1254,7 @@ export default function AdminPage() {
                                 <div className="flex-1">{section.renderDetails(item)}</div>
                                 <div className="flex items-center gap-2 shrink-0">
                                   <span
-                                    className={`text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 border rounded-full ${badgeClasses}`}
+                                    className={`text-[11px] font-medium uppercase tracking-wider px-2.5 py-1 border rounded-full ${badgeClasses}`}
                                   >
                                     {st}
                                   </span>
@@ -1280,7 +1265,7 @@ export default function AdminPage() {
                                       handleStatusChange(section.type, item._id, e.target.value)
                                     }
                                     aria-label={`Change status for ${item._id}`}
-                                    className="border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-[13px] rounded-lg cursor-pointer"
+                                    className="border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-[13px] rounded-[4px] cursor-pointer"
                                   >
                                     <option value="new">New</option>
                                     <option value="pending">Pending</option>
@@ -1303,7 +1288,7 @@ export default function AdminPage() {
           {activeTab === 'operations' && (
             <div className="flex flex-col gap-6">
               {/* Pan-India & Workforce Metrics */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-4">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-4">
                 <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-3">
                   <Globe className="w-5 h-5 text-[#1b75bc]" />
                   <div>
@@ -1317,8 +1302,8 @@ export default function AdminPage() {
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {[...HOME_STATS, ...NETWORK_STATS].map((stat) => (
-                    <div key={stat.label} className="bg-[#f8fafc] border border-[#cbd5e1] rounded-lg p-3.5">
-                      <p className="font-heading text-[20px] font-semibold text-[#0b2545]">
+                    <div key={stat.label} className="bg-[#f8fafc] border border-[#cbd5e1] rounded-[4px] p-3.5">
+                      <p className="font-heading text-[20px] font-medium text-[#0b2545]">
                         {stat.value}
                       </p>
                       <p className="text-[12px] text-[#64748b] mt-0.5">{stat.label}</p>
@@ -1328,7 +1313,7 @@ export default function AdminPage() {
               </div>
 
               {/* 8 Service Divisions Directory */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-4">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-4">
                 <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3">
                   <div className="flex items-center gap-2.5">
                     <Layers className="w-5 h-5 text-[#1b75bc]" />
@@ -1342,7 +1327,7 @@ export default function AdminPage() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {SERVICE_DIVISIONS.map((div) => (
-                    <div key={div.slug} className="border border-[#cbd5e1] rounded-lg p-4 bg-[#f8fafc]">
+                    <div key={div.slug} className="border border-[#cbd5e1] rounded-[4px] p-4 bg-[#f8fafc]">
                       <div className="flex items-center justify-between gap-2">
                         <p className="font-heading text-[15px] font-medium text-[#0b2545]">
                           {div.code} – {div.title}
@@ -1364,7 +1349,7 @@ export default function AdminPage() {
               </div>
 
               {/* Active Job Openings */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-4">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-4">
                 <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3">
                   <div className="flex items-center gap-2.5">
                     <Briefcase className="w-5 h-5 text-[#1b75bc]" />
@@ -1385,7 +1370,7 @@ export default function AdminPage() {
                           {job.department} • {job.location} • Exp: {job.experience}
                         </p>
                       </div>
-                      <span className="text-[11px] font-semibold bg-[#f2f5f9] border border-[#cbd5e1] text-[#1b75bc] px-2.5 py-1 rounded-full w-fit">
+                      <span className="text-[11px] font-medium bg-[#f2f5f9] border border-[#cbd5e1] text-[#1b75bc] px-2.5 py-1 rounded-full w-fit">
                         {job.employmentType}
                       </span>
                     </div>
@@ -1394,7 +1379,7 @@ export default function AdminPage() {
               </div>
 
               {/* Leadership Roster */}
-              <div className="bg-white border border-[#cbd5e1] rounded-xl shadow-sm p-6 flex flex-col gap-4">
+              <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-4">
                 <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3">
                   <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
                     Leadership Roster ({LEADERSHIP.length})
@@ -1405,7 +1390,7 @@ export default function AdminPage() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {LEADERSHIP.map((person) => (
-                    <div key={person.name} className="border border-[#cbd5e1] rounded-lg p-3.5 bg-[#f8fafc]">
+                    <div key={person.name} className="border border-[#cbd5e1] rounded-[4px] p-3.5 bg-[#f8fafc]">
                       <p className="font-heading text-[14px] font-medium text-[#0b2545]">
                         {person.name}
                       </p>
