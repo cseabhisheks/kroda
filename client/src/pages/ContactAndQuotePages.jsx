@@ -4,6 +4,7 @@ import { MapPin, Phone, Mail, Building2, Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import { SERVICE_DIVISIONS } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
+import { apiUrl } from '../config/api';
 
 export function ContactUsPage() {
   const { settings, isAdmin } = useSite();
@@ -26,7 +27,7 @@ export function ContactUsPage() {
     setSubmitting(true);
     setStatus({ type: '', message: '' });
     try {
-      const res = await fetch('/api/enquiries', {
+      const res = await fetch(apiUrl('/api/enquiries'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -261,7 +262,7 @@ export function RequestQuotePage() {
     setSubmitting(true);
     setStatus({ type: '', message: '' });
     try {
-      const res = await fetch('/api/enquiries', {
+      const res = await fetch(apiUrl('/api/enquiries'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),

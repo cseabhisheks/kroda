@@ -3,6 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { Lock, LogOut, Image as ImageIcon, Phone, Inbox, Upload, Save, Trash2, Plus } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import { useSite, parseApiResponse } from '../context/SiteContext';
+import { apiUrl } from '../config/api';
 import { SERVICE_DIVISIONS, INDUSTRIES } from '../data/krodaData';
 
 export default function AdminPage() {
@@ -87,7 +88,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     if (isAdmin && activeTab === 'submissions' && adminToken) {
-      fetch('/api/admin/submissions', {
+      fetch(apiUrl('/api/admin/submissions'), {
         headers: { 'x-admin-token': adminToken },
       })
         .then((res) => res.json())
@@ -191,7 +192,7 @@ export default function AdminPage() {
     setUpdatingStatusId(id);
     setSaveMessage({ type: '', text: '' });
     try {
-      const res = await fetch(`/api/admin/submissions/${type}/${id}/status`, {
+      const res = await fetch(apiUrl(`/api/admin/submissions/${type}/${id}/status`), {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

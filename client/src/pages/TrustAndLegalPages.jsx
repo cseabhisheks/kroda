@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import PageBanner from '../components/PageBanner';
 import { COMPANY_INFO } from '../data/krodaData';
+import { apiUrl } from '../config/api';
 
 export function ReportFraudPage() {
   const [form, setForm] = useState({
@@ -18,7 +19,7 @@ export function ReportFraudPage() {
     e.preventDefault();
     setStatus({ type: '', message: '' });
     try {
-      const res = await fetch('/api/fraud-reports', {
+      const res = await fetch(apiUrl('/api/fraud-reports'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
@@ -131,7 +132,7 @@ export function GrievancesPage() {
     e.preventDefault();
     setStatus({ type: '', message: '' });
     try {
-      const res = await fetch('/api/grievances', {
+      const res = await fetch(apiUrl('/api/grievances'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),

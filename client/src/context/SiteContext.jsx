@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { COMPANY_INFO } from '../data/krodaData';
+import { apiUrl, API_BASE_URL } from '../config/api';
 
 const DEFAULT_SETTINGS = {
   contact: {
@@ -64,8 +65,9 @@ export async function parseApiResponse(res) {
     return JSON.parse(text);
   } catch {
     if (res.status >= 500) {
+      const target = API_BASE_URL || 'http://localhost:5000';
       throw new Error(
-        'Cannot reach the backend API server (http://localhost:5000). Please start the server: cd server && npm run dev'
+        `Cannot reach the backend API server (${target}). Please start the server or check VITE_API_URL in client/.env`
       );
     }
     throw new Error(text.slice(0, 160));
@@ -105,7 +107,7 @@ export function SiteProvider({ children }) {
 
   async function fetchSettings() {
     try {
-      const res = await fetch('/api/site-settings');
+      const res = await fetch(apiUrl('/api/site-settings'));
       const data = await parseApiResponse(res);
       if (res.ok && data.settings) {
         setSettings(data.settings);
@@ -128,7 +130,7 @@ export function SiteProvider({ children }) {
       setIsAdmin(false);
       return;
     }
-    fetch('/api/admin/verify', {
+    fetch(apiUrl('/api/admin/verify'), {
       headers: { 'x-admin-token': adminToken },
     })
       .then((res) => {
@@ -157,7 +159,7 @@ export function SiteProvider({ children }) {
   }
 
   async function loginAdmin(password) {
-    const res = await fetch('/api/admin/login', {
+    const res = await fetch(apiUrl('/api/admin/login'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ password }),
@@ -172,7 +174,7 @@ export function SiteProvider({ children }) {
 
   async function logoutAdmin() {
     if (adminToken) {
-      await fetch('/api/admin/logout', {
+      await fetch(apiUrl('/api/admin/logout'), {
         method: 'POST',
         headers: { 'x-admin-token': adminToken },
       }).catch(() => {});
@@ -183,7 +185,7 @@ export function SiteProvider({ children }) {
   }
 
   async function updateSiteSettings(payload) {
-    const res = await fetch('/api/site-settings', {
+    const res = await fetch(apiUrl('/api/site-settings'), {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -205,7 +207,7 @@ export function SiteProvider({ children }) {
       reader.readAsDataURL(file);
     });
 
-    const res = await fetch('/api/admin/upload-image', {
+    const res = await fetch(apiUrl('/api/admin/upload-image'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

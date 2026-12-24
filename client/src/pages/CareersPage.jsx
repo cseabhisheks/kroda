@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import PageBanner from '../components/PageBanner';
 import { COMPANY_INFO } from '../data/krodaData';
+import { apiUrl } from '../config/api';
 
 export default function CareersPage() {
   const [jobs, setJobs] = useState([]);
@@ -20,7 +21,7 @@ export default function CareersPage() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    fetch('/api/careers/jobs')
+    fetch(apiUrl('/api/careers/jobs'))
       .then((res) => res.json())
       .then((data) => {
         if (data.jobs) {
@@ -44,7 +45,7 @@ export default function CareersPage() {
     setSubmitting(true);
     setStatus({ type: '', message: '' });
     try {
-      const res = await fetch('/api/careers/apply', {
+      const res = await fetch(apiUrl('/api/careers/apply'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
