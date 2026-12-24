@@ -30,7 +30,7 @@ export const NETWORK_STATS = [
 
 export const SERVICE_DIVISIONS = [
   {
-    code: '13.1',
+    code: '1',
     slug: 'contact-centre-solutions',
     title: 'Contact Centre Solutions',
     shortTitle: 'Contact Centre Solutions',
@@ -91,7 +91,7 @@ export const SERVICE_DIVISIONS = [
     ],
   },
   {
-    code: '13.2',
+    code: '2',
     slug: 'field-verification-collection',
     title: 'Field Verification & Collection',
     shortTitle: 'Field Verification & Collection',
@@ -140,7 +140,7 @@ export const SERVICE_DIVISIONS = [
     ],
   },
   {
-    code: '13.3',
+    code: '3',
     slug: 'risk-fraud-control',
     title: 'Risk & Fraud Control',
     shortTitle: 'Risk & Fraud Control',
@@ -195,7 +195,7 @@ export const SERVICE_DIVISIONS = [
     ],
   },
   {
-    code: '13.4',
+    code: '4',
     slug: 'hrms-payroll-management',
     title: 'HRMS & Payroll Management',
     shortTitle: 'HRMS & Payroll Management',
@@ -244,7 +244,7 @@ export const SERVICE_DIVISIONS = [
     ],
   },
   {
-    code: '13.5',
+    code: '5',
     slug: 'data-processing-digitization',
     title: 'Data Processing & Digitization',
     shortTitle: 'Data Processing & Digitization',
@@ -293,7 +293,7 @@ export const SERVICE_DIVISIONS = [
     ],
   },
   {
-    code: '13.6',
+    code: '6',
     slug: 'document-records-management',
     title: 'Document & Records Management',
     shortTitle: 'Document & Records Management',
@@ -342,7 +342,7 @@ export const SERVICE_DIVISIONS = [
     ],
   },
   {
-    code: '13.7',
+    code: '7',
     slug: 'third-party-logistics',
     title: 'Third Party Logistics (3PL)',
     shortTitle: 'Third Party Logistics (3PL)',
@@ -385,7 +385,7 @@ export const SERVICE_DIVISIONS = [
     ],
   },
   {
-    code: '13.8',
+    code: '8',
     slug: 'it-financial-services',
     title: 'IT & Financial Services',
     shortTitle: 'IT & Financial Services',
