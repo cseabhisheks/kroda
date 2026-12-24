@@ -3,6 +3,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const express = require('express');
 const mongoose = require('mongoose');
+const { env, isAdminAuthConfigured } = require('../config/env');
 const Enquiry = require('../models/Enquiry');
 const JobOpening = require('../models/JobOpening');
 const CareerApplication = require('../models/CareerApplication');
@@ -13,8 +14,16 @@ const defaultJobs = require('../data/seedJobs');
 
 const router = express.Router();
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'kroda@admin2026';
-const activeAdminTokens = new Set();
+const activeAdminSessions = new Map();
+
+function verifyAdminPassword(candidate) {
+  if (!isAdminAuthConfigured() || typeof candidate !== 'string' || !candidate) {
+    return false;
+  }
+  const expectedDigest = crypto.createHash('sha256').update(env.admin.password).digest();
+  const actualDigest = crypto.createHash('sha256').update(candidate).digest();
+  return crypto.timingSafeEqual(expectedDigest, actualDigest);
+}
 
 const DEFAULT_SETTINGS = {
   contact: {
@@ -61,7 +70,9 @@ function isDbConnected() {
 
 function requireAdmin(req, res, next) {
   const token = req.headers['x-admin-token'];
-  if (!token || !activeAdminTokens.has(token)) {
+  const session = token ? activeAdminSessions.get(token) : null;
+  if (!session || session.expiresAt <= Date.now()) {
+    if (token) activeAdminSessions.delete(token);
     return res.status(401).json({ success: false, message: 'Admin authentication required.' });
   }
   return next();
@@ -116,20 +127,27 @@ router.get('/health', (_req, res) => {
   });
 });
 
-// Admin Login
+// Admin Login (Externalized via ADMIN_PASSWORD environment variable)
 router.post('/admin/login', (req, res) => {
+  if (!isAdminAuthConfigured()) {
+    return res.status(503).json({
+      success: false,
+      message: 'Admin authentication is not configured. Set ADMIN_PASSWORD in server environment variables.',
+    });
+  }
   const { password } = req.body || {};
-  if (!password || password !== ADMIN_PASSWORD) {
+  if (!verifyAdminPassword(password)) {
     return res.status(401).json({ success: false, message: 'Invalid admin password.' });
   }
-  const token = crypto.randomBytes(24).toString('hex');
-  activeAdminTokens.add(token);
+  const token = crypto.randomBytes(32).toString('hex');
+  const ttlMs = env.admin.sessionTtlHours * 60 * 60 * 1000;
+  activeAdminSessions.set(token, { expiresAt: Date.now() + ttlMs });
   return res.json({ success: true, token, message: 'Admin authenticated.' });
 });
 
 router.post('/admin/logout', (req, res) => {
   const token = req.headers['x-admin-token'];
-  if (token) activeAdminTokens.delete(token);
+  if (token) activeAdminSessions.delete(token);
   return res.json({ success: true });
 });
 

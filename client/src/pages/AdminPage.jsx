@@ -284,9 +284,6 @@ export default function AdminPage() {
                   placeholder="Enter admin password"
                   className="w-full border border-[#cbd5e1] px-3.5 py-2.5 text-[15px]"
                 />
-                <p className="text-[12px] text-[#64748b] mt-1">
-                  Default local password: <code>kroda@admin2026</code>
-                </p>
               </div>
               {loginError && (
                 <div className="p-3 text-[14px] bg-red-50 border border-red-300 text-red-900">

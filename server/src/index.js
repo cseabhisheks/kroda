@@ -1,14 +1,14 @@
-require('dotenv').config();
 const path = require('path');
 const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
+const { env } = require('./config/env');
 const apiRoutes = require('./routes/api');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/kroda_infotech';
+const PORT = env.port;
+const MONGODB_URI = env.mongodbUri;
 
 const uploadsDir = path.join(__dirname, '..', 'uploads');
 if (!fs.existsSync(uploadsDir)) {
@@ -17,7 +17,7 @@ if (!fs.existsSync(uploadsDir)) {
 
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN ? [process.env.CLIENT_ORIGIN, 'http://localhost:5173', 'http://localhost:5174'] : true,
+    origin: env.clientOrigins.length > 0 ? env.clientOrigins : true,
     credentials: true,
   })
 );

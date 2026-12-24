@@ -117,15 +117,14 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setOpenMenu(openMenu === 'about' ? null : 'about')}
-                className={`font-heading text-[15px] font-medium flex items-center gap-1 transition-colors cursor-pointer ${
-                  isActive('/about') ||
+                className={`font-heading text-[15px] font-medium flex items-center gap-1 transition-colors cursor-pointer ${isActive('/about') ||
                   isActive('/our-mission') ||
                   isActive('/our-values') ||
                   isActive('/why-choose-us') ||
                   isActive('/our-approach')
-                    ? 'text-[#f7941d]'
-                    : 'text-[#0b2545] hover:text-[#1b75bc]'
-                }`}
+                  ? 'text-[#f7941d]'
+                  : 'text-[#0b2545] hover:text-[#1b75bc]'
+                  }`}
               >
                 About Us <ChevronDown className="w-4 h-4" />
               </button>
@@ -162,47 +161,42 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setOpenMenu(openMenu === 'services' ? null : 'services')}
-              className={`font-heading text-[15px] font-medium flex items-center gap-1 transition-colors cursor-pointer ${
-                isActive('/services') || isActive('/our-services') || isActive('/businesses')
-                  ? 'text-[#f7941d]'
-                  : 'text-[#0b2545] hover:text-[#1b75bc]'
-              }`}
+              className={`font-heading text-[15px] font-medium flex items-center gap-1 transition-colors cursor-pointer ${isActive('/services') || isActive('/our-services') || isActive('/businesses')
+                ? 'text-[#f7941d]'
+                : 'text-[#0b2545] hover:text-[#1b75bc]'
+                }`}
             >
               Services <ChevronDown className="w-4 h-4" />
             </button>
 
             <Link
               to="/industries"
-              className={`font-heading text-[15px] font-medium transition-colors ${
-                isActive('/industries') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
-              }`}
+              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/industries') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+                }`}
             >
               Industries
             </Link>
 
             <Link
               to="/technology"
-              className={`font-heading text-[15px] font-medium transition-colors ${
-                isActive('/technology') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
-              }`}
+              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/technology') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+                }`}
             >
               Technology
             </Link>
 
             <Link
               to="/clients"
-              className={`font-heading text-[15px] font-medium transition-colors ${
-                isActive('/clients') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
-              }`}
+              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/clients') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+                }`}
             >
               Our Clients
             </Link>
 
             <Link
               to="/careers"
-              className={`font-heading text-[15px] font-medium transition-colors ${
-                isActive('/careers') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
-              }`}
+              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/careers') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+                }`}
             >
               Careers
             </Link>
@@ -253,9 +247,8 @@ export default function Header() {
                       type="button"
                       onMouseEnter={() => setActiveDivisionSlug(div.slug)}
                       onClick={() => setActiveDivisionSlug(div.slug)}
-                      className={`text-left py-2.5 border-b border-[#cbd5e1] text-[15px] flex items-center justify-between transition-colors cursor-pointer ${
-                        selected ? 'text-[#1b75bc] font-semibold' : 'text-[#222] hover:text-[#1b75bc]'
-                      }`}
+                      className={`text-left py-2.5 border-b border-[#cbd5e1] text-[15px] flex items-center justify-between transition-colors cursor-pointer ${selected ? 'text-[#1b75bc] font-semibold' : 'text-[#222] hover:text-[#1b75bc]'
+                        }`}
                     >
                       <span>{div.title}</span>
                       <span className="text-[12px] text-[#64748b]">{div.code}</span>
@@ -283,7 +276,8 @@ export default function Header() {
               </div>
 
               {/* Right Column: Promo Card (matching Figma 1:245) */}
-              <div className="col-span-4 flex flex-col gap-3">
+              <div className="border-2 border-gray-200 p-2 col-span-4 flex flex-col gap-3">
+                <p className="font-heading text-[15px] font-medium text-[#0b2545] bg-white/90 px-3 py-1.5 leading-snug">Preview</p>
                 <div className="bg-[#c9d8ea] h-[200px] p-5 flex flex-col justify-between border border-[#cbd5e1] relative overflow-hidden">
                   {settings.images.divisionImages?.[activeDivision.slug] && (
                     <img
