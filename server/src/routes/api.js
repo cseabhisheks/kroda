@@ -1,3 +1,6 @@
+const path = require('path');
+const fs = require('fs');
+const crypto = require('crypto');
 const express = require('express');
 const mongoose = require('mongoose');
 const Enquiry = require('../models/Enquiry');
@@ -5,9 +8,33 @@ const JobOpening = require('../models/JobOpening');
 const CareerApplication = require('../models/CareerApplication');
 const FraudReport = require('../models/FraudReport');
 const Grievance = require('../models/Grievance');
+const SiteSettings = require('../models/SiteSettings');
 const defaultJobs = require('../data/seedJobs');
 
 const router = express.Router();
+
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'kroda@admin2026';
+const activeAdminTokens = new Set();
+
+const DEFAULT_SETTINGS = {
+  contact: {
+    phones: ['7011331270', '9599821949'],
+    email: 'info@krodainfotech.com',
+    careersEmail: 'careers@krodainfotech.com',
+    grievanceEmail: 'grievance@krodainfotech.com',
+    registeredOffice:
+      'Plot No. 133, 2nd Floor, Sector 9A, near Railway Shuraksha Apartment, Gurgaon, Haryana 122006',
+    adminOffice: 'B6, Hartron Complex, Electronic City, Sector 18, Gurgaon, Haryana 122015',
+    cin: 'U63114HR2024PTC125782',
+  },
+  images: {
+    logoUrl: '/kroda-logo.png',
+    heroBannerUrl: '',
+    aboutImageUrl: '',
+    lifeAtKrodaImageUrl: '',
+    divisionImages: {},
+  },
+};
 
 // In-memory fallback store used only if MongoDB is not running locally
 const memoryStore = {
@@ -15,10 +42,44 @@ const memoryStore = {
   applications: [],
   fraudReports: [],
   grievances: [],
+  siteSettings: structuredClone(DEFAULT_SETTINGS),
 };
 
 function isDbConnected() {
   return mongoose.connection.readyState === 1;
+}
+
+function requireAdmin(req, res, next) {
+  const token = req.headers['x-admin-token'];
+  if (!token || !activeAdminTokens.has(token)) {
+    return res.status(401).json({ success: false, message: 'Admin authentication required.' });
+  }
+  return next();
+}
+
+function normalizeSettings(doc) {
+  if (!doc) return structuredClone(DEFAULT_SETTINGS);
+  const plain = typeof doc.toObject === 'function' ? doc.toObject() : doc;
+  const divisionImages =
+    plain.images?.divisionImages instanceof Map
+      ? Object.fromEntries(plain.images.divisionImages)
+      : plain.images?.divisionImages || {};
+
+  return {
+    contact: {
+      ...DEFAULT_SETTINGS.contact,
+      ...(plain.contact || {}),
+      phones:
+        Array.isArray(plain.contact?.phones) && plain.contact.phones.length > 0
+          ? plain.contact.phones
+          : DEFAULT_SETTINGS.contact.phones,
+    },
+    images: {
+      ...DEFAULT_SETTINGS.images,
+      ...(plain.images || {}),
+      divisionImages,
+    },
+  };
 }
 
 router.get('/health', (_req, res) => {
@@ -28,6 +89,166 @@ router.get('/health', (_req, res) => {
     database: isDbConnected() ? 'mongodb' : 'in-memory-fallback',
     timestamp: new Date().toISOString(),
   });
+});
+
+// Admin Login
+router.post('/admin/login', (req, res) => {
+  const { password } = req.body || {};
+  if (!password || password !== ADMIN_PASSWORD) {
+    return res.status(401).json({ success: false, message: 'Invalid admin password.' });
+  }
+  const token = crypto.randomBytes(24).toString('hex');
+  activeAdminTokens.add(token);
+  return res.json({ success: true, token, message: 'Admin authenticated.' });
+});
+
+router.post('/admin/logout', (req, res) => {
+  const token = req.headers['x-admin-token'];
+  if (token) activeAdminTokens.delete(token);
+  return res.json({ success: true });
+});
+
+router.get('/admin/verify', requireAdmin, (_req, res) => {
+  return res.json({ success: true, admin: true });
+});
+
+// Public Site Settings (Contact & Images)
+router.get('/site-settings', async (_req, res) => {
+  try {
+    if (isDbConnected()) {
+      let doc = await SiteSettings.findOne({ key: 'default' });
+      if (!doc) {
+        doc = await SiteSettings.create({ key: 'default', ...DEFAULT_SETTINGS });
+      }
+      return res.json({ success: true, settings: normalizeSettings(doc) });
+    }
+    return res.json({ success: true, settings: normalizeSettings(memoryStore.siteSettings) });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to load site settings', error: error.message });
+  }
+});
+
+// Admin Update Site Settings (Contact & Images)
+router.put('/site-settings', requireAdmin, async (req, res) => {
+  try {
+    const { contact, images } = req.body || {};
+    if (isDbConnected()) {
+      let doc = await SiteSettings.findOne({ key: 'default' });
+      if (!doc) {
+        doc = new SiteSettings({ key: 'default', ...DEFAULT_SETTINGS });
+      }
+      if (contact) {
+        doc.contact = {
+          ...doc.contact.toObject(),
+          ...contact,
+          phones: Array.isArray(contact.phones)
+            ? contact.phones.filter(Boolean)
+            : doc.contact.phones,
+        };
+      }
+      if (images) {
+        const currentDivImages =
+          doc.images?.divisionImages instanceof Map
+            ? Object.fromEntries(doc.images.divisionImages)
+            : doc.images?.divisionImages || {};
+        doc.images = {
+          ...doc.images.toObject(),
+          ...images,
+          divisionImages: {
+            ...currentDivImages,
+            ...(images.divisionImages || {}),
+          },
+        };
+      }
+      await doc.save();
+      return res.json({
+        success: true,
+        message: 'Site settings updated in MongoDB.',
+        settings: normalizeSettings(doc),
+      });
+    }
+
+    if (contact) {
+      memoryStore.siteSettings.contact = {
+        ...memoryStore.siteSettings.contact,
+        ...contact,
+      };
+    }
+    if (images) {
+      memoryStore.siteSettings.images = {
+        ...memoryStore.siteSettings.images,
+        ...images,
+        divisionImages: {
+          ...memoryStore.siteSettings.images.divisionImages,
+          ...(images.divisionImages || {}),
+        },
+      };
+    }
+    return res.json({
+      success: true,
+      message: 'Site settings updated (local session store).',
+      settings: normalizeSettings(memoryStore.siteSettings),
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to update site settings', error: error.message });
+  }
+});
+
+// Admin Image Upload (base64 data URL -> /uploads/file)
+router.post('/admin/upload-image', requireAdmin, (req, res) => {
+  try {
+    const { dataUrl, fileName } = req.body || {};
+    if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
+      return res.status(400).json({ success: false, message: 'Invalid image payload.' });
+    }
+    const matches = dataUrl.match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/i);
+    if (!matches) {
+      return res.status(400).json({ success: false, message: 'Unsupported image format. Use PNG, JPG, or WEBP.' });
+    }
+
+    const ext = matches[1].toLowerCase() === 'jpeg' ? 'jpg' : matches[1].toLowerCase();
+    const baseName = (fileName || 'kroda-image')
+      .replace(/\.[^.]+$/, '')
+      .replace(/[^a-zA-Z0-9_-]/g, '-')
+      .slice(0, 40);
+    const outName = `${baseName}-${Date.now()}.${ext}`;
+    const uploadsDir = path.join(__dirname, '..', '..', 'uploads');
+    if (!fs.existsSync(uploadsDir)) {
+      fs.mkdirSync(uploadsDir, { recursive: true });
+    }
+    fs.writeFileSync(path.join(uploadsDir, outName), Buffer.from(matches[2], 'base64'));
+
+    return res.status(201).json({
+      success: true,
+      url: `/uploads/${outName}`,
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to upload image', error: error.message });
+  }
+});
+
+// Admin Submissions Overview
+router.get('/admin/submissions', requireAdmin, async (_req, res) => {
+  try {
+    if (isDbConnected()) {
+      const [enquiries, applications, fraudReports, grievances] = await Promise.all([
+        Enquiry.find().sort({ createdAt: -1 }).limit(50),
+        CareerApplication.find().sort({ createdAt: -1 }).limit(50),
+        FraudReport.find().sort({ createdAt: -1 }).limit(50),
+        Grievance.find().sort({ createdAt: -1 }).limit(50),
+      ]);
+      return res.json({ success: true, enquiries, applications, fraudReports, grievances });
+    }
+    return res.json({
+      success: true,
+      enquiries: memoryStore.enquiries,
+      applications: memoryStore.applications,
+      fraudReports: memoryStore.fraudReports,
+      grievances: memoryStore.grievances,
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to load submissions', error: error.message });
+  }
 });
 
 // 10 - Careers: Job Openings

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
+import { Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import { useSite } from '../context/SiteContext';
 import {
   COMPANY_INFO,
   CORE_VALUES,
@@ -11,6 +13,9 @@ import {
 } from '../data/krodaData';
 
 export function AboutOverviewPage() {
+  const { settings, isAdmin } = useSite();
+  const aboutImageUrl = settings.images.aboutImageUrl;
+
   return (
     <div>
       <PageBanner
@@ -22,11 +27,30 @@ export function AboutOverviewPage() {
       <section className="bg-white">
         <div className="kroda-container py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[290px] p-6 flex flex-col justify-between">
-              <span className="text-[15px] text-[#0b2545] font-medium">Photo: Corporate Offices</span>
-              <div className="text-[14px] text-[#0b2545]">
+            <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[290px] p-6 flex flex-col justify-between relative overflow-hidden">
+              {aboutImageUrl && (
+                <img
+                  src={aboutImageUrl}
+                  alt="Kroda Corporate Offices"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              )}
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="text-[14px] text-[#0b2545] bg-white/85 px-2.5 py-1 font-medium">
+                  Photo: Corporate Offices
+                </span>
+                {isAdmin && (
+                  <Link
+                    to="/admin?tab=images"
+                    className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[12px] font-medium px-2.5 py-1 rounded-[4px]"
+                  >
+                    <Pencil className="w-3 h-3" /> Edit Image
+                  </Link>
+                )}
+              </div>
+              <div className="relative z-10 text-[14px] text-[#0b2545] bg-white/85 p-3 border border-[#cbd5e1]">
                 <p className="font-semibold">{COMPANY_INFO.name}</p>
-                <p>CIN: {COMPANY_INFO.cin}</p>
+                <p>CIN: {settings.contact.cin || COMPANY_INFO.cin}</p>
               </div>
             </div>
             <div className="lg:col-span-7 flex flex-col gap-3">

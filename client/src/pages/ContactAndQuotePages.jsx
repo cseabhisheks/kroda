@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { MapPin, Phone, Mail, Building2 } from 'lucide-react';
+import { useSearchParams, Link } from 'react-router-dom';
+import { MapPin, Phone, Mail, Building2, Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
-import { COMPANY_INFO, SERVICE_DIVISIONS } from '../data/krodaData';
+import { SERVICE_DIVISIONS } from '../data/krodaData';
+import { useSite } from '../context/SiteContext';
 
 export function ContactUsPage() {
+  const { settings, isAdmin } = useSite();
+  const contact = settings.contact;
   const [form, setForm] = useState({
     type: 'contact',
     name: '',
@@ -160,38 +163,46 @@ export function ContactUsPage() {
           {/* Office Details & Location Map Right */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <div className="border border-[#cbd5e1] p-6 flex flex-col gap-4 bg-[#f2f5f9]">
-              <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
-                Office Address, Email &amp; Phone
-              </h2>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
+                  Office Address, Email &amp; Phone
+                </h2>
+                {isAdmin && (
+                  <Link
+                    to="/admin?tab=contact"
+                    className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[12px] font-medium px-2.5 py-1 rounded-[4px]"
+                  >
+                    <Pencil className="w-3 h-3" /> Edit Contact
+                  </Link>
+                )}
+              </div>
               <div className="flex items-start gap-3">
                 <Building2 className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
                 <div className="text-[15px]">
                   <p className="font-semibold text-[#0b2545]">Administration Office</p>
-                  <p className="text-[#222]">{COMPANY_INFO.adminOffice}</p>
+                  <p className="text-[#222]">{contact.adminOffice}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
                 <div className="text-[15px]">
                   <p className="font-semibold text-[#0b2545]">Registered Office</p>
-                  <p className="text-[#222]">{COMPANY_INFO.registeredOffice}</p>
+                  <p className="text-[#222]">{contact.registeredOffice}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
                 <div className="text-[15px]">
                   <p className="font-semibold text-[#0b2545]">Phone</p>
-                  <p className="text-[#222]">
-                    {COMPANY_INFO.phones[0]} / {COMPANY_INFO.phones[1]}
-                  </p>
+                  <p className="text-[#222]">{(contact.phones || []).join(' / ')}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
                 <div className="text-[15px]">
                   <p className="font-semibold text-[#0b2545]">Email &amp; CIN</p>
-                  <p className="text-[#222]">{COMPANY_INFO.email}</p>
-                  <p className="text-[#64748b] text-[13px] mt-0.5">CIN: {COMPANY_INFO.cin}</p>
+                  <p className="text-[#222]">{contact.email}</p>
+                  <p className="text-[#64748b] text-[13px] mt-0.5">CIN: {contact.cin}</p>
                 </div>
               </div>
             </div>

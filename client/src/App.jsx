@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { SiteProvider } from './context/SiteContext';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import {
@@ -22,6 +23,7 @@ import ClientsPage from './pages/ClientsPage';
 import CareersPage from './pages/CareersPage';
 import { ContactUsPage, RequestQuotePage } from './pages/ContactAndQuotePages';
 import { ReportFraudPage, GrievancesPage, LegalPage } from './pages/TrustAndLegalPages';
+import AdminPage from './pages/AdminPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -33,10 +35,12 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <Layout>
-        <Routes>
+    <SiteProvider>
+      <BrowserRouter>
+        <ScrollToTop />
+        <Layout>
+          <Routes>
+            <Route path="/admin" element={<AdminPage />} />
           {/* 01 - Home */}
           <Route path="/" element={<HomePage />} />
 
@@ -143,8 +147,9 @@ export default function App() {
 
           {/* Fallback */}
           <Route path="*" element={<HomePage />} />
-        </Routes>
-      </Layout>
-    </BrowserRouter>
+          </Routes>
+        </Layout>
+      </BrowserRouter>
+    </SiteProvider>
   );
 }

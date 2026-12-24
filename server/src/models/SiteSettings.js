@@ -1,0 +1,37 @@
+const mongoose = require('mongoose');
+
+const siteSettingsSchema = new mongoose.Schema(
+  {
+    key: { type: String, default: 'default', unique: true },
+    contact: {
+      phones: { type: [String], default: ['7011331270', '9599821949'] },
+      email: { type: String, default: 'info@krodainfotech.com' },
+      careersEmail: { type: String, default: 'careers@krodainfotech.com' },
+      grievanceEmail: { type: String, default: 'grievance@krodainfotech.com' },
+      registeredOffice: {
+        type: String,
+        default:
+          'Plot No. 133, 2nd Floor, Sector 9A, near Railway Shuraksha Apartment, Gurgaon, Haryana 122006',
+      },
+      adminOffice: {
+        type: String,
+        default: 'B6, Hartron Complex, Electronic City, Sector 18, Gurgaon, Haryana 122015',
+      },
+      cin: { type: String, default: 'U63114HR2024PTC125782' },
+    },
+    images: {
+      logoUrl: { type: String, default: '/kroda-logo.png' },
+      heroBannerUrl: { type: String, default: '' },
+      aboutImageUrl: { type: String, default: '' },
+      lifeAtKrodaImageUrl: { type: String, default: '' },
+      divisionImages: {
+        type: Map,
+        of: String,
+        default: {},
+      },
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model('SiteSettings', siteSettingsSchema);

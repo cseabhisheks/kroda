@@ -1,9 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X, Phone } from 'lucide-react';
+import { ChevronDown, Menu, X, Phone, Pencil, LogOut } from 'lucide-react';
 import { SERVICE_DIVISIONS, COMPANY_INFO } from '../data/krodaData';
+import { useSite } from '../context/SiteContext';
 
 export default function Header() {
+  const { settings, isAdmin, logoutAdmin } = useSite();
   const location = useLocation();
   const [openMenu, setOpenMenu] = useState(null); // 'services' | 'about' | null
   const [activeDivisionSlug, setActiveDivisionSlug] = useState(SERVICE_DIVISIONS[0].slug);
@@ -43,6 +45,30 @@ export default function Header() {
 
   return (
     <header ref={headerRef} className="sticky top-0 z-50 bg-white border-b border-[#cbd5e1]">
+      {/* Admin Mode Quick Bar */}
+      {isAdmin && (
+        <div className="bg-[#f7941d] text-[#0b2545] text-[13px] font-medium">
+          <div className="kroda-container py-1.5 flex flex-wrap items-center justify-between gap-3">
+            <span>Admin Mode Active — Quick edit options enabled across the site</span>
+            <div className="flex items-center gap-4">
+              <Link to="/admin?tab=images" className="inline-flex items-center gap-1 underline">
+                <Pencil className="w-3.5 h-3.5" /> Edit Images
+              </Link>
+              <Link to="/admin?tab=contact" className="inline-flex items-center gap-1 underline">
+                <Pencil className="w-3.5 h-3.5" /> Edit Contact
+              </Link>
+              <button
+                type="button"
+                onClick={logoutAdmin}
+                className="inline-flex items-center gap-1 underline cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" /> Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Utility Bar */}
       <div className="bg-[#0b2545] text-white text-[13px]">
         <div className="kroda-container flex items-center justify-end gap-8 py-2.5">
@@ -54,6 +80,9 @@ export default function Header() {
           </Link>
           <Link to="/contact" className="hover:text-[#f7941d] transition-colors">
             Contact
+          </Link>
+          <Link to="/admin" className="hover:text-[#f7941d] transition-colors">
+            {isAdmin ? 'Admin Panel' : 'Admin'}
           </Link>
         </div>
       </div>
@@ -67,7 +96,7 @@ export default function Header() {
             aria-label="Kroda Infotech Home"
           >
             <img
-              src="/kroda-logo.png"
+              src={settings.images.logoUrl || '/kroda-logo.png'}
               alt="Kroda Infotech – Grow Together"
               className="h-11 sm:h-12 w-auto object-contain mix-blend-multiply"
             />

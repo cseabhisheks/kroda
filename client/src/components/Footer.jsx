@@ -1,7 +1,13 @@
 import { Link } from 'react-router-dom';
+import { Pencil } from 'lucide-react';
 import { COMPANY_INFO, SERVICE_DIVISIONS } from '../data/krodaData';
+import { useSite } from '../context/SiteContext';
 
 export default function Footer() {
+  const { settings, isAdmin } = useSite();
+  const contact = settings.contact;
+  const phones = contact.phones?.length ? contact.phones : COMPANY_INFO.phones;
+
   return (
     <footer className="mt-auto">
       {/* Orange Enquiry Band (per design spec) */}
@@ -23,10 +29,10 @@ export default function Footer() {
               Request a Quote
             </Link>
             <a
-              href={`tel:${COMPANY_INFO.phones[0]}`}
+              href={`tel:${phones[0]}`}
               className="font-heading font-medium text-[16px] text-[#0b2545] underline underline-offset-4"
             >
-              {COMPANY_INFO.phones[0]} / {COMPANY_INFO.phones[1]}
+              {phones.join(' / ')}
             </a>
           </div>
         </div>
@@ -36,13 +42,23 @@ export default function Footer() {
       <div className="bg-[#0b2545] text-white">
         <div className="kroda-container py-10 flex flex-col gap-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-6">
-            <Link to="/" className="bg-white px-3 py-1.5 rounded-[4px] inline-block w-fit">
-              <img
-                src="/kroda-logo.png"
-                alt="Kroda Infotech – Grow Together"
-                className="h-10 w-auto object-contain"
-              />
-            </Link>
+            <div className="flex items-center gap-3">
+              <Link to="/" className="bg-white px-3 py-1.5 rounded-[4px] inline-block w-fit">
+                <img
+                  src={settings.images.logoUrl || '/kroda-logo.png'}
+                  alt="Kroda Infotech – Grow Together"
+                  className="h-10 w-auto object-contain"
+                />
+              </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin?tab=images"
+                  className="inline-flex items-center gap-1 text-[12px] bg-[#f7941d] text-[#0b2545] font-medium px-2.5 py-1 rounded-[4px]"
+                >
+                  <Pencil className="w-3 h-3" /> Edit Logo
+                </Link>
+              )}
+            </div>
             <p className="text-[14px] text-slate-300">
               {COMPANY_INFO.name} • {COMPANY_INFO.tagline}
             </p>
@@ -109,13 +125,22 @@ export default function Footer() {
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <p className="font-heading text-[18px] font-medium mb-1">Contact</p>
-              <a href={`tel:${COMPANY_INFO.phones[0]}`} className="text-[14px] text-slate-200 hover:text-[#f7941d]">
-                {COMPANY_INFO.phones[0]}
-              </a>
-              <a href={`tel:${COMPANY_INFO.phones[1]}`} className="text-[14px] text-slate-200 hover:text-[#f7941d]">
-                {COMPANY_INFO.phones[1]}
-              </a>
+              <div className="flex items-center gap-2 mb-1">
+                <p className="font-heading text-[18px] font-medium">Contact</p>
+                {isAdmin && (
+                  <Link
+                    to="/admin?tab=contact"
+                    className="inline-flex items-center gap-1 text-[11px] bg-[#f7941d] text-[#0b2545] font-medium px-2 py-0.5 rounded-[4px]"
+                  >
+                    <Pencil className="w-3 h-3" /> Edit
+                  </Link>
+                )}
+              </div>
+              {phones.map((ph) => (
+                <a key={ph} href={`tel:${ph}`} className="text-[14px] text-slate-200 hover:text-[#f7941d]">
+                  {ph}
+                </a>
+              ))}
               <Link to="/contact" className="text-[14px] text-slate-200 hover:text-[#f7941d]">
                 Contact Us &amp; Offices
               </Link>
@@ -129,10 +154,10 @@ export default function Footer() {
           </div>
 
           <div className="border-t border-slate-700 pt-6 text-[13px] text-slate-300 flex flex-col gap-1">
-            <p>Registered office: {COMPANY_INFO.registeredOffice}</p>
-            <p>Administration office: {COMPANY_INFO.adminOffice}</p>
+            <p>Registered office: {contact.registeredOffice}</p>
+            <p>Administration office: {contact.adminOffice}</p>
             <p className="flex flex-wrap gap-x-2 gap-y-1 mt-1">
-              <span>CIN {COMPANY_INFO.cin}</span>
+              <span>CIN {contact.cin}</span>
               <span>|</span>
               <Link to="/privacy" className="hover:text-white">Privacy</Link>
               <span>|</span>

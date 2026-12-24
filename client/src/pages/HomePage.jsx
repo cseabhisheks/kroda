@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ShieldCheck, Globe, Cpu } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Globe, Cpu, Pencil } from 'lucide-react';
 import {
   COMPANY_INFO,
   HOME_STATS,
@@ -9,17 +9,34 @@ import {
   INDUSTRIES,
   CLIENTS,
 } from '../data/krodaData';
+import { useSite } from '../context/SiteContext';
 
 export default function HomePage() {
+  const { settings, isAdmin } = useSite();
   const [selectedSlug, setSelectedSlug] = useState(SERVICE_DIVISIONS[0].slug);
   const selectedDivision =
     SERVICE_DIVISIONS.find((d) => d.slug === selectedSlug) || SERVICE_DIVISIONS[0];
 
+  const heroBannerUrl = settings.images.heroBannerUrl;
+  const divisionImageUrl = settings.images.divisionImages?.[selectedDivision.slug];
+  const lifeImageUrl = settings.images.lifeAtKrodaImageUrl;
+
   return (
     <div>
       {/* 01 - Main Banner (Figma 1:68) */}
-      <section className="bg-[#0b2545] text-white">
+      <section
+        className="bg-[#0b2545] text-white relative bg-cover bg-center"
+        style={heroBannerUrl ? { backgroundImage: `linear-gradient(rgba(11,37,69,0.78), rgba(11,37,69,0.82)), url(${heroBannerUrl})` } : undefined}
+      >
         <div className="kroda-container pt-28 pb-16 sm:pt-44 sm:pb-20 flex flex-col items-start gap-5">
+          {isAdmin && (
+            <Link
+              to="/admin?tab=images"
+              className="inline-flex items-center gap-1.5 bg-[#f7941d] text-[#0b2545] text-[12px] font-medium px-3 py-1.5 rounded-[4px]"
+            >
+              <Pencil className="w-3.5 h-3.5" /> Edit Hero Image
+            </Link>
+          )}
           <h1 className="font-heading text-[40px] sm:text-[56px] font-medium leading-tight">
             {COMPANY_INFO.tagline}
           </h1>
@@ -103,11 +120,28 @@ export default function HomePage() {
             </div>
 
             {/* Middle Visual Panel */}
-            <div className="lg:col-span-4 bg-[#c9d8ea] border border-[#cbd5e1] h-[300px] p-6 flex flex-col justify-between">
-              <span className="text-[13px] font-medium text-[#0b2545] uppercase tracking-wider">
-                {selectedDivision.photoLabel}
-              </span>
-              <div className="flex flex-wrap gap-2">
+            <div className="lg:col-span-4 bg-[#c9d8ea] border border-[#cbd5e1] h-[300px] p-6 flex flex-col justify-between relative overflow-hidden">
+              {divisionImageUrl && (
+                <img
+                  src={divisionImageUrl}
+                  alt={selectedDivision.title}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              )}
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="text-[13px] font-medium text-[#0b2545] bg-white/85 px-2.5 py-1 uppercase tracking-wider">
+                  {selectedDivision.photoLabel}
+                </span>
+                {isAdmin && (
+                  <Link
+                    to="/admin?tab=images"
+                    className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[12px] font-medium px-2.5 py-1 rounded-[4px]"
+                  >
+                    <Pencil className="w-3 h-3" /> Edit Image
+                  </Link>
+                )}
+              </div>
+              <div className="relative z-10 flex flex-wrap gap-2">
                 {selectedDivision.subServices.slice(0, 4).map((sub) => (
                   <span
                     key={sub.slug}
@@ -256,9 +290,28 @@ export default function HomePage() {
       <section className="bg-white">
         <div className="kroda-container py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[290px] p-6 flex flex-col justify-between">
-              <span className="text-[15px] text-[#0b2545] font-medium">Photo: Team</span>
-              <p className="font-heading text-[20px] text-[#0b2545]">
+            <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[290px] p-6 flex flex-col justify-between relative overflow-hidden">
+              {lifeImageUrl && (
+                <img
+                  src={lifeImageUrl}
+                  alt="Life at Kroda"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              )}
+              <div className="relative z-10 flex items-center justify-between gap-2">
+                <span className="text-[14px] text-[#0b2545] bg-white/85 px-2.5 py-1 font-medium">
+                  Photo: Team
+                </span>
+                {isAdmin && (
+                  <Link
+                    to="/admin?tab=images"
+                    className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[12px] font-medium px-2.5 py-1 rounded-[4px]"
+                  >
+                    <Pencil className="w-3 h-3" /> Edit Image
+                  </Link>
+                )}
+              </div>
+              <p className="relative z-10 font-heading text-[18px] text-[#0b2545] bg-white/85 p-3 border border-[#cbd5e1]">
                 5,500+ professionals driving field, contact centre, and logistics operations across India.
               </p>
             </div>
