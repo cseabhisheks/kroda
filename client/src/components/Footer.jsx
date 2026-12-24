@@ -35,6 +35,18 @@ export default function Footer() {
       {/* Deep Navy Footer (matching Figma 1:172) */}
       <div className="bg-[#0b2545] text-white">
         <div className="kroda-container py-10 flex flex-col gap-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-6">
+            <Link to="/" className="bg-white px-3 py-1.5 rounded-[4px] inline-block w-fit">
+              <img
+                src="/kroda-logo.png"
+                alt="Kroda Infotech – Grow Together"
+                className="h-10 w-auto object-contain"
+              />
+            </Link>
+            <p className="text-[14px] text-slate-300">
+              {COMPANY_INFO.name} • {COMPANY_INFO.tagline}
+            </p>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="flex flex-col gap-1.5">
               <p className="font-heading text-[18px] font-medium mb-1">About</p>

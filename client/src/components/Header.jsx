@@ -63,9 +63,14 @@ export default function Header() {
         <div className="kroda-container flex items-center justify-between gap-6 py-3.5">
           <Link
             to="/"
-            className="font-heading text-[20px] sm:text-[22px] font-semibold tracking-tight text-[#1b75bc] shrink-0"
+            className="flex items-center shrink-0"
+            aria-label="Kroda Infotech Home"
           >
-            {COMPANY_INFO.shortName}
+            <img
+              src="/kroda-logo.png"
+              alt="Kroda Infotech – Grow Together"
+              className="h-11 sm:h-12 w-auto object-contain mix-blend-multiply"
+            />
           </Link>
 
           {/* Desktop Nav */}
