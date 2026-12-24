@@ -39,6 +39,7 @@ const DEFAULT_SETTINGS = {
     blue: '#1b75bc',
     orange: '#f7941d',
     mist: '#f2f5f9',
+    mode: 'auto',
   },
 };
 

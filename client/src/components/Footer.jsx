@@ -43,7 +43,7 @@ export default function Footer() {
         <div className="kroda-container py-10 flex flex-col gap-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-6">
             <div className="flex items-center gap-3">
-              <Link to="/" className="bg-white px-3 py-1.5 rounded-[4px] inline-block w-fit">
+              <Link to="/" className="bg-white logo-badge px-3 py-1.5 rounded-[4px] inline-block w-fit">
                 <img
                   src={settings.images.logoUrl || '/kroda-logo.png'}
                   alt="Kroda Infotech – Grow Together"

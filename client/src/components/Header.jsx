@@ -1,11 +1,11 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Menu, X, Phone, Pencil, LogOut } from 'lucide-react';
+import { ChevronDown, Menu, X, Phone, Pencil, LogOut, Moon, Sun } from 'lucide-react';
 import { SERVICE_DIVISIONS, COMPANY_INFO } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
 
 export default function Header() {
-  const { settings, isAdmin, logoutAdmin } = useSite();
+  const { settings, isAdmin, isDark, toggleDarkMode, logoutAdmin } = useSite();
   const location = useLocation();
   const [openMenu, setOpenMenu] = useState(null); // 'services' | 'about' | null
   const [activeDivisionSlug, setActiveDivisionSlug] = useState(SERVICE_DIVISIONS[0].slug);
@@ -84,6 +84,15 @@ export default function Header() {
           <Link to="/admin" className="hover:text-[#f7941d] transition-colors">
             {isAdmin ? 'Admin Panel' : 'Admin'}
           </Link>
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="inline-flex items-center gap-1 hover:text-[#f7941d] transition-colors cursor-pointer"
+          >
+            {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            <span>{isDark ? 'Light' : 'Dark'}</span>
+          </button>
         </div>
       </div>
 
@@ -92,13 +101,13 @@ export default function Header() {
         <div className="kroda-container flex items-center justify-between gap-6 py-3.5">
           <Link
             to="/"
-            className="flex items-center shrink-0"
+            className={`flex items-center shrink-0 ${isDark ? 'bg-white px-2.5 py-1 rounded-[4px]' : ''}`}
             aria-label="Kroda Infotech Home"
           >
             <img
               src={settings.images.logoUrl || '/kroda-logo.png'}
               alt="Kroda Infotech – Grow Together"
-              className="h-11 sm:h-12 w-auto object-contain mix-blend-multiply"
+              className={`h-10 sm:h-11 w-auto object-contain ${isDark ? '' : 'mix-blend-multiply'}`}
             />
           </Link>
 

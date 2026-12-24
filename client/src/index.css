@@ -9,6 +9,9 @@
     --kroda-tint: #c9d8ea;
     --kroda-border: #cbd5e1;
     --kroda-ink: #222222;
+    --kroda-dark-bg: #07111e;
+    --kroda-dark-surface: #0d1c30;
+    --kroda-dark-border: #1e334d;
   }
 
   body {
@@ -65,4 +68,58 @@
 
 .animate-fade-in {
   animation: fadeIn 0.2s ease-out both;
+}
+
+/* Automatic Dark Theme derived from active theme colors */
+html.dark body {
+  background-color: var(--kroda-dark-bg);
+  color: #e2e8f0;
+}
+
+html.dark .bg-white {
+  background-color: var(--kroda-dark-bg) !important;
+}
+
+html.dark .bg-\[\#f2f5f9\],
+html.dark .bg-\[var\(--kroda-mist\)\],
+html.dark .bg-\[\#f8fafc\] {
+  background-color: var(--kroda-dark-surface) !important;
+}
+
+html.dark .bg-\[\#c9d8ea\] {
+  background-color: var(--kroda-dark-surface) !important;
+}
+
+html.dark .text-\[\#222\],
+html.dark .text-\[\#222222\],
+html.dark .text-\[\#0b2545\] {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-\[\#64748b\] {
+  color: #94a3b8 !important;
+}
+
+html.dark .border-\[\#cbd5e1\] {
+  border-color: var(--kroda-dark-border) !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: var(--kroda-dark-surface) !important;
+  color: #f1f5f9 !important;
+  border-color: var(--kroda-dark-border) !important;
+}
+
+/* Keep high-contrast dark text on bright accent/orange surfaces */
+html.dark .bg-\[\#f7941d\],
+html.dark .bg-\[var\(--kroda-orange\)\],
+html.dark .bg-\[\#f7941d\] *,
+html.dark .bg-\[var\(--kroda-orange\)\] * {
+  color: #0b2545 !important;
+}
+
+html.dark .bg-white.logo-badge {
+  background-color: #ffffff !important;
 }

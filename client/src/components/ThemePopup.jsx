@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Palette, X, Save, RotateCcw } from 'lucide-react';
+import { Palette, X, Save, RotateCcw, Sun, Moon, Monitor } from 'lucide-react';
 import { useSite, applyThemeVars } from '../context/SiteContext';
 
 const PRESET_THEMES = [
@@ -12,12 +12,13 @@ const PRESET_THEMES = [
     mist: '#f2f5f9',
   },
   {
-    id: 'executive-slate',
-    name: 'Executive Slate',
-    navy: '#0f172a',
-    blue: '#0284c7',
-    orange: '#f59e0b',
-    mist: '#f1f5f9',
+    id: 'dark-night',
+    name: 'Dark Theme',
+    navy: '#090f1a',
+    blue: '#38bdf8',
+    orange: '#f7941d',
+    mist: '#111827',
+    mode: 'dark',
   },
   {
     id: 'royal-emerald',
@@ -38,13 +39,14 @@ const PRESET_THEMES = [
 ];
 
 export default function ThemePopup() {
-  const { isAdmin, settings, updateSiteSettings } = useSite();
+  const { isAdmin, settings, updateSiteSettings, clearUserColorOverride } = useSite();
   const [open, setOpen] = useState(false);
   const [colors, setColors] = useState({
     navy: '#0b2545',
     blue: '#1b75bc',
     orange: '#f7941d',
     mist: '#f2f5f9',
+    mode: 'auto',
   });
   const [saving, setSaving] = useState(false);
   const [msg, setMsg] = useState('');
@@ -56,6 +58,7 @@ export default function ThemePopup() {
         blue: settings.theme.blue || '#1b75bc',
         orange: settings.theme.orange || '#f7941d',
         mist: settings.theme.mist || '#f2f5f9',
+        mode: settings.theme.mode || 'auto',
       });
     }
   }, [settings.theme]);
@@ -63,10 +66,24 @@ export default function ThemePopup() {
   // Only show Theme option if logged in as Admin
   if (!isAdmin) return null;
 
+  function previewMode(nextMode) {
+    clearUserColorOverride();
+    const sysDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+    const shouldDark = nextMode === 'dark' || (nextMode === 'auto' && sysDark);
+    document.documentElement.classList.toggle('dark', shouldDark);
+  }
+
   function handleColorChange(key, value) {
     const next = { ...colors, [key]: value };
     setColors(next);
     applyThemeVars(next);
+    setMsg('');
+  }
+
+  function handleModeChange(mode) {
+    const next = { ...colors, mode };
+    setColors(next);
+    previewMode(mode);
     setMsg('');
   }
 
@@ -76,9 +93,11 @@ export default function ThemePopup() {
       blue: preset.blue,
       orange: preset.orange,
       mist: preset.mist,
+      mode: preset.mode || colors.mode,
     };
     setColors(next);
     applyThemeVars(next);
+    if (preset.mode) previewMode(preset.mode);
     setMsg('');
   }
 
@@ -87,7 +106,8 @@ export default function ThemePopup() {
     setMsg('');
     try {
       await updateSiteSettings({ theme: colors });
-      setMsg('Theme saved for all visitors.');
+      previewMode(colors.mode);
+      setMsg('Theme & dark mode saved for all visitors.');
     } catch (err) {
       setMsg(err.message || 'Failed to save theme');
     } finally {
@@ -96,7 +116,10 @@ export default function ThemePopup() {
   }
 
   function handleReset() {
-    handlePreset(PRESET_THEMES[0]);
+    const def = { ...PRESET_THEMES[0], mode: 'auto' };
+    setColors(def);
+    applyThemeVars(def);
+    previewMode('auto');
   }
 
   return (
@@ -120,9 +143,35 @@ export default function ThemePopup() {
             </button>
           </div>
 
+          {/* Light / Dark / Auto Mode */}
+          <p className="text-[12px] font-medium uppercase tracking-wider text-[#64748b] mb-2">
+            Appearance Mode
+          </p>
+          <div className="grid grid-cols-3 gap-1.5 mb-4">
+            {[
+              { id: 'auto', label: 'Auto', icon: Monitor },
+              { id: 'light', label: 'Light', icon: Sun },
+              { id: 'dark', label: 'Dark', icon: Moon },
+            ].map(({ id, label, icon: Icon }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => handleModeChange(id)}
+                className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-[4px] border text-[12px] font-medium cursor-pointer ${
+                  colors.mode === id
+                    ? 'border-[var(--kroda-blue)] bg-[var(--kroda-blue)] text-white'
+                    : 'border-[#cbd5e1] text-[#222]'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                {label}
+              </button>
+            ))}
+          </div>
+
           {/* Quick Presets */}
           <p className="text-[12px] font-medium uppercase tracking-wider text-[#64748b] mb-2">
-            Quick Presets
+            Presets (Includes Dark Version)
           </p>
           <div className="grid grid-cols-2 gap-2 mb-4">
             {PRESET_THEMES.map((preset) => (
@@ -144,11 +193,11 @@ export default function ThemePopup() {
 
           {/* Custom 3-Color Picker */}
           <p className="text-[12px] font-medium uppercase tracking-wider text-[#64748b] mb-2">
-            Custom 3 Colors (Any Color)
+            Custom 3 Colors (Auto Dark-Adapted)
           </p>
           <div className="flex flex-col gap-2.5 mb-4">
             {[
-              { key: 'navy', label: '1. Primary (Header / Footer / Hero)' },
+              { key: 'navy', label: '1. Primary (Header / Footer / Dark Base)' },
               { key: 'blue', label: '2. Secondary (Buttons / Links)' },
               { key: 'orange', label: '3. Accent (CTA / Highlights)' },
             ].map((item) => (
@@ -192,7 +241,7 @@ export default function ThemePopup() {
             <button
               type="button"
               onClick={handleReset}
-              title="Reset to Kroda Classic"
+              title="Reset to Kroda Classic (Auto)"
               className="inline-flex items-center justify-center border border-[#cbd5e1] hover:border-[#94a3b8] text-[#222] p-2 rounded-[4px] cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />

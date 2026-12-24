@@ -23,16 +23,35 @@ const DEFAULT_SETTINGS = {
     blue: '#1b75bc',
     orange: '#f7941d',
     mist: '#f2f5f9',
+    mode: 'auto',
   },
 };
+
+function mixHex(hex, targetHex, ratio) {
+  const clean = (h) => h.replace('#', '');
+  const a = clean(hex);
+  const b = clean(targetHex);
+  if (a.length !== 6 || b.length !== 6) return hex;
+  const parse = (s, i) => parseInt(s.slice(i, i + 2), 16);
+  const r = Math.round(parse(a, 0) * (1 - ratio) + parse(b, 0) * ratio);
+  const g = Math.round(parse(a, 2) * (1 - ratio) + parse(b, 2) * ratio);
+  const bl = Math.round(parse(a, 4) * (1 - ratio) + parse(b, 4) * ratio);
+  return `#${[r, g, bl].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
 
 export function applyThemeVars(theme) {
   if (!theme) return;
   const root = document.documentElement;
-  if (theme.navy) root.style.setProperty('--kroda-navy', theme.navy);
+  const navy = theme.navy || '#0b2545';
+  root.style.setProperty('--kroda-navy', navy);
   if (theme.blue) root.style.setProperty('--kroda-blue', theme.blue);
   if (theme.orange) root.style.setProperty('--kroda-orange', theme.orange);
   if (theme.mist) root.style.setProperty('--kroda-mist', theme.mist);
+
+  // Automatically derive cohesive dark-mode surfaces from the chosen primary color
+  root.style.setProperty('--kroda-dark-bg', mixHex(navy, '#04070d', 0.72));
+  root.style.setProperty('--kroda-dark-surface', mixHex(navy, '#08101c', 0.45));
+  root.style.setProperty('--kroda-dark-border', mixHex(navy, '#94a3b8', 0.25));
 }
 
 const SiteContext = createContext(null);
@@ -41,6 +60,30 @@ export function SiteProvider({ children }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [adminToken, setAdminToken] = useState(() => localStorage.getItem('kroda_admin_token') || '');
   const [isAdmin, setIsAdmin] = useState(false);
+  const [userColorOverride, setUserColorOverride] = useState(
+    () => localStorage.getItem('kroda_color_mode') || ''
+  );
+  const [systemPrefersDark, setSystemPrefersDark] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : false
+  );
+
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e) => setSystemPrefersDark(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const effectiveMode = userColorOverride || settings.theme?.mode || 'auto';
+  const isDark =
+    effectiveMode === 'dark' || (effectiveMode === 'auto' && systemPrefersDark);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+  }, [isDark]);
 
   async function fetchSettings() {
     try {
@@ -83,6 +126,17 @@ export function SiteProvider({ children }) {
         setIsAdmin(false);
       });
   }, [adminToken]);
+
+  function toggleDarkMode() {
+    const next = isDark ? 'light' : 'dark';
+    setUserColorOverride(next);
+    localStorage.setItem('kroda_color_mode', next);
+  }
+
+  function clearUserColorOverride() {
+    setUserColorOverride('');
+    localStorage.removeItem('kroda_color_mode');
+  }
 
   async function loginAdmin(password) {
     const res = await fetch('/api/admin/login', {
@@ -151,7 +205,10 @@ export function SiteProvider({ children }) {
       value={{
         settings,
         isAdmin,
+        isDark,
         adminToken,
+        toggleDarkMode,
+        clearUserColorOverride,
         loginAdmin,
         logoutAdmin,
         updateSiteSettings,

@@ -35,6 +35,7 @@ const siteSettingsSchema = new mongoose.Schema(
       blue: { type: String, default: '#1b75bc' },
       orange: { type: String, default: '#f7941d' },
       mist: { type: String, default: '#f2f5f9' },
+      mode: { type: String, enum: ['light', 'dark', 'auto'], default: 'auto' },
     },
   },
   { timestamps: true }
