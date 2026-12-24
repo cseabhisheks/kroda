@@ -10,6 +10,7 @@ const CareerApplication = require('../models/CareerApplication');
 const FraudReport = require('../models/FraudReport');
 const Grievance = require('../models/Grievance');
 const SiteSettings = require('../models/SiteSettings');
+const UploadedImage = require('../models/UploadedImage');
 const defaultJobs = require('../data/seedJobs');
 
 const router = express.Router();
@@ -61,6 +62,7 @@ const memoryStore = {
   applications: [],
   fraudReports: [],
   grievances: [],
+  media: new Map(),
   siteSettings: structuredClone(DEFAULT_SETTINGS),
 };
 
@@ -261,33 +263,66 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
   }
 });
 
-// Admin Image Upload (base64 data URL -> /uploads/file)
-router.post('/admin/upload-image', requireAdmin, (req, res) => {
+// Serve uploaded images stored in MongoDB (or in-memory fallback)
+router.get('/media/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (isDbConnected() && mongoose.Types.ObjectId.isValid(id)) {
+      const img = await UploadedImage.findById(id);
+      if (!img) {
+        return res.status(404).send('Image not found');
+      }
+      res.set('Content-Type', img.contentType);
+      res.set('Cache-Control', 'public, max-age=31536000, immutable');
+      return res.send(img.data);
+    }
+
+    const memImg = memoryStore.media.get(id);
+    if (!memImg) {
+      return res.status(404).send('Image not found');
+    }
+    res.set('Content-Type', memImg.contentType);
+    return res.send(memImg.data);
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to load image', error: error.message });
+  }
+});
+
+// Admin Image Upload (stores in MongoDB so it works on Vercel/serverless read-only filesystems)
+router.post('/admin/upload-image', requireAdmin, async (req, res) => {
   try {
     const { dataUrl, fileName } = req.body || {};
     if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
       return res.status(400).json({ success: false, message: 'Invalid image payload.' });
     }
-    const matches = dataUrl.match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/i);
+    const matches = dataUrl.match(/^data:(image\/(?:png|jpeg|jpg|webp|gif|svg\+xml));base64,(.+)$/i);
     if (!matches) {
-      return res.status(400).json({ success: false, message: 'Unsupported image format. Use PNG, JPG, or WEBP.' });
+      return res.status(400).json({ success: false, message: 'Unsupported image format. Use PNG, JPG, WEBP, or GIF.' });
     }
 
-    const ext = matches[1].toLowerCase() === 'jpeg' ? 'jpg' : matches[1].toLowerCase();
-    const baseName = (fileName || 'kroda-image')
-      .replace(/\.[^.]+$/, '')
-      .replace(/[^a-zA-Z0-9_-]/g, '-')
-      .slice(0, 40);
-    const outName = `${baseName}-${Date.now()}.${ext}`;
-    const uploadsDir = path.join(__dirname, '..', '..', 'uploads');
-    if (!fs.existsSync(uploadsDir)) {
-      fs.mkdirSync(uploadsDir, { recursive: true });
-    }
-    fs.writeFileSync(path.join(uploadsDir, outName), Buffer.from(matches[2], 'base64'));
+    const contentType = matches[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : matches[1].toLowerCase();
+    const buffer = Buffer.from(matches[2], 'base64');
+    const cleanName = (fileName || 'kroda-image')
+      .replace(/[^a-zA-Z0-9._-]/g, '-')
+      .slice(0, 60);
 
+    if (isDbConnected()) {
+      const saved = await UploadedImage.create({
+        fileName: cleanName,
+        contentType,
+        data: buffer,
+      });
+      return res.status(201).json({
+        success: true,
+        url: `/api/media/${saved._id}`,
+      });
+    }
+
+    const memId = `img-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    memoryStore.media.set(memId, { contentType, data: buffer });
     return res.status(201).json({
       success: true,
-      url: `/uploads/${outName}`,
+      url: `/api/media/${memId}`,
     });
   } catch (error) {
     return res.status(500).json({ success: false, message: 'Failed to upload image', error: error.message });

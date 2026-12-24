@@ -9,7 +9,7 @@ export function apiUrl(path) {
 
 export function resolveMediaUrl(url) {
   if (!url) return '';
-  if (url.startsWith('/uploads/') && API_BASE_URL) {
+  if ((url.startsWith('/uploads/') || url.startsWith('/api/media/')) && API_BASE_URL) {
     return `${API_BASE_URL}${url}`;
   }
   return url;

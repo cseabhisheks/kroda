@@ -11,8 +11,12 @@ const PORT = env.port;
 const MONGODB_URI = env.mongodbUri;
 
 const uploadsDir = path.join(__dirname, '..', 'uploads');
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
+try {
+  if (!fs.existsSync(uploadsDir)) {
+    fs.mkdirSync(uploadsDir, { recursive: true });
+  }
+} catch (err) {
+  console.warn('Uploads directory not writable (serverless/read-only environment):', err.message);
 }
 
 const corsOptions = {

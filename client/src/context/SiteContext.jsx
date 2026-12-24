@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { COMPANY_INFO } from '../data/krodaData';
-import { apiUrl, API_BASE_URL } from '../config/api';
+import { apiUrl, API_BASE_URL, resolveMediaUrl } from '../config/api';
 
 const DEFAULT_SETTINGS = {
   contact: {
@@ -217,7 +217,7 @@ export function SiteProvider({ children }) {
     });
     const data = await parseApiResponse(res);
     if (!res.ok) throw new Error(data.message || 'Image upload failed');
-    return data.url;
+    return resolveMediaUrl(data.url);
   }
 
   return (
