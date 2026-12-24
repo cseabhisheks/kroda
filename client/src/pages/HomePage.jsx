@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Globe, Cpu, Pencil } from 'lucide-react';
+import AnimatedCounter from '../components/AnimatedCounter';
 import {
   COMPANY_INFO,
   HOME_STATS,
@@ -148,7 +149,9 @@ export default function HomePage() {
                 key={stat.label}
                 className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-1.5"
               >
-                <p className="font-heading text-[22px] font-medium text-[#0b2545]">{stat.value}</p>
+                <p className="font-heading text-[22px] font-medium text-[#0b2545]">
+                  <AnimatedCounter value={stat.value} />
+                </p>
                 <p className="text-[15px] text-[#222]">{stat.label}</p>
               </div>
             ))}
@@ -259,7 +262,9 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {NETWORK_STATS.map((stat) => (
               <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-1.5">
-                <p className="font-heading text-[22px] font-medium text-[#0b2545]">{stat.value}</p>
+                <p className="font-heading text-[22px] font-medium text-[#0b2545]">
+                  <AnimatedCounter value={stat.value} />
+                </p>
                 <p className="text-[15px] text-[#222]">{stat.label}</p>
               </div>
             ))}

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import AnimatedCounter from '../components/AnimatedCounter';
 import { useSite } from '../context/SiteContext';
 import {
   COMPANY_INFO,
@@ -82,7 +83,9 @@ export function AboutOverviewPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
             {HOME_STATS.map((s) => (
               <div key={s.label} className="border border-[#cbd5e1] p-4">
-                <p className="font-heading text-[20px] font-medium text-[#0b2545]">{s.value}</p>
+                <p className="font-heading text-[20px] font-medium text-[#0b2545]">
+                  <AnimatedCounter value={s.value} />
+                </p>
                 <p className="text-[15px] text-[#222]">{s.label}</p>
               </div>
             ))}
@@ -277,7 +280,9 @@ export function NetworkPage() {
         <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-3 gap-4">
           {NETWORK_STATS.map((stat) => (
             <div key={stat.label} className="bg-white border border-[#cbd5e1] p-5">
-              <p className="font-heading text-[24px] font-medium text-[#0b2545]">{stat.value}</p>
+              <p className="font-heading text-[24px] font-medium text-[#0b2545]">
+                <AnimatedCounter value={stat.value} />
+              </p>
               <p className="text-[15px] text-[#222]">{stat.label}</p>
             </div>
           ))}
