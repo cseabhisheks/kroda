@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Globe, Cpu, Pencil } from 'lucide-react';
 import AnimatedCounter from '../components/AnimatedCounter';
+import Reveal from '../components/Reveal';
 import {
   COMPANY_INFO,
   HOME_STATS,
@@ -128,7 +129,7 @@ export default function HomePage() {
 
       {/* 01 - Company Introduction ("Who we are" Figma 4:2) */}
       <section className="bg-white">
-        <div className="kroda-container py-10 flex flex-col gap-4">
+        <Reveal className="kroda-container py-10 flex flex-col gap-4">
           <h2 className="font-heading text-[26px] sm:text-[28px] font-medium text-[#0b2545]">
             Who we are
           </h2>
@@ -137,17 +138,17 @@ export default function HomePage() {
             services to businesses across industries. We help organisations streamline operations,
             improve efficiency and reduce operational costs through tailored services and technology.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       {/* Stats Grid (Figma 1:73) */}
       <section className="bg-white">
-        <div className="kroda-container py-8 sm:py-12">
+        <Reveal className="kroda-container py-8 sm:py-12" delay={80}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {HOME_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-1.5"
+                className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-1.5 kroda-card-lift"
               >
                 <p className="font-heading text-[22px] font-medium text-[#0b2545]">
                   <AnimatedCounter value={stat.value} />
@@ -156,12 +157,12 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Our Services / Businesses Interactive Showcase (Figma 1:87) */}
       <section className="bg-white">
-        <div className="kroda-container py-12">
+        <Reveal className="kroda-container py-12" delay={100}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Index */}
             <div className="lg:col-span-4 flex flex-col gap-2">
@@ -245,12 +246,12 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* A Network Across India (Figma 1:104) */}
       <section className="bg-[#0b2545] text-white">
-        <div className="kroda-container py-12 flex flex-col gap-6">
+        <Reveal className="kroda-container py-12 flex flex-col gap-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2 className="font-heading text-[28px] sm:text-[32px] font-medium">
               A network across India
@@ -261,7 +262,7 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {NETWORK_STATS.map((stat) => (
-              <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-1.5">
+              <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-1.5 kroda-card-lift">
                 <p className="font-heading text-[22px] font-medium text-[#0b2545]">
                   <AnimatedCounter value={stat.value} />
                 </p>
@@ -269,12 +270,12 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Industries We Serve (Figma 1:116) */}
       <section className="bg-white">
-        <div className="kroda-container py-12 flex flex-col gap-5">
+        <Reveal className="kroda-container py-12 flex flex-col gap-5">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
               Industries we serve
@@ -288,18 +289,18 @@ export default function HomePage() {
               <Link
                 key={ind.id}
                 to="/industries"
-                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-4 transition-colors"
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-4 transition-colors kroda-card-lift"
               >
                 <p className="text-[16px] text-[#222] font-medium">{ind.title}</p>
               </Link>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Technology and Strengths (Figma 1:131) */}
       <section className="bg-white">
-        <div className="kroda-container py-12 flex flex-col gap-5">
+        <Reveal className="kroda-container py-12 flex flex-col gap-5">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
               Technology and strengths
@@ -311,32 +312,32 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <Link
               to="/technology/verification-platform"
-              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors"
+              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors kroda-card-lift"
             >
               <ShieldCheck className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
               <span className="text-[16px] text-[#222]">In-house apps with anti-fraud features</span>
             </Link>
             <Link
               to="/technology"
-              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors"
+              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors kroda-card-lift"
             >
               <Globe className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
               <span className="text-[16px] text-[#222]">In-house portals with client visibility</span>
             </Link>
             <Link
               to="/technology"
-              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors"
+              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors kroda-card-lift"
             >
               <Cpu className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
               <span className="text-[16px] text-[#222]">Customizable CRM development</span>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Our Clients (Figma 1:140) */}
       <section className="bg-[#f2f5f9]">
-        <div className="kroda-container py-12 flex flex-col gap-5">
+        <Reveal className="kroda-container py-12 flex flex-col gap-5">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
               Our clients
@@ -347,18 +348,18 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {CLIENTS.slice(0, 6).map((client) => (
-              <div key={client.name} className="bg-white border border-[#cbd5e1] p-4">
+              <div key={client.name} className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
                 <p className="text-[16px] font-medium text-[#222]">{client.name}</p>
                 <p className="text-[13px] text-[#64748b] mt-1">{client.category}</p>
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Life at Kroda (Figma 1:155) */}
       <section className="bg-white">
-        <div className="kroda-container py-12">
+        <Reveal className="kroda-container py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[290px] p-6 flex flex-col justify-between relative overflow-hidden">
               {lifeImageUrl && (
@@ -405,7 +406,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

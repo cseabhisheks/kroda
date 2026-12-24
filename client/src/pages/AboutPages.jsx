@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import AnimatedCounter from '../components/AnimatedCounter';
+import Reveal from '../components/Reveal';
 import { useSite } from '../context/SiteContext';
 import {
   COMPANY_INFO,
@@ -26,7 +27,7 @@ export function AboutOverviewPage() {
       />
 
       <section className="bg-white">
-        <div className="kroda-container py-12">
+        <Reveal className="kroda-container py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[290px] p-6 flex flex-col justify-between relative overflow-hidden">
               {aboutImageUrl && (
@@ -69,11 +70,11 @@ export function AboutOverviewPage() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="bg-white">
-        <div className="kroda-container pb-12 flex flex-col gap-4">
+        <Reveal className="kroda-container pb-12 flex flex-col gap-4">
           <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">What we do</h2>
           <p className="text-[17px] text-[#222] leading-relaxed max-w-4xl">
             We offer a comprehensive suite of services designed around the needs of each client,
@@ -82,7 +83,7 @@ export function AboutOverviewPage() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
             {HOME_STATS.map((s) => (
-              <div key={s.label} className="border border-[#cbd5e1] p-4">
+              <div key={s.label} className="border border-[#cbd5e1] p-4 kroda-card-lift">
                 <p className="font-heading text-[20px] font-medium text-[#0b2545]">
                   <AnimatedCounter value={s.value} />
                 </p>
@@ -90,11 +91,11 @@ export function AboutOverviewPage() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="bg-[#f2f5f9]">
-        <div className="kroda-container py-12">
+        <Reveal className="kroda-container py-12">
           <h2 className="font-heading text-[24px] font-medium text-[#0b2545] mb-6">
             Explore more about Kroda
           </h2>
@@ -110,13 +111,13 @@ export function AboutOverviewPage() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 font-heading text-[17px] text-[#0b2545] transition-colors"
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 font-heading text-[17px] text-[#0b2545] transition-colors kroda-card-lift"
               >
                 {item.title} →
               </Link>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
@@ -173,7 +174,7 @@ export function ValuesPage() {
         subtitle="The principles that guide every field visit, call, audit, and delivery."
       />
       <section className="bg-white">
-        <div className="kroda-container py-12">
+        <Reveal className="kroda-container py-12">
           <div className="divide-y divide-[#cbd5e1] border-t border-b border-[#cbd5e1]">
             {CORE_VALUES.map((val, idx) => (
               <div key={val.title} className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
@@ -191,7 +192,7 @@ export function ValuesPage() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

@@ -67,7 +67,7 @@ export function TechnologyPage() {
           </div>
         </div>
         <div className="kroda-container pb-12 pt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
+          <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
             <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
               Android Verification Platform
             </h2>
@@ -82,7 +82,7 @@ export function TechnologyPage() {
               View 10-step workflow →
             </Link>
           </div>
-          <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
+          <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
             <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
               In-House Client Portals
             </h2>
@@ -97,7 +97,7 @@ export function TechnologyPage() {
               Request portal demo →
             </Link>
           </div>
-          <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
+          <div className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
             <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
               Contact Centre IT &amp; CRM
             </h2>

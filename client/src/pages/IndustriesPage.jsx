@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import Reveal from '../components/Reveal';
 import { INDUSTRIES, SERVICE_DIVISIONS } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
 
@@ -19,9 +20,10 @@ export default function IndustriesPage() {
           {INDUSTRIES.map((ind, idx) => {
             const imgUrl = settings.images.industryImages?.[ind.id];
             return (
-              <div
+              <Reveal
                 key={ind.id}
-                className={`border border-[#cbd5e1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center ${
+                delay={idx * 40}
+                className={`border border-[#cbd5e1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center kroda-card-lift ${
                   idx % 2 === 1 ? 'bg-[#f2f5f9]' : 'bg-white'
                 }`}
               >
@@ -68,7 +70,7 @@ export default function IndustriesPage() {
                     })}
                   </div>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>

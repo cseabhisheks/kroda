@@ -99,7 +99,7 @@ export default function CareersPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {jobs.map((job) => (
-                <div key={job._id || job.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3">
+                <div key={job._id || job.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-heading text-[20px] font-medium text-[#0b2545]">{job.title}</h3>
                     <span className="text-[12px] bg-[#f2f5f9] border border-[#cbd5e1] px-2.5 py-1 text-[#1b75bc] shrink-0">

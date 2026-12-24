@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import Reveal from '../components/Reveal';
 import { SERVICE_DIVISIONS, APPROACH_STEPS } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
 
@@ -19,7 +20,7 @@ export function AllServicesPage() {
           {SERVICE_DIVISIONS.map((div) => {
             const imgUrl = settings.images.divisionImages?.[div.slug];
             return (
-              <div key={div.slug} className="border border-[#cbd5e1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <Reveal key={div.slug} className="border border-[#cbd5e1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 kroda-card-lift">
                 <div className="lg:col-span-5 flex flex-col gap-3">
                   <div className="bg-[#c9d8ea] border border-[#cbd5e1] h-44 relative overflow-hidden flex items-end p-3">
                     {imgUrl && (
@@ -64,7 +65,7 @@ export function AllServicesPage() {
                     </Link>
                   ))}
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>
@@ -154,7 +155,7 @@ export function ServiceDivisionPage() {
               <Link
                 key={sub.slug}
                 to={`/services/${division.slug}/${sub.slug}`}
-                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex flex-col gap-2 transition-colors"
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex flex-col gap-2 transition-colors kroda-card-lift"
               >
                 <h3 className="font-heading text-[20px] font-medium text-[#0b2545]">
                   {sub.title}

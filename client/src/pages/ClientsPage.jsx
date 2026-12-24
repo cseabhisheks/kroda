@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import PageBanner from '../components/PageBanner';
+import Reveal from '../components/Reveal';
 import { CLIENTS } from '../data/krodaData';
 
 const CATEGORIES = ['All', 'Verification & Risk', 'Logistics & 3PL', 'Contact Centre & Logistics', 'Field Inspection'];
@@ -36,9 +37,9 @@ export default function ClientsPage() {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {visibleClients.map((client) => (
-              <div key={client.name} className="border border-[#cbd5e1] p-5 flex flex-col gap-2">
+              <div key={client.name} className="border border-[#cbd5e1] p-5 flex flex-col gap-2 kroda-card-lift">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
                     {client.name}
@@ -50,7 +51,7 @@ export default function ClientsPage() {
                 <p className="text-[15px] text-[#222] leading-relaxed">{client.work}</p>
               </div>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
     </div>
