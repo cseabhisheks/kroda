@@ -70,7 +70,7 @@ export default function Header() {
       )}
 
       {/* Utility Bar */}
-      <div className="bg-[#0b2545] text-white text-[13px]">
+      <div className="bg-[var(--kroda-navy)] text-white text-[13px] transition-colors">
         <div className="kroda-container flex items-center justify-end gap-8 py-2.5">
           <Link to="/technology/verification-platform" className="hover:text-[#f7941d] transition-colors">
             Client login
@@ -200,7 +200,7 @@ export default function Header() {
 
             <Link
               to="/request-a-quote"
-              className="bg-[#1b75bc] hover:bg-[#145d96] text-white text-[15px] px-5 py-3 rounded-[4px] transition-colors shrink-0"
+              className="bg-[var(--kroda-blue)] hover:opacity-90 text-white text-[15px] px-5 py-3 rounded-[4px] transition-colors shrink-0"
             >
               Request a Quote
             </Link>

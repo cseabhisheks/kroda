@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Globe, Cpu, Pencil } from 'lucide-react';
 import {
@@ -11,9 +11,38 @@ import {
 } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
 
+const HERO_SLIDES = [
+  {
+    headline: COMPANY_INFO.tagline,
+    subtitle: COMPANY_INFO.heroSubtitle,
+  },
+  {
+    headline: 'Field Verification & Risk Control',
+    subtitle: '2,500+ Feet-on-Street executives across 8,000+ pin codes with GPS-locked Android reporting.',
+  },
+  {
+    headline: '300+ Seat Contact Centres',
+    subtitle: 'Multilingual inbound, outbound, tele-sales, tele-verification, and customer retention desks.',
+  },
+  {
+    headline: 'Pan-India 3PL & Records Storage',
+    subtitle: '2,00,000 sq. ft. warehousing across 13 states plus 1,25,000-box archival storage in Bhiwandi.',
+  },
+];
+
 export default function HomePage() {
   const { settings, isAdmin } = useSite();
   const [selectedSlug, setSelectedSlug] = useState(SERVICE_DIVISIONS[0].slug);
+  const [heroIndex, setHeroIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const currentHero = HERO_SLIDES[heroIndex];
   const selectedDivision =
     SERVICE_DIVISIONS.find((d) => d.slug === selectedSlug) || SERVICE_DIVISIONS[0];
 
@@ -23,30 +52,32 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* 01 - Main Banner (Figma 1:68) */}
+      {/* 01 - Main Banner with Text Slider */}
       <section
-        className="bg-[#0b2545] text-white relative bg-cover bg-center"
+        className="bg-[var(--kroda-navy)] text-white relative bg-cover bg-center transition-colors"
         style={heroBannerUrl ? { backgroundImage: `linear-gradient(rgba(11,37,69,0.78), rgba(11,37,69,0.82)), url(${heroBannerUrl})` } : undefined}
       >
-        <div className="kroda-container pt-28 pb-16 sm:pt-44 sm:pb-20 flex flex-col items-start gap-5">
+        <div className="kroda-container pt-24 pb-16 sm:pt-36 sm:pb-20 flex flex-col items-start gap-5">
           {isAdmin && (
             <Link
               to="/admin?tab=images"
-              className="inline-flex items-center gap-1.5 bg-[#f7941d] text-[#0b2545] text-[12px] font-medium px-3 py-1.5 rounded-[4px]"
+              className="inline-flex items-center gap-1.5 bg-[var(--kroda-orange)] text-[#0b2545] text-[12px] font-medium px-3 py-1.5 rounded-[4px]"
             >
               <Pencil className="w-3.5 h-3.5" /> Edit Hero Image
             </Link>
           )}
-          <h1 className="font-heading text-[40px] sm:text-[56px] font-medium leading-tight">
-            {COMPANY_INFO.tagline}
-          </h1>
-          <p className="text-[17px] sm:text-[18px] text-slate-100 max-w-2xl">
-            {COMPANY_INFO.heroSubtitle}
-          </p>
-          <div className="flex flex-wrap gap-4 pt-2">
+          <div key={heroIndex} className="animate-slide-up flex flex-col gap-4 max-w-3xl">
+            <h1 className="font-heading text-[38px] sm:text-[56px] font-medium leading-tight">
+              {currentHero.headline}
+            </h1>
+            <p className="text-[17px] sm:text-[18px] text-slate-100">
+              {currentHero.subtitle}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               to="/our-services"
-              className="bg-[#f7941d] hover:bg-[#e58412] text-[#0b2545] font-medium text-[15px] px-6 py-3.5 rounded-[4px] transition-colors"
+              className="bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[15px] px-6 py-3.5 rounded-[4px] transition-colors"
             >
               Explore our services
             </Link>
@@ -56,6 +87,19 @@ export default function HomePage() {
             >
               Request a Quote
             </Link>
+          </div>
+          <div className="flex items-center gap-2 pt-3" aria-label="Hero text slider controls">
+            {HERO_SLIDES.map((slide, idx) => (
+              <button
+                key={slide.headline}
+                type="button"
+                onClick={() => setHeroIndex(idx)}
+                aria-label={`Hero slide ${idx + 1}`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${
+                  idx === heroIndex ? 'w-8 bg-[var(--kroda-orange)]' : 'w-2.5 bg-white/40 hover:bg-white/70'
+                }`}
+              />
+            ))}
           </div>
         </div>
       </section>

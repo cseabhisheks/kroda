@@ -34,6 +34,12 @@ const DEFAULT_SETTINGS = {
     lifeAtKrodaImageUrl: '',
     divisionImages: {},
   },
+  theme: {
+    navy: '#0b2545',
+    blue: '#1b75bc',
+    orange: '#f7941d',
+    mist: '#f2f5f9',
+  },
 };
 
 // In-memory fallback store used only if MongoDB is not running locally
@@ -78,6 +84,10 @@ function normalizeSettings(doc) {
       ...DEFAULT_SETTINGS.images,
       ...(plain.images || {}),
       divisionImages,
+    },
+    theme: {
+      ...DEFAULT_SETTINGS.theme,
+      ...(plain.theme || {}),
     },
   };
 }
@@ -128,10 +138,10 @@ router.get('/site-settings', async (_req, res) => {
   }
 });
 
-// Admin Update Site Settings (Contact & Images)
+// Admin Update Site Settings (Contact, Images & Theme)
 router.put('/site-settings', requireAdmin, async (req, res) => {
   try {
-    const { contact, images } = req.body || {};
+    const { contact, images, theme } = req.body || {};
     if (isDbConnected()) {
       let doc = await SiteSettings.findOne({ key: 'default' });
       if (!doc) {
@@ -160,6 +170,12 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
           },
         };
       }
+      if (theme) {
+        doc.theme = {
+          ...(doc.theme ? doc.theme.toObject() : DEFAULT_SETTINGS.theme),
+          ...theme,
+        };
+      }
       await doc.save();
       return res.json({
         success: true,
@@ -182,6 +198,12 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
           ...memoryStore.siteSettings.images.divisionImages,
           ...(images.divisionImages || {}),
         },
+      };
+    }
+    if (theme) {
+      memoryStore.siteSettings.theme = {
+        ...memoryStore.siteSettings.theme,
+        ...theme,
       };
     }
     return res.json({

@@ -18,7 +18,22 @@ const DEFAULT_SETTINGS = {
     lifeAtKrodaImageUrl: '',
     divisionImages: {},
   },
+  theme: {
+    navy: '#0b2545',
+    blue: '#1b75bc',
+    orange: '#f7941d',
+    mist: '#f2f5f9',
+  },
 };
+
+export function applyThemeVars(theme) {
+  if (!theme) return;
+  const root = document.documentElement;
+  if (theme.navy) root.style.setProperty('--kroda-navy', theme.navy);
+  if (theme.blue) root.style.setProperty('--kroda-blue', theme.blue);
+  if (theme.orange) root.style.setProperty('--kroda-orange', theme.orange);
+  if (theme.mist) root.style.setProperty('--kroda-mist', theme.mist);
+}
 
 const SiteContext = createContext(null);
 
@@ -42,6 +57,10 @@ export function SiteProvider({ children }) {
   useEffect(() => {
     fetchSettings();
   }, []);
+
+  useEffect(() => {
+    applyThemeVars(settings.theme);
+  }, [settings.theme]);
 
   useEffect(() => {
     if (!adminToken) {

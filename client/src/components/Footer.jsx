@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer className="mt-auto">
       {/* Orange Enquiry Band (per design spec) */}
-      <section className="bg-[#f7941d] text-[#0b2545]">
+      <section className="bg-[var(--kroda-orange)] text-[#0b2545] transition-colors">
         <div className="kroda-container py-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div>
             <h2 className="font-heading text-[26px] sm:text-[32px] font-medium text-[#0b2545]">
@@ -24,7 +24,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               to="/request-a-quote"
-              className="bg-[#0b2545] hover:bg-[#133866] text-white px-6 py-3.5 rounded-[4px] text-[15px] transition-colors"
+              className="bg-[var(--kroda-navy)] hover:opacity-90 text-white px-6 py-3.5 rounded-[4px] text-[15px] transition-colors"
             >
               Request a Quote
             </Link>
@@ -39,7 +39,7 @@ export default function Footer() {
       </section>
 
       {/* Deep Navy Footer (matching Figma 1:172) */}
-      <div className="bg-[#0b2545] text-white">
+      <div className="bg-[var(--kroda-navy)] text-white transition-colors">
         <div className="kroda-container py-10 flex flex-col gap-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700 pb-6">
             <div className="flex items-center gap-3">

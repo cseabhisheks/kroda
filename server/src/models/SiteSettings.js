@@ -30,6 +30,12 @@ const siteSettingsSchema = new mongoose.Schema(
         default: {},
       },
     },
+    theme: {
+      navy: { type: String, default: '#0b2545' },
+      blue: { type: String, default: '#1b75bc' },
+      orange: { type: String, default: '#f7941d' },
+      mist: { type: String, default: '#f2f5f9' },
+    },
   },
   { timestamps: true }
 );
