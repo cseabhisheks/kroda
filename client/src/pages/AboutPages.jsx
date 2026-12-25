@@ -453,33 +453,40 @@ export function LeadershipPage() {
             {allLeadership.map((person) => {
               const photoUrl = person.imageUrl || settings.images.leadershipImages?.[person.name];
               return (
-                <div key={person.id || person.name} className="border border-[#cbd5e1] p-6 flex flex-col gap-2 kroda-card-lift">
-                  <div className="bg-[#c9d8ea] h-40 mb-2 flex items-end justify-between p-4 border border-[#cbd5e1] relative overflow-hidden">
-                    {photoUrl ? (
-                      <img
-                        src={photoUrl}
-                        alt={person.name}
-                        className="absolute inset-0 w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex items-center justify-center text-[#0b2545]/35">
-                        <UserCircle2 className="w-16 h-16" />
-                      </div>
-                    )}
-                    <span className="relative z-10 text-[12px] font-medium bg-white/90 text-[#0b2545] px-2 py-0.5">
-                      {person.role}
-                    </span>
-                    {isAdmin && (
-                      <Link
-                        to="/admin/manage?tab=cards&section=leadership"
-                        className="relative z-10 inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-0.5 rounded-[4px]"
-                      >
-                        <Pencil className="w-3 h-3" /> Edit
-                      </Link>
-                    )}
+                <div key={person.id || person.name} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+                  <div className="grid grid-cols-2 gap-4 items-center">
+                    <div
+                      className={`w-full h-36 border border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
+                        photoUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
+                      }`}
+                    >
+                      {photoUrl ? (
+                        <img
+                          src={photoUrl}
+                          alt={person.name}
+                          className="max-w-full max-h-full w-auto h-auto object-contain"
+                        />
+                      ) : (
+                        <UserCircle2 className="w-12 h-12 text-[#0b2545]/35" />
+                      )}
+                    </div>
+                    <div className="flex flex-col items-start gap-2 min-w-0">
+                      <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">
+                        {person.name}
+                      </h2>
+                      <p className="text-[13px] text-[#1b75bc] font-medium leading-snug">
+                        {person.role}
+                      </p>
+                      {isAdmin && (
+                        <Link
+                          to="/admin/manage?tab=cards&section=leadership"
+                          className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-0.5 rounded-[4px]"
+                        >
+                          <Pencil className="w-3 h-3" /> Edit
+                        </Link>
+                      )}
+                    </div>
                   </div>
-                  <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">{person.name}</h2>
-                  <p className="text-[14px] text-[#1b75bc] font-medium">{person.role}</p>
                   <p className="text-[15px] text-[#222] leading-relaxed">{person.focus}</p>
                 </div>
               );
