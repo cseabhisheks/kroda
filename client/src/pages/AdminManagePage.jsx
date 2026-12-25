@@ -17,6 +17,7 @@ import {
   Briefcase,
 } from 'lucide-react';
 import AdminShell from '../components/AdminShell';
+import AnimatedCounter from '../components/AnimatedCounter';
 import { useSite, parseApiResponse } from '../context/SiteContext';
 import { apiUrl } from '../config/api';
 import {
@@ -766,8 +767,8 @@ export default function AdminManagePage() {
 
           {/* TAB 0: Customer & Career Submissions */}
           {activeTab === 'submissions' && (
-            <div className="flex flex-col gap-6">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-[#cbd5e1] p-5">
+            <div className="flex flex-col gap-6 animate-page-enter">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-[#cbd5e1] p-5 kroda-card-lift">
                 <div>
                   <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">
                     Customer &amp; Career Submissions ({totalSubmissionsCount})
@@ -800,10 +801,12 @@ export default function AdminManagePage() {
                       key={card.key}
                       type="button"
                       onClick={() => setSubCategory(active ? 'all' : card.key)}
-                      className={`text-left bg-white border p-4 transition-colors cursor-pointer ${active ? 'border-[#1b75bc] bg-[#f2f5f9]' : 'border-[#cbd5e1] hover:border-[#1b75bc]'
+                      className={`text-left bg-white border p-4 transition-colors cursor-pointer kroda-card-lift ${active ? 'border-[#1b75bc] bg-[#f2f5f9]' : 'border-[#cbd5e1] hover:border-[#1b75bc]'
                         }`}
                     >
-                      <p className="font-heading text-[24px] font-medium text-[#0b2545]">{card.count}</p>
+                      <p className="font-heading text-[24px] font-medium text-[#0b2545]">
+                        <AnimatedCounter value={card.count} />
+                      </p>
                       <p className="text-[13px] text-[#64748b] mt-0.5">{card.label}</p>
                     </button>
                   );
@@ -1051,8 +1054,8 @@ export default function AdminManagePage() {
 
           {/* TAB 1: Contact & Offices */}
           {activeTab === 'contact' && (
-            <form onSubmit={handleSaveContact} className="flex flex-col gap-6">
-              <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-5">
+            <form onSubmit={handleSaveContact} className="flex flex-col gap-6 animate-page-enter">
+              <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-5 kroda-card-lift">
                 <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-3.5">
                   <Phone className="w-5 h-5 text-[#1b75bc]" />
                   <div>
@@ -1214,7 +1217,7 @@ export default function AdminManagePage() {
 
           {/* TAB 2: Images & Hero Slides */}
           {activeTab === 'images' && (
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-6 animate-page-enter">
               {/* Sub-page Switcher for Images & Hero Slides */}
               <div className="bg-[#f2f5f9] border border-[#cbd5e1] p-4 flex flex-col gap-3">
                 <p className="font-heading text-[14px] font-medium text-[#0b2545]">
@@ -1249,7 +1252,7 @@ export default function AdminManagePage() {
 
               {/* Multi-Image Hero Slider Card */}
               {activeImageSection === 'hero' && (
-                <form onSubmit={handleAddHeroUrl} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+                <form onSubmit={handleAddHeroUrl} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cbd5e1] pb-3">
                     <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
                       Home Hero Banner Slides — Add &amp; Remove ({(imageForm.heroBannerUrls || []).length})
@@ -1339,7 +1342,7 @@ export default function AdminManagePage() {
 
               {/* Core Brand & Page Slots */}
               {activeImageSection === 'brand' && (
-                <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+                <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
                   <h2 className="font-heading text-[19px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
                     Brand &amp; Core Page Images — Upload &amp; Remove
                   </h2>
@@ -1398,7 +1401,7 @@ export default function AdminManagePage() {
 
               {/* Service Divisions 13.1 - 13.8 */}
               {activeImageSection === 'divisions' && (
-                <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+                <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
                   <h2 className="font-heading text-[19px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
                     Service Division Showcase Images — Upload &amp; Remove
                   </h2>
@@ -1459,7 +1462,7 @@ export default function AdminManagePage() {
 
           {/* TAB 3: Add Cards & Jobs (Industries, Technology, Clients, Leadership, Careers) */}
           {activeTab === 'cards' && (
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-6 animate-page-enter">
               {/* Sub-page Switcher for Add Cards & Jobs */}
               <div className="bg-[#f2f5f9] border border-[#cbd5e1] p-4 flex flex-col gap-3">
                 <p className="font-heading text-[14px] font-medium text-[#0b2545]">
@@ -1496,7 +1499,7 @@ export default function AdminManagePage() {
 
               {/* 1. Industries We Serve */}
               {activeCardSection === 'industries' && (
-                <form onSubmit={handleAddIndustry} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+                <form onSubmit={handleAddIndustry} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cbd5e1] pb-3">
                     <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
                       Industries We Serve — Add, Edit Image &amp; Delete Cards
@@ -1636,7 +1639,7 @@ export default function AdminManagePage() {
 
               {/* 2. Technology & Platforms */}
               {activeCardSection === 'technology' && (
-                <form onSubmit={handleAddTech} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+                <form onSubmit={handleAddTech} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cbd5e1] pb-3">
                     <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
                       Technology &amp; Platforms — Add, Edit Image &amp; Delete Cards
@@ -1784,7 +1787,7 @@ export default function AdminManagePage() {
 
               {/* 3. Our Clients */}
               {activeCardSection === 'clients' && (
-                <form onSubmit={handleAddClient} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+                <form onSubmit={handleAddClient} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cbd5e1] pb-3">
                     <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
                       Our Clients — Add, Edit Logo &amp; Delete Cards
@@ -1933,7 +1936,7 @@ export default function AdminManagePage() {
 
               {/* 4. Add Career Job Opening */}
               {activeCardSection === 'careers' && (
-                <form onSubmit={handleAddJob} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+                <form onSubmit={handleAddJob} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
                   <div className="flex items-center gap-2 border-b border-[#cbd5e1] pb-3">
                     <Briefcase className="w-5 h-5 text-[#1b75bc]" />
                     <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
@@ -2025,7 +2028,7 @@ export default function AdminManagePage() {
 
               {/* 5. Leadership Team */}
               {activeCardSection === 'leadership' && (
-                <form onSubmit={handleAddLeadership} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+                <form onSubmit={handleAddLeadership} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cbd5e1] pb-3">
                     <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
                       Leadership Team — Add, Edit Photo &amp; Delete Cards

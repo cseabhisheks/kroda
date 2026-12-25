@@ -11,6 +11,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import PageBanner from './PageBanner';
+import Reveal from './Reveal';
 import { useSite } from '../context/SiteContext';
 
 export default function AdminShell({ title, subtitle, breadcrumbLabel, children }) {
@@ -45,8 +46,8 @@ export default function AdminShell({ title, subtitle, breadcrumbLabel, children 
           subtitle="Sign in to access the Admin Dashboard, manage images, contact details, and submissions."
         />
         <section className="bg-white">
-          <div className="kroda-container py-12 max-w-lg">
-            <form onSubmit={handleLogin} className="border border-[#cbd5e1] bg-white p-6 sm:p-8 flex flex-col gap-5">
+          <Reveal className="kroda-container py-12 max-w-lg">
+            <form onSubmit={handleLogin} className="border border-[#cbd5e1] bg-white p-6 sm:p-8 flex flex-col gap-5 kroda-card-lift">
               <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-4">
                 <ShieldCheck className="w-5 h-5 text-[#1b75bc]" />
                 <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
@@ -101,7 +102,7 @@ export default function AdminShell({ title, subtitle, breadcrumbLabel, children 
                 </Link>
               </div>
             </form>
-          </div>
+          </Reveal>
         </section>
       </div>
     );
@@ -165,7 +166,9 @@ export default function AdminShell({ title, subtitle, breadcrumbLabel, children 
         </div>
       </div>
 
-      {children}
+      <div key={location.pathname + location.search} className="animate-page-enter">
+        {children}
+      </div>
     </div>
   );
 }

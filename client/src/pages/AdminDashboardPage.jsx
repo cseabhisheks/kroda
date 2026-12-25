@@ -9,8 +9,11 @@ import {
   Image as ImageIcon,
   Inbox,
   Layers,
+  UserCircle2,
 } from 'lucide-react';
 import AdminShell from '../components/AdminShell';
+import Reveal from '../components/Reveal';
+import AnimatedCounter from '../components/AnimatedCounter';
 import { useSite } from '../context/SiteContext';
 import { apiUrl } from '../config/api';
 import {
@@ -130,8 +133,8 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#cbd5e1] p-4">
+          <Reveal className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
               <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Backend Status</span>
                 <Activity className="w-4 h-4 text-[#1b75bc]" />
@@ -143,46 +146,46 @@ export default function AdminDashboardPage() {
                 DB: {healthInfo?.database || 'mongodb'}
               </p>
             </div>
-            <div className="bg-white border border-[#cbd5e1] p-4">
+            <div className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
               <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Active Hero Slides</span>
                 <ImageIcon className="w-4 h-4 text-[#1b75bc]" />
               </div>
               <p className="font-heading text-[22px] font-medium text-[#0b2545] mt-1">
-                {heroSlideCount} Slides
+                <AnimatedCounter value={heroSlideCount} /> Slides
               </p>
               <p className="text-[13px] text-[#64748b] mt-0.5">
                 {divisionImgCount}/8 Divisions set
               </p>
             </div>
-            <div className="bg-white border border-[#cbd5e1] p-4">
+            <div className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
               <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Open Queue</span>
                 <Clock className="w-4 h-4 text-[#f7941d]" />
               </div>
               <p className="font-heading text-[22px] font-medium text-[#0b2545] mt-1">
-                {statusCounts.new + statusCounts.pending + statusCounts.working} Active
+                <AnimatedCounter value={statusCounts.new + statusCounts.pending + statusCounts.working} /> Active
               </p>
               <p className="text-[13px] text-[#64748b] mt-0.5">
                 {statusCounts.new} New • {statusCounts.working} Working
               </p>
             </div>
-            <div className="bg-white border border-[#cbd5e1] p-4">
+            <div className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
               <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Solved Cases</span>
                 <CheckCircle2 className="w-4 h-4 text-[#1b75bc]" />
               </div>
               <p className="font-heading text-[22px] font-medium text-[#0b2545] mt-1">
-                {statusCounts.solved} Resolved
+                <AnimatedCounter value={statusCounts.solved} /> Resolved
               </p>
               <p className="text-[13px] text-[#64748b] mt-0.5">
                 Out of {totalSubmissionsCount} total
               </p>
             </div>
-          </div>
+          </Reveal>
 
           {/* Quick Submissions Summary Strip */}
-          <div className="bg-[#f2f5f9] border border-[#cbd5e1] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <Reveal delay={60} className="bg-[#f2f5f9] border border-[#cbd5e1] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 kroda-card-lift">
             <div className="flex items-start gap-3">
               <Inbox className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
               <div>
@@ -203,12 +206,12 @@ export default function AdminDashboardPage() {
             >
               Manage Submissions →
             </Link>
-          </div>
+          </Reveal>
         </section>
 
         {/* Section 2: Operations & Directory */}
         <section className="flex flex-col gap-6 border-t border-[#cbd5e1] pt-8">
-          <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+          <Reveal className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
             <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-3">
               <Globe className="w-5 h-5 text-[#1b75bc]" />
               <div>
@@ -222,17 +225,17 @@ export default function AdminDashboardPage() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[...HOME_STATS, ...NETWORK_STATS].map((stat) => (
-                <div key={stat.label} className="bg-[#f2f5f9] border border-[#cbd5e1] p-3.5">
+                <div key={stat.label} className="bg-[#f2f5f9] border border-[#cbd5e1] p-3.5 kroda-card-lift">
                   <p className="font-heading text-[20px] font-medium text-[#0b2545]">
-                    {stat.value}
+                    <AnimatedCounter value={stat.value} />
                   </p>
                   <p className="text-[13px] text-[#64748b] mt-0.5">{stat.label}</p>
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+          <Reveal delay={60} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
             <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3">
               <div className="flex items-center gap-2.5">
                 <Layers className="w-5 h-5 text-[#1b75bc]" />
@@ -246,7 +249,7 @@ export default function AdminDashboardPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {SERVICE_DIVISIONS.map((div) => (
-                <div key={div.slug} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9]">
+                <div key={div.slug} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9] kroda-card-lift">
                   <div className="flex items-center justify-between gap-2">
                     <p className="font-heading text-[15px] font-medium text-[#0b2545]">
                       {div.code} – {div.title}
@@ -265,9 +268,9 @@ export default function AdminDashboardPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+          <Reveal delay={80} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
             <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3">
               <div className="flex items-center gap-2.5">
                 <Briefcase className="w-5 h-5 text-[#1b75bc]" />
@@ -297,29 +300,68 @@ export default function AdminDashboardPage() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
-          <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
-            <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3">
-              <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">
-                Leadership Roster ({LEADERSHIP.length})
-              </h2>
-              <Link to="/about/leadership" className="text-[13px] text-[#1b75bc] hover:underline">
-                View Leadership Page →
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-              {LEADERSHIP.map((person) => (
-                <div key={person.name} className="border border-[#cbd5e1] p-3.5 bg-[#f2f5f9]">
-                  <p className="font-heading text-[15px] font-medium text-[#0b2545]">
-                    {person.name}
-                  </p>
-                  <p className="text-[13px] text-[#1b75bc] font-medium">{person.role}</p>
-                  <p className="text-[13px] text-[#64748b] mt-1">{person.focus}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <Reveal delay={80} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+            {(() => {
+              const hiddenLeadership = new Set(settings.customContent?.hiddenBuiltins?.leadership || []);
+              const allLeadership = [
+                ...LEADERSHIP.filter((p) => !hiddenLeadership.has(p.name)),
+                ...(settings.customContent?.leadership || []),
+              ];
+              return (
+                <>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cbd5e1] pb-3">
+                    <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">
+                      Leadership Roster ({allLeadership.length})
+                    </h2>
+                    <div className="flex items-center gap-4">
+                      <Link
+                        to="/admin/manage?tab=cards&section=leadership"
+                        className="text-[13px] text-[#1b75bc] hover:underline"
+                      >
+                        Manage Photos &amp; Cards →
+                      </Link>
+                      <Link to="/about/leadership" className="text-[13px] text-[#1b75bc] hover:underline">
+                        View Leadership Page →
+                      </Link>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {allLeadership.map((person) => {
+                      const photoUrl =
+                        person.imageUrl || settings.images?.leadershipImages?.[person.name];
+                      return (
+                        <div
+                          key={person.id || person.name}
+                          className="border border-[#cbd5e1] p-3.5 bg-[#f2f5f9] kroda-card-lift flex items-start gap-3"
+                        >
+                          <div className="w-12 h-12 rounded-[4px] border border-[#cbd5e1] bg-white overflow-hidden shrink-0 flex items-center justify-center">
+                            {photoUrl ? (
+                              <img
+                                src={photoUrl}
+                                alt={person.name}
+                                className="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <UserCircle2 className="w-7 h-7 text-[#0b2545]/35" />
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-heading text-[15px] font-medium text-[#0b2545] truncate">
+                              {person.name}
+                            </p>
+                            <p className="text-[13px] text-[#1b75bc] font-medium">{person.role}</p>
+                            <p className="text-[13px] text-[#64748b] mt-1">{person.focus}</p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </>
+              );
+            })()}
+          </Reveal>
         </section>
       </div>
     </AdminShell>
