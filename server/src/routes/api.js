@@ -15,6 +15,38 @@ const defaultJobs = require('../data/seedJobs');
 
 const router = express.Router();
 
+function createRateLimiter({ windowMs, max, message }) {
+  const hits = new Map();
+  return (req, res, next) => {
+    const ip = req.ip || req.socket?.remoteAddress || 'unknown';
+    const now = Date.now();
+    const recent = (hits.get(ip) || []).filter((ts) => now - ts < windowMs);
+    if (recent.length >= max) {
+      return res.status(429).json({ success: false, message });
+    }
+    recent.push(now);
+    hits.set(ip, recent);
+    if (hits.size > 5000) {
+      for (const [key, list] of hits.entries()) {
+        if (list.every((ts) => now - ts >= windowMs)) hits.delete(key);
+      }
+    }
+    return next();
+  };
+}
+
+const loginLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: 'Too many login attempts. Please try again in 15 minutes.',
+});
+
+const publicFormLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  message: 'Too many requests from this IP. Please try again later.',
+});
+
 const revokedAdminTokens = new Set();
 
 function getAdminSessionKey() {
@@ -247,7 +279,7 @@ router.get('/health', (_req, res) => {
 });
 
 // Admin Login (Externalized via ADMIN_PASSWORD environment variable)
-router.post('/admin/login', (req, res) => {
+router.post('/admin/login', loginLimiter, (req, res) => {
   if (!isAdminAuthConfigured()) {
     return res.status(503).json({
       success: false,
@@ -506,6 +538,8 @@ router.get('/media/:id', async (req, res) => {
         return res.status(404).send('Image not found');
       }
       res.set('Content-Type', img.contentType);
+      res.set('X-Content-Type-Options', 'nosniff');
+      res.set('Content-Security-Policy', "default-src 'none'; img-src 'self'; sandbox");
       res.set('Cache-Control', 'public, max-age=31536000, immutable');
       return res.send(img.data);
     }
@@ -515,6 +549,8 @@ router.get('/media/:id', async (req, res) => {
       return res.status(404).send('Image not found');
     }
     res.set('Content-Type', memImg.contentType);
+    res.set('X-Content-Type-Options', 'nosniff');
+    res.set('Content-Security-Policy', "default-src 'none'; img-src 'self'; sandbox");
     return res.send(memImg.data);
   } catch (error) {
     return res.status(500).json({ success: false, message: 'Failed to load image', error: error.message });
@@ -528,13 +564,16 @@ router.post('/admin/upload-image', requireAdmin, async (req, res) => {
     if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:image/')) {
       return res.status(400).json({ success: false, message: 'Invalid image payload.' });
     }
-    const matches = dataUrl.match(/^data:(image\/(?:png|jpeg|jpg|webp|gif|svg\+xml));base64,(.+)$/i);
+    const matches = dataUrl.match(/^data:(image\/(?:png|jpeg|jpg|webp|gif));base64,(.+)$/i);
     if (!matches) {
       return res.status(400).json({ success: false, message: 'Unsupported image format. Use PNG, JPG, WEBP, or GIF.' });
     }
 
     const contentType = matches[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : matches[1].toLowerCase();
     const buffer = Buffer.from(matches[2], 'base64');
+    if (!buffer.length || buffer.length > 5 * 1024 * 1024) {
+      return res.status(400).json({ success: false, message: 'Image must be non-empty and under 5 MB.' });
+    }
     const cleanName = (fileName || 'kroda-image')
       .replace(/[^a-zA-Z0-9._-]/g, '-')
       .slice(0, 60);
@@ -614,6 +653,9 @@ router.patch('/admin/submissions/:type/:id/status', requireAdmin, async (req, re
     const { model, key } = SUBMISSION_MODELS[type];
 
     if (isDbConnected()) {
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ success: false, message: 'Invalid submission ID.' });
+      }
       const updated = await model.findByIdAndUpdate(id, { status }, { new: true });
       if (!updated) {
         return res.status(404).json({ success: false, message: 'Submission not found.' });
@@ -697,6 +739,9 @@ router.delete('/admin/jobs/:id', requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
     if (isDbConnected()) {
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ success: false, message: 'Invalid job ID.' });
+      }
       const deleted = await JobOpening.findByIdAndDelete(id);
       if (!deleted) {
         return res.status(404).json({ success: false, message: 'Job opening not found.' });
@@ -716,7 +761,7 @@ router.delete('/admin/jobs/:id', requireAdmin, async (req, res) => {
 });
 
 // 10 - Careers: Apply Now
-router.post('/careers/apply', async (req, res) => {
+router.post('/careers/apply', publicFormLimiter, async (req, res) => {
   try {
     const { fullName, email, phone, city, roleApplied, experienceYears, portfolioOrResumeLink, notes } = req.body;
     if (!fullName || !email || !phone || !city || !roleApplied) {
@@ -766,7 +811,7 @@ router.post('/careers/apply', async (req, res) => {
 });
 
 // 11 & 12 - Contact Us & Request a Quote
-router.post('/enquiries', async (req, res) => {
+router.post('/enquiries', publicFormLimiter, async (req, res) => {
   try {
     const { type, name, company, email, phone, serviceDivision, subService, cityOrStates, monthlyVolume, message, consent } = req.body;
     if (!name || !email || !phone || !message) {
@@ -822,7 +867,7 @@ router.post('/enquiries', async (req, res) => {
 });
 
 // Report Fraud
-router.post('/fraud-reports', async (req, res) => {
+router.post('/fraud-reports', publicFormLimiter, async (req, res) => {
   try {
     const { reporterName, phone, email, cityOrPinCode, visitDate, executiveNameOrId, description } = req.body;
     if (!reporterName || !phone || !cityOrPinCode || !description) {
@@ -870,7 +915,7 @@ router.post('/fraud-reports', async (req, res) => {
 });
 
 // Grievances
-router.post('/grievances', async (req, res) => {
+router.post('/grievances', publicFormLimiter, async (req, res) => {
   try {
     const { name, email, phone, category, referenceNumber, details } = req.body;
     if (!name || !email || !phone || !category || !details) {

@@ -8,9 +8,13 @@ export function apiUrl(path) {
 }
 
 export function resolveMediaUrl(url) {
-  if (!url) return '';
-  if ((url.startsWith('/uploads/') || url.startsWith('/api/media/')) && API_BASE_URL) {
-    return `${API_BASE_URL}${url}`;
+  if (!url || typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  if (/^(javascript|vbscript):/i.test(trimmed) || /^data:text\/html/i.test(trimmed)) {
+    return '';
   }
-  return url;
+  if ((trimmed.startsWith('/uploads/') || trimmed.startsWith('/api/media/')) && API_BASE_URL) {
+    return `${API_BASE_URL}${trimmed}`;
+  }
+  return trimmed;
 }
