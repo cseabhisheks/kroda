@@ -655,9 +655,9 @@ export function NetworkPage() {
             </p>
             <p className="text-[15px] text-[#222]">
               <strong>Links:</strong>{' '}
-              {/* <a href={COMPANY_INFO.website} target="_blank" rel="noreferrer" className="text-[#1b75bc] underline">
+              <a href={COMPANY_INFO.website} target="_blank" rel="noreferrer" className="text-[#1b75bc] underline">
                 singhabhishek.engineer@gmail.com
-              </a>{' '} */}
+              </a>{' '}
               •{' '}
               <a href={COMPANY_INFO.github} target="_blank" rel="noreferrer" className="text-[#1b75bc] underline">
                 github.com/cseabhisheks
