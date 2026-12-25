@@ -26,7 +26,7 @@ import {
   CLIENTS,
   LEADERSHIP,
   BUILTIN_TECHNOLOGIES,
-} from '../data/krodaData';
+} from '../data/abhiData';
 
 const STATUS_STYLES = {
   new: 'bg-slate-100 text-slate-800 border-slate-300',
@@ -77,7 +77,7 @@ export default function AdminManagePage() {
     heroBannerUrl: '',
     heroBannerUrls: [],
     aboutImageUrl: '',
-    lifeAtKrodaImageUrl: '',
+    lifeAtAbhiImageUrl: '',
     technologyImageUrl: '',
     divisionImages: {},
     industryImages: {},
@@ -160,7 +160,7 @@ export default function AdminManagePage() {
       cin: settings.contact.cin || '',
     });
     setImageForm({
-      logoUrl: settings.images.logoUrl || '/kroda-logo.png',
+      logoUrl: settings.images.logoUrl || '/abhi-logo.png',
       heroBannerUrl: settings.images.heroBannerUrl || '',
       heroBannerUrls: Array.isArray(settings.images.heroBannerUrls)
         ? settings.images.heroBannerUrls
@@ -175,7 +175,7 @@ export default function AdminManagePage() {
       networkHeroImageUrl: settings.images.networkHeroImageUrl || '',
       servicesHeroImageUrl: settings.images.servicesHeroImageUrl || '',
       industriesHeroImageUrl: settings.images.industriesHeroImageUrl || '',
-      lifeAtKrodaImageUrl: settings.images.lifeAtKrodaImageUrl || '',
+      lifeAtAbhiImageUrl: settings.images.lifeAtAbhiImageUrl || '',
       technologyHeroImageUrl: settings.images.technologyHeroImageUrl || '',
       technologyImageUrl: settings.images.technologyImageUrl || '',
       divisionHeroImages: settings.images.divisionHeroImages || {},
@@ -827,7 +827,7 @@ export default function AdminManagePage() {
       title="Images & Contact Settings"
       subtitle="Update website logo, auto-sliding hero pictures, division/industry photos, and office contact details."
     >
-      <div className="kroda-container py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="abhi-container py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Navigation Sidebar */}
         <aside className="lg:col-span-3 bg-[#f2f5f9] border border-[#cbd5e1] p-4 flex flex-col gap-1 lg:sticky lg:top-24">
           <p className="font-heading text-[14px] font-medium text-[#0b2545] pb-2 mb-1 border-b border-[#cbd5e1]">
@@ -890,7 +890,7 @@ export default function AdminManagePage() {
           {/* TAB 0: Customer & Career Submissions */}
           {activeTab === 'submissions' && (
             <div className="flex flex-col gap-6 animate-page-enter">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-[#cbd5e1] p-5 kroda-card-lift">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-[#cbd5e1] p-5 abhi-card-lift">
                 <div>
                   <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">
                     Customer &amp; Career Submissions ({totalSubmissionsCount})
@@ -923,7 +923,7 @@ export default function AdminManagePage() {
                       key={card.key}
                       type="button"
                       onClick={() => setSubCategory(active ? 'all' : card.key)}
-                      className={`text-left bg-white border p-4 transition-colors cursor-pointer kroda-card-lift ${active ? 'border-[#1b75bc] bg-[#f2f5f9]' : 'border-[#cbd5e1] hover:border-[#1b75bc]'
+                      className={`text-left bg-white border p-4 transition-colors cursor-pointer abhi-card-lift ${active ? 'border-[#1b75bc] bg-[#f2f5f9]' : 'border-[#cbd5e1] hover:border-[#1b75bc]'
                         }`}
                     >
                       <p className="font-heading text-[24px] font-medium text-[#0b2545]">
@@ -992,7 +992,7 @@ export default function AdminManagePage() {
                       type="button"
                       onClick={() => setSubCategory(tab.id)}
                       className={`px-3 py-1.5 text-[13px] font-medium rounded-[4px] border cursor-pointer transition-colors ${subCategory === tab.id
-                        ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
+                        ? 'bg-[var(--abhi-navy)] text-white border-[var(--abhi-navy)]'
                         : 'bg-white text-[#222] border-[#cbd5e1] hover:border-[#1b75bc]'
                         }`}
                     >
@@ -1177,7 +1177,7 @@ export default function AdminManagePage() {
           {/* TAB 1: Contact & Offices */}
           {activeTab === 'contact' && (
             <form onSubmit={handleSaveContact} className="flex flex-col gap-6 animate-page-enter">
-              <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-5 kroda-card-lift">
+              <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-5 abhi-card-lift">
                 <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-3.5">
                   <Phone className="w-5 h-5 text-[#1b75bc]" />
                   <div>
@@ -1303,7 +1303,7 @@ export default function AdminManagePage() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-2 bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white px-6 py-3 rounded-[4px] text-[15px] font-medium cursor-pointer"
+                    className="inline-flex items-center gap-2 bg-[var(--abhi-blue)] hover:opacity-95 disabled:opacity-60 text-white px-6 py-3 rounded-[4px] text-[15px] font-medium cursor-pointer"
                   >
                     <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save Contact Details'}
                   </button>
@@ -1318,16 +1318,16 @@ export default function AdminManagePage() {
                   </h3>
                   <span className="text-[12px] text-[#64748b]">Real-time preview</span>
                 </div>
-                <div className="bg-[var(--kroda-navy)] text-white p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px]">
+                <div className="bg-[var(--abhi-navy)] text-white p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[14px]">
                   <div>
-                    <p className="font-medium text-[var(--kroda-orange)] mb-1">Phones &amp; Emails</p>
+                    <p className="font-medium text-[var(--abhi-orange)] mb-1">Phones &amp; Emails</p>
                     <p>Phones: {[contactForm.phone1, contactForm.phone2].filter(Boolean).join(' / ') || '—'}</p>
                     <p>Business: {contactForm.email || '—'}</p>
                     <p>Careers: {contactForm.careersEmail || '—'}</p>
                     <p>Grievance: {contactForm.grievanceEmail || '—'}</p>
                   </div>
                   <div>
-                    <p className="font-medium text-[var(--kroda-orange)] mb-1">Registered &amp; Admin Offices</p>
+                    <p className="font-medium text-[var(--abhi-orange)] mb-1">Registered &amp; Admin Offices</p>
                     <p>Admin: {contactForm.adminOffice || '—'}</p>
                     <p className="mt-1">Registered: {contactForm.registeredOffice || '—'}</p>
                     <p className="mt-1 text-slate-300">CIN: {contactForm.cin || '—'}</p>
@@ -1363,7 +1363,7 @@ export default function AdminManagePage() {
                           setSearchParams({ tab: 'images', section: sec.id });
                         }}
                         className={`px-4 py-2 text-[14px] font-medium rounded-[4px] border transition-colors cursor-pointer ${selected
-                          ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
+                          ? 'bg-[var(--abhi-navy)] text-white border-[var(--abhi-navy)]'
                           : 'bg-white text-[#0b2545] border-[#cbd5e1] hover:border-[#1b75bc]'
                           }`}
                       >
@@ -1422,7 +1422,7 @@ export default function AdminManagePage() {
                     <button
                       type="submit"
                       disabled={saving || !newHeroUrl.trim()}
-                      className="inline-flex items-center gap-1.5 bg-[var(--kroda-blue)] disabled:opacity-60 text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-[var(--abhi-blue)] disabled:opacity-60 text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Slide
                     </button>
@@ -1473,7 +1473,7 @@ export default function AdminManagePage() {
                   <div className="divide-y divide-[#cbd5e1]">
                     {[
                       { key: 'logoUrl', label: 'Website Logo (Header & Footer)' },
-                      { key: 'lifeAtKrodaImageUrl', label: 'Home — Life at Kroda Team Photo' },
+                      { key: 'lifeAtAbhiImageUrl', label: 'Home — Life at Abhi Team Photo' },
                     ].map((slot) => (
                       <div
                         key={slot.key}
@@ -1809,7 +1809,7 @@ export default function AdminManagePage() {
                           setSearchParams({ tab: 'cards', section: sec.id });
                         }}
                         className={`px-4 py-2 text-[14px] font-medium rounded-[4px] border transition-colors cursor-pointer ${selected
-                          ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
+                          ? 'bg-[var(--abhi-navy)] text-white border-[var(--abhi-navy)]'
                           : 'bg-white text-[#0b2545] border-[#cbd5e1] hover:border-[#1b75bc]'
                           }`}
                       >
@@ -1891,7 +1891,7 @@ export default function AdminManagePage() {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="inline-flex items-center gap-1.5 bg-[var(--kroda-blue)] text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-[var(--abhi-blue)] text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Industry
                     </button>
@@ -2072,7 +2072,7 @@ export default function AdminManagePage() {
                                 type="button"
                                 disabled={saving || !svcDraft.title.trim()}
                                 onClick={() => handleAddIndustryService(ind)}
-                                className="inline-flex items-center gap-1 bg-[var(--kroda-blue)] disabled:opacity-50 text-white px-3 py-1.5 rounded-[4px] text-[12px] cursor-pointer"
+                                className="inline-flex items-center gap-1 bg-[var(--abhi-blue)] disabled:opacity-50 text-white px-3 py-1.5 rounded-[4px] text-[12px] cursor-pointer"
                               >
                                 <Plus className="w-3.5 h-3.5" /> Add Service
                               </button>
@@ -2157,7 +2157,7 @@ export default function AdminManagePage() {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="inline-flex items-center gap-1.5 bg-[var(--kroda-blue)] text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-[var(--abhi-blue)] text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Technology
                     </button>
@@ -2305,7 +2305,7 @@ export default function AdminManagePage() {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="inline-flex items-center gap-1.5 bg-[var(--kroda-blue)] text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-[var(--abhi-blue)] text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Client
                     </button>
@@ -2445,7 +2445,7 @@ export default function AdminManagePage() {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="inline-flex items-center gap-1.5 bg-[var(--kroda-blue)] text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-[var(--abhi-blue)] text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Publish Job Opening
                     </button>
@@ -2547,7 +2547,7 @@ export default function AdminManagePage() {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="inline-flex items-center gap-1.5 bg-[var(--kroda-blue)] text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-[var(--abhi-blue)] text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Leader
                     </button>

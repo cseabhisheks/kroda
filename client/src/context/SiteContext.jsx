@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { COMPANY_INFO } from '../data/krodaData';
+import { COMPANY_INFO } from '../data/abhiData';
 import { apiUrl, API_BASE_URL, resolveMediaUrl } from '../config/api';
 
 const DEFAULT_SETTINGS = {
@@ -13,7 +13,7 @@ const DEFAULT_SETTINGS = {
     cin: COMPANY_INFO.cin,
   },
   images: {
-    logoUrl: '/kroda-logo.png',
+    logoUrl: '/abhi-logo.png',
     heroBannerUrl: '',
     heroBannerUrls: [],
     aboutHeroImageUrl: '',
@@ -26,7 +26,7 @@ const DEFAULT_SETTINGS = {
     networkHeroImageUrl: '',
     servicesHeroImageUrl: '',
     industriesHeroImageUrl: '',
-    lifeAtKrodaImageUrl: '',
+    lifeAtAbhiImageUrl: '',
     technologyHeroImageUrl: '',
     technologyImageUrl: '',
     divisionHeroImages: {},
@@ -74,15 +74,15 @@ export function applyThemeVars(theme) {
   if (!theme) return;
   const root = document.documentElement;
   const navy = theme.navy || '#0b2545';
-  root.style.setProperty('--kroda-navy', navy);
-  if (theme.blue) root.style.setProperty('--kroda-blue', theme.blue);
-  if (theme.orange) root.style.setProperty('--kroda-orange', theme.orange);
-  if (theme.mist) root.style.setProperty('--kroda-mist', theme.mist);
+  root.style.setProperty('--abhi-navy', navy);
+  if (theme.blue) root.style.setProperty('--abhi-blue', theme.blue);
+  if (theme.orange) root.style.setProperty('--abhi-orange', theme.orange);
+  if (theme.mist) root.style.setProperty('--abhi-mist', theme.mist);
 
   // Automatically derive cohesive dark-mode surfaces from the chosen primary color
-  root.style.setProperty('--kroda-dark-bg', mixHex(navy, '#04070d', 0.72));
-  root.style.setProperty('--kroda-dark-surface', mixHex(navy, '#08101c', 0.45));
-  root.style.setProperty('--kroda-dark-border', mixHex(navy, '#94a3b8', 0.25));
+  root.style.setProperty('--abhi-dark-bg', mixHex(navy, '#04070d', 0.72));
+  root.style.setProperty('--abhi-dark-surface', mixHex(navy, '#08101c', 0.45));
+  root.style.setProperty('--abhi-dark-border', mixHex(navy, '#94a3b8', 0.25));
 }
 
 export async function parseApiResponse(res) {
@@ -105,11 +105,11 @@ const SiteContext = createContext(null);
 
 export function SiteProvider({ children }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
-  const [adminToken, setAdminToken] = useState(() => localStorage.getItem('kroda_admin_token') || '');
+  const [adminToken, setAdminToken] = useState(() => localStorage.getItem('abhi_admin_token') || '');
   const [isAdmin, setIsAdmin] = useState(false);
   const [backendHealth, setBackendHealth] = useState({ status: 'checking', database: '' });
   const [userColorOverride, setUserColorOverride] = useState(
-    () => localStorage.getItem('kroda_color_mode') || ''
+    () => localStorage.getItem('abhi_color_mode') || ''
   );
   const [systemPrefersDark, setSystemPrefersDark] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia
@@ -138,7 +138,29 @@ export function SiteProvider({ children }) {
       const res = await fetch(apiUrl('/api/site-settings'));
       const data = await parseApiResponse(res);
       if (res.ok && data.settings) {
-        setSettings(data.settings);
+        const rawContact = data.settings.contact || {};
+        const isLegacyContact =
+          !rawContact.email ||
+          /kroda|abhiinfotech/i.test(rawContact.email) ||
+          (rawContact.phones || []).some((p) => /7011331270|9599821949/.test(p)) ||
+          /Gurgaon|U63114HR2024PTC125782/i.test(
+            `${rawContact.registeredOffice || ''} ${rawContact.adminOffice || ''} ${rawContact.cin || ''}`
+          );
+
+        const normalized = {
+          ...data.settings,
+          contact: isLegacyContact ? DEFAULT_SETTINGS.contact : rawContact,
+          images: {
+            ...(data.settings.images || {}),
+            logoUrl:
+              !data.settings.images?.logoUrl ||
+              data.settings.images.logoUrl.includes('abhi-logo') === false &&
+                data.settings.images.logoUrl.includes('kroda-logo')
+                ? '/abhi-logo.png'
+                : data.settings.images.logoUrl,
+          },
+        };
+        setSettings(normalized);
       }
     } catch {
       // Keep default settings if backend is offline
@@ -182,7 +204,7 @@ export function SiteProvider({ children }) {
         if (res.ok) {
           setIsAdmin(true);
         } else {
-          localStorage.removeItem('kroda_admin_token');
+          localStorage.removeItem('abhi_admin_token');
           setAdminToken('');
           setIsAdmin(false);
         }
@@ -195,12 +217,12 @@ export function SiteProvider({ children }) {
   function toggleDarkMode() {
     const next = isDark ? 'light' : 'dark';
     setUserColorOverride(next);
-    localStorage.setItem('kroda_color_mode', next);
+    localStorage.setItem('abhi_color_mode', next);
   }
 
   function clearUserColorOverride() {
     setUserColorOverride('');
-    localStorage.removeItem('kroda_color_mode');
+    localStorage.removeItem('abhi_color_mode');
   }
 
   async function loginAdmin(password) {
@@ -211,7 +233,7 @@ export function SiteProvider({ children }) {
     });
     const data = await parseApiResponse(res);
     if (!res.ok) throw new Error(data.message || 'Login failed');
-    localStorage.setItem('kroda_admin_token', data.token);
+    localStorage.setItem('abhi_admin_token', data.token);
     setAdminToken(data.token);
     setIsAdmin(true);
     return data;
@@ -224,7 +246,7 @@ export function SiteProvider({ children }) {
         headers: { 'x-admin-token': adminToken },
       }).catch(() => {});
     }
-    localStorage.removeItem('kroda_admin_token');
+    localStorage.removeItem('abhi_admin_token');
     setAdminToken('');
     setIsAdmin(false);
   }

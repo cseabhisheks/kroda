@@ -36,7 +36,10 @@ import {
   LEADERSHIP,
   NETWORK_STATS,
   HOME_STATS,
-} from '../data/krodaData';
+  EDUCATION,
+  SKILLS_GROUPS,
+  CERTIFICATES,
+} from '../data/abhiData';
 
 export function AboutOverviewPage() {
   const { settings, isAdmin } = useSite();
@@ -46,7 +49,7 @@ export function AboutOverviewPage() {
   return (
     <div>
       {/* Hero Section with About Background Image */}
-      <section className="bg-[var(--kroda-navy)] text-white relative overflow-hidden">
+      <section className="bg-[var(--abhi-navy)] text-white relative overflow-hidden">
         {aboutHeroImageUrl && (
           <div
             className="absolute inset-0 bg-cover bg-center"
@@ -55,7 +58,7 @@ export function AboutOverviewPage() {
             }}
           />
         )}
-        <div className="kroda-container relative z-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="abhi-container relative z-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col items-start gap-4 animate-slide-up">
             <nav aria-label="Breadcrumb" className="text-[12px] sm:text-[14px] text-slate-300 flex items-center gap-2">
               <Link to="/" className="hover:text-[#f7941d]">
@@ -65,16 +68,16 @@ export function AboutOverviewPage() {
               <span className="text-white">About Us</span>
             </nav>
             <h1 className="font-heading text-[30px] sm:text-[48px] font-medium leading-tight">
-              About Kroda
+              About DevMagnets
             </h1>
             <p className="text-[15px] sm:text-[17px] text-slate-200 max-w-2xl leading-relaxed">
-              Company Overview — Outsourcing, BPO, KPO, Verification, and 3PL Logistics across
-              India, backed by 5,500+ professionals and in-house technology.
+              Founded by Abhishek Kumar Singh — Full Stack MERN Developer (B.Tech CSE, 9.27 CGPA,
+              Noida) building scalable web applications, RESTful APIs, and AI-integrated systems.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to="/our-services"
-                className="bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[14px] px-5 py-3 rounded-[4px]"
+                className="bg-[var(--abhi-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[14px] px-5 py-3 rounded-[4px]"
               >
                 Explore Our Services →
               </Link>
@@ -100,7 +103,7 @@ export function AboutOverviewPage() {
               {aboutHeroImageUrl ? (
                 <img
                   src={aboutHeroImageUrl}
-                  alt="About Kroda Infotech"
+                  alt="About Abhi"
                   className="w-full h-full object-cover"
                 />
               ) : (
@@ -117,23 +120,23 @@ export function AboutOverviewPage() {
       </section>
 
       <section className="bg-white">
-        <Reveal className="kroda-container py-12">
+        <Reveal className="abhi-container py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[220px] sm:h-[290px] p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
               {aboutImageUrl && (
                 <img
                   src={aboutImageUrl}
-                  alt="Kroda Corporate Offices"
+                  alt="Abhi Corporate Offices"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               )}
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <span className="text-[14px] text-[#0b2545] bg-white/85 px-2.5 py-1 font-medium">
-                  Photo: Corporate Offices
+                  {COMPANY_INFO.founderName}
                 </span>
                 {isAdmin && (
                   <Link
-                    to="/admin/manage?tab=images&section=brand"
+                    to="/admin/manage?tab=images&section=about"
                     className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[12px] font-medium px-2.5 py-1 rounded-[4px]"
                   >
                     <Pencil className="w-3 h-3" /> Edit Image
@@ -141,22 +144,22 @@ export function AboutOverviewPage() {
                 )}
               </div>
               <div className="relative z-10 text-[14px] text-[#0b2545] bg-white/85 p-3 border border-[#cbd5e1]">
-                <p className="font-semibold">{COMPANY_INFO.name}</p>
-                <p>CIN: {settings.contact.cin || COMPANY_INFO.cin}</p>
+                <p className="font-semibold">{COMPANY_INFO.name} • {COMPANY_INFO.founderName}</p>
+                <p>{COMPANY_INFO.registeredOffice}</p>
               </div>
             </div>
             <div className="lg:col-span-7 flex flex-col gap-3">
               <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
-                Company overview
+                Profile &amp; Summary
               </h2>
               <div className="border-t border-[#cbd5e1] py-3 text-[16px] text-[#222]">
-                Outsourcing, BPO, KPO and 3PL logistics services
+                Motivated Computer Science student (B.Tech CSE, 9.27 CGPA) seeking Software / Full Stack Development roles
               </div>
               <div className="border-t border-[#cbd5e1] py-3 text-[16px] text-[#222]">
-                Strategic advice and hands-on execution
+                Skilled in MERN stack (MongoDB, Express.js, React.js, Node.js), Java, JavaScript (ES6+), SQL &amp; Tailwind CSS
               </div>
               <div className="border-t border-[#cbd5e1] py-3 text-[16px] text-[#222]">
-                Tailored services and technology solutions
+                Hands-on experience building scalable web apps, RESTful APIs, dynamic CMS platforms &amp; Grok API AI systems
               </div>
             </div>
           </div>
@@ -164,18 +167,52 @@ export function AboutOverviewPage() {
       </section>
 
       <section className="bg-white">
-        <Reveal className="kroda-container pb-12 flex flex-col gap-4">
-          <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">What we do</h2>
+        <Reveal className="abhi-container pb-12 flex flex-col gap-4">
+          <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">Education, Skills &amp; Certificates</h2>
           <p className="text-[17px] text-[#222] leading-relaxed max-w-4xl">
-            We offer a comprehensive suite of services designed around the needs of each client,
-            driving growth, operational excellence and profitability. As a trusted partner we provide
-            both strategic advice and hands-on execution, so businesses can focus on what they do best.
+            Combining strong computer science fundamentals with practical full-stack engineering,
+            database design, and cybersecurity awareness.
           </p>
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 pt-2">
+            <div className="border border-[#cbd5e1] p-5 bg-[#f2f5f9] flex flex-col gap-3 abhi-card-lift">
+              <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">Education</h3>
+              {EDUCATION.map((edu) => (
+                <div key={edu.degree} className="border-t border-[#cbd5e1] pt-2.5 text-[14px]">
+                  <p className="font-semibold text-[#0b2545]">{edu.degree}</p>
+                  <p className="text-[#222]">{edu.institution}</p>
+                  <p className="text-[#1b75bc] font-medium">
+                    {edu.score} • {edu.period}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="border border-[#cbd5e1] p-5 bg-white flex flex-col gap-3 abhi-card-lift">
+              <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">Technical Skills</h3>
+              {SKILLS_GROUPS.map((grp) => (
+                <div key={grp.category} className="border-t border-[#cbd5e1] pt-2.5 text-[14px]">
+                  <p className="font-semibold text-[#0b2545]">{grp.category}</p>
+                  <p className="text-[#222]">{grp.items.join(' • ')}</p>
+                </div>
+              ))}
+            </div>
+            <div className="border border-[#cbd5e1] p-5 bg-[#f2f5f9] flex flex-col gap-3 abhi-card-lift">
+              <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">Certificates</h3>
+              {CERTIFICATES.map((cert) => (
+                <div key={cert.title} className="border-t border-[#cbd5e1] pt-2.5 text-[14px]">
+                  <p className="font-semibold text-[#0b2545]">{cert.title}</p>
+                  <p className="text-[#1b75bc] font-medium">
+                    {cert.issuer} | {cert.date}
+                  </p>
+                  <p className="text-[#222] mt-1">{cert.summary}</p>
+                </div>
+              ))}
+            </div>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
             {HOME_STATS.map((s, idx) => {
               const statIcons = [Users, UserCheck, MapPin, Warehouse];
               return (
-                <div key={s.label} className="border border-[#cbd5e1] p-4 flex items-center gap-3.5 kroda-card-lift">
+                <div key={s.label} className="border border-[#cbd5e1] p-4 flex items-center gap-3.5 abhi-card-lift">
                   <CardIcon icon={statIcons[idx % statIcons.length]} />
                   <div>
                     <p className="font-heading text-[20px] font-medium text-[#0b2545]">
@@ -191,9 +228,9 @@ export function AboutOverviewPage() {
       </section>
 
       <section className="bg-[#f2f5f9]">
-        <Reveal className="kroda-container py-12">
+        <Reveal className="abhi-container py-12">
           <h2 className="font-heading text-[24px] font-medium text-[#0b2545] mb-6">
-            Explore more about Kroda
+            Explore more about Abhi
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
@@ -207,7 +244,7 @@ export function AboutOverviewPage() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 font-heading text-[17px] text-[#0b2545] transition-colors flex items-center gap-3 kroda-card-lift"
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 font-heading text-[17px] text-[#0b2545] transition-colors flex items-center gap-3 abhi-card-lift"
               >
                 <CardIcon icon={item.icon} />
                 <span>{item.title} →</span>
@@ -231,8 +268,8 @@ export function MissionPage() {
         icon={Target}
       />
       <section className="bg-white">
-        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="border border-[#cbd5e1] p-8 flex flex-col gap-3 kroda-card-lift">
+        <div className="abhi-container py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="border border-[#cbd5e1] p-8 flex flex-col gap-3 abhi-card-lift">
             <div className="flex items-center gap-3">
               <CardIcon icon={Target} />
               <span className="text-[13px] font-medium uppercase tracking-wider text-[#1b75bc]">
@@ -240,15 +277,15 @@ export function MissionPage() {
               </span>
             </div>
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
-              Empowering enterprises through reliable execution
+              Engineering scalable web &amp; AI solutions
             </h2>
             <p className="text-[16px] text-[#222] leading-relaxed">
-              To deliver accurate, compliant, and cost-efficient outsourcing, verification, contact
-              centre, and 3PL logistics services—enabling banks, NBFCs, and enterprises to scale
-              with confidence across every Indian pin code.
+              To build clean, reliable, and high-performing MERN stack applications, RESTful APIs,
+              and AI-integrated systems—helping startups, teams, and businesses turn ideas into
+              production software.
             </p>
           </div>
-          <div className="border border-[#cbd5e1] p-8 flex flex-col gap-3 bg-[#f2f5f9] kroda-card-lift">
+          <div className="border border-[#cbd5e1] p-8 flex flex-col gap-3 bg-[#f2f5f9] abhi-card-lift">
             <div className="flex items-center gap-3">
               <CardIcon icon={Eye} />
               <span className="text-[13px] font-medium uppercase tracking-wider text-[#f7941d]">
@@ -256,38 +293,37 @@ export function MissionPage() {
               </span>
             </div>
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
-              India’s most trusted one-stop operational partner
+              Continuous growth in full-stack &amp; AI engineering
             </h2>
             <p className="text-[16px] text-[#222] leading-relaxed">
-              To set the industry benchmark for transparency, anti-fraud technology, and human
-              reliability across BPO, KPO, field operations, and supply-chain management—growing
-              together with our clients and people.
+              To combine strong computer science fundamentals, modern JavaScript &amp; Java skills,
+              and cybersecurity best practices to deliver impactful software products.
             </p>
           </div>
         </div>
       </section>
 
       <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+        <Reveal className="abhi-container py-12 flex flex-col gap-6">
           <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
-            Strategic Pillars Driving Our Mission
+            Strategic Pillars Driving DevMagnets
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
-                title: 'Pan-India Execution Depth',
-                desc: 'Maintaining active operational coverage across 29 states and 8,000+ pin codes so enterprise clients never face regional blind spots.',
+                title: 'Full Stack MERN Craftsmanship',
+                desc: 'End-to-end engineering across MongoDB, Express.js, React.js, Node.js, and Tailwind CSS with clean modular code.',
               },
               {
-                title: 'Proprietary Anti-Fraud Technology',
-                desc: 'Equipping field and contact centre teams with in-house Android apps, GPS/camera locks, and real-time client visibility portals.',
+                title: 'AI & Real-Time Context Systems',
+                desc: 'Integrating Grok API and memory-based context handling into responsive web apps for intelligent user interactions.',
               },
               {
-                title: 'Outcome-Linked Accountability',
-                desc: 'Aligning every engagement to measurable SLA, turnaround time, and quality benchmarks with dedicated maker-checker oversight.',
+                title: 'Database-Driven Dynamic CMS',
+                desc: 'Empowering platforms to update skills, projects, media, and themes live from MongoDB without code changes.',
               },
             ].map((pillar) => (
-              <div key={pillar.title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-2 kroda-card-lift">
+              <div key={pillar.title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-2 abhi-card-lift">
                 <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">{pillar.title}</h3>
                 <p className="text-[14px] text-[#222] leading-relaxed">{pillar.desc}</p>
               </div>
@@ -310,7 +346,7 @@ export function ValuesPage() {
         icon={Award}
       />
       <section className="bg-white">
-        <Reveal className="kroda-container py-12">
+        <Reveal className="abhi-container py-12">
           <div className="divide-y divide-[#cbd5e1] border-t border-b border-[#cbd5e1]">
             {CORE_VALUES.map((val, idx) => (
               <div key={val.title} className="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
@@ -332,26 +368,26 @@ export function ValuesPage() {
       </section>
 
       <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+        <Reveal className="abhi-container py-12 flex flex-col gap-6">
           <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
             How Our Values Operate in Practice
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
-                title: 'Field Integrity Protocol',
-                desc: 'Mandatory live GPS-stamped photography, gallery lock, and zero-tolerance disciplinary action against data fabrication.',
+                title: 'Clean Code & Modularity',
+                desc: 'Writing readable React components, Express controllers, and Mongoose schemas built for long-term maintainability.',
               },
               {
-                title: 'Strict KYC & Data Privacy',
-                desc: 'Role-based portal access, encrypted media capture, and NDA-bound staff handling sensitive customer financial records.',
+                title: 'Cyber Security Awareness',
+                desc: 'Applying Samatrix Cyber Security principles: rate limiting, input sanitization, and stateless token verification.',
               },
               {
-                title: 'People-First Culture',
-                desc: 'Structured onboarding, domain certification, statutory compliance, and recognition programs across our 5,500+ workforce.',
+                title: 'Continuous Engineering Growth',
+                desc: '9.27 CGPA in B.Tech CSE while shipping real-world MERN, AI Chat, and CMS platforms on GitHub & Vercel.',
               },
             ].map((item) => (
-              <div key={item.title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-2 kroda-card-lift">
+              <div key={item.title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-2 abhi-card-lift">
                 <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">{item.title}</h3>
                 <p className="text-[14px] text-[#222] leading-relaxed">{item.desc}</p>
               </div>
@@ -374,11 +410,11 @@ export function WhyChooseUsPage() {
         icon={Sliders}
       />
       <section className="bg-white">
-        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="abhi-container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {WHY_CHOOSE_US.map((item, idx) => {
             const icons = [Sliders, Award, TrendingDown, Cpu, Maximize2];
             return (
-              <div key={item.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+              <div key={item.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 abhi-card-lift">
                 <div className="flex items-center gap-3">
                   <CardIcon icon={icons[idx % icons.length]} />
                   <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">{item.title}</h2>
@@ -391,7 +427,7 @@ export function WhyChooseUsPage() {
       </section>
 
       <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+        <Reveal className="abhi-container py-12 flex flex-col gap-6">
           <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
             Service Level Commitments &amp; Operational Readiness
           </h2>
@@ -413,7 +449,7 @@ export function WhyChooseUsPage() {
                 desc: 'Combine BPO, field verification, payroll, and 3PL warehousing under one dedicated account leadership team.',
               },
             ].map((card) => (
-              <div key={card.title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-2 kroda-card-lift">
+              <div key={card.title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-2 abhi-card-lift">
                 <span className="font-heading text-[22px] font-medium text-[#1b75bc]">{card.metric}</span>
                 <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">{card.title}</h3>
                 <p className="text-[14px] text-[#222] leading-relaxed">{card.desc}</p>
@@ -437,11 +473,11 @@ export function ApproachPage() {
         icon={Compass}
       />
       <section className="bg-white">
-        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="abhi-container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {APPROACH_STEPS.map((s, idx) => {
             const stepIcons = [MessageSquare, Compass, Settings, TrendingUp];
             return (
-              <div key={s.step} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+              <div key={s.step} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 abhi-card-lift">
                 <div className="flex items-center justify-between">
                   <span className="font-heading text-[28px] font-medium text-[#f7941d]">{s.step}</span>
                   <CardIcon icon={stepIcons[idx % stepIcons.length]} />
@@ -455,7 +491,7 @@ export function ApproachPage() {
       </section>
 
       <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+        <Reveal className="abhi-container py-12 flex flex-col gap-6">
           <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
             Stage-by-Stage Deliverables &amp; Governance
           </h2>
@@ -478,7 +514,7 @@ export function ApproachPage() {
                 ],
               },
             ].map((block) => (
-              <div key={block.phase} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+              <div key={block.phase} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 abhi-card-lift">
                 <h3 className="font-heading text-[19px] font-medium text-[#0b2545]">{block.phase}</h3>
                 <ul className="flex flex-col gap-2 text-[14px] text-[#222]">
                   {block.items.map((item) => (
@@ -510,12 +546,12 @@ export function LeadershipPage() {
       <HeroBannerWithImage
         breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Leadership' }]}
         title="Leadership Team"
-        subtitle="Experienced leadership driving Kroda Infotech’s operations, finance, people, and technology."
+        subtitle="Experienced leadership driving Abhi’s operations, finance, people, and technology."
         imageKey="leadershipHeroImageUrl"
         icon={Users}
       />
       <section className="bg-white">
-        <div className="kroda-container py-12 flex flex-col gap-6">
+        <div className="abhi-container py-12 flex flex-col gap-6">
           {isAdmin && (
             <div className="flex justify-end">
               <Link
@@ -530,7 +566,7 @@ export function LeadershipPage() {
             {allLeadership.map((person) => {
               const photoUrl = person.imageUrl || settings.images.leadershipImages?.[person.name];
               return (
-                <div key={person.id || person.name} className="border border-[#cbd5e1] p-4 sm:p-6 flex flex-col gap-3 kroda-card-lift">
+                <div key={person.id || person.name} className="border border-[#cbd5e1] p-4 sm:p-6 flex flex-col gap-3 abhi-card-lift">
                   <div className="grid grid-cols-2 gap-3 sm:gap-4 items-center">
                     <div
                       className={`w-full h-28 sm:h-36 border border-[#cbd5e1] flex items-center justify-center overflow-hidden ${photoUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
@@ -578,18 +614,18 @@ export function NetworkPage() {
   return (
     <div>
       <HeroBannerWithImage
-        breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Pan-India Network' }]}
-        title="Pan-India Network"
-        subtitle="29 states of operation, 13 warehousing states, 8,000+ pin codes, and 300+ contact centre seats."
+        breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Tech Stack & Reach' }]}
+        title="Tech Stack & Engineering Reach"
+        subtitle="Full-stack MERN, Java, SQL, AI integrations, and cloud-ready deployment from Noida, Sec-49."
         imageKey="networkHeroImageUrl"
         icon={Map}
       />
       <section className="bg-[#0b2545] text-white">
-        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="abhi-container py-12 grid grid-cols-1 md:grid-cols-3 gap-4">
           {NETWORK_STATS.map((stat, idx) => {
             const netIcons = [Map, Building2, Headphones];
             return (
-              <div key={stat.label} className="bg-white border border-[#cbd5e1] p-5 flex items-center gap-3.5 kroda-card-lift">
+              <div key={stat.label} className="bg-white border border-[#cbd5e1] p-5 flex items-center gap-3.5 abhi-card-lift">
                 <CardIcon icon={netIcons[idx % netIcons.length]} />
                 <div>
                   <p className="font-heading text-[24px] font-medium text-[#0b2545]">
@@ -603,36 +639,47 @@ export function NetworkPage() {
         </div>
       </section>
       <section className="bg-white">
-        <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="border border-[#cbd5e1] p-6 kroda-card-lift">
+        <div className="abhi-container py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="border border-[#cbd5e1] p-6 abhi-card-lift">
             <div className="flex items-center gap-3 mb-3">
               <CardIcon icon={Building2} />
               <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
-                Corporate &amp; Operations Hubs
+                Base &amp; Developer Profiles
               </h2>
             </div>
             <p className="text-[15px] text-[#222] mb-2">
-              <strong>Registered Office:</strong> {COMPANY_INFO.registeredOffice}
+              <strong>Location:</strong> {COMPANY_INFO.registeredOffice}
             </p>
             <p className="text-[15px] text-[#222] mb-2">
-              <strong>Administration Office:</strong> {COMPANY_INFO.adminOffice}
+              <strong>Email:</strong> {COMPANY_INFO.email} • <strong>Phone:</strong> {COMPANY_INFO.phones[0]}
             </p>
             <p className="text-[15px] text-[#222]">
-              <strong>Records &amp; Archival Hub:</strong> 20,000 sq. ft. facility in Bhiwandi, Maharashtra (1,25,000 box capacity).
+              <strong>Links:</strong>{' '}
+              {/* <a href={COMPANY_INFO.website} target="_blank" rel="noreferrer" className="text-[#1b75bc] underline">
+                singhabhishek.engineer@gmail.com
+              </a>{' '} */}
+              •{' '}
+              <a href={COMPANY_INFO.github} target="_blank" rel="noreferrer" className="text-[#1b75bc] underline">
+                github.com/cseabhisheks
+              </a>{' '}
+              •{' '}
+              <a href={COMPANY_INFO.linkedin} target="_blank" rel="noreferrer" className="text-[#1b75bc] underline">
+                linkedin.com/in/cseabhisheks
+              </a>
             </p>
           </div>
-          <div className="border border-[#cbd5e1] p-6 bg-[#f2f5f9] kroda-card-lift">
+          <div className="border border-[#cbd5e1] p-6 bg-[#f2f5f9] abhi-card-lift">
             <div className="flex items-center gap-3 mb-3">
               <CardIcon icon={Globe} />
               <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
-                National Reach Highlights
+                Core Technical Capabilities
               </h2>
             </div>
             <ul className="text-[15px] text-[#222] flex flex-col gap-2">
-              <li>• 2,500+ Feet-on-Street (FOS) field verification executives</li>
-              <li>• 8,000+ serviceable pin codes across metro, tier-2, and tier-3 towns</li>
-              <li>• 2,00,000 sq. ft. of 3PL warehousing across 13 Indian states</li>
-              <li>• Multi-location contact centres with 300+ seats</li>
+              <li>• Programming: Java, JavaScript (ES6+)</li>
+              <li>• Frontend: HTML5, CSS3, React.js, Tailwind CSS</li>
+              <li>• Backend &amp; DB: Node.js, Express.js, MongoDB, SQL</li>
+              <li>• Tools &amp; AI: Git, GitHub, VS Code, Grok API</li>
             </ul>
           </div>
         </div>

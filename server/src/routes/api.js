@@ -50,7 +50,7 @@ const publicFormLimiter = createRateLimiter({
 const revokedAdminTokens = new Set();
 
 function getAdminSessionKey() {
-  const baseSecret = env.admin.sessionSecret || `kroda-admin:${env.admin.password}`;
+  const baseSecret = env.admin.sessionSecret || `abhi-admin:${env.admin.password}`;
   return crypto.createHash('sha256').update(baseSecret).digest();
 }
 
@@ -106,17 +106,16 @@ function verifyAdminPassword(candidate) {
 
 const DEFAULT_SETTINGS = {
   contact: {
-    phones: ['7011331270', '9599821949'],
-    email: 'info@krodainfotech.com',
-    careersEmail: 'careers@krodainfotech.com',
-    grievanceEmail: 'grievance@krodainfotech.com',
-    registeredOffice:
-      'Plot No. 133, 2nd Floor, Sector 9A, near Railway Shuraksha Apartment, Gurgaon, Haryana 122006',
-    adminOffice: 'B6, Hartron Complex, Electronic City, Sector 18, Gurgaon, Haryana 122015',
-    cin: 'U63114HR2024PTC125782',
+    phones: ['+91 9311450431'],
+    email: 'singhabhishek.engineer@gmail.com',
+    careersEmail: 'singhabhishek.engineer@gmail.com',
+    grievanceEmail: 'singhabhishek.engineer@gmail.com',
+    registeredOffice: 'Sector-49, Noida, Uttar Pradesh, India',
+    adminOffice: 'Sector-49, Noida, Uttar Pradesh, India',
+    cin: 'singhabhishek.engineer@gmail.com',
   },
   images: {
-    logoUrl: '/kroda-logo.png',
+    logoUrl: '/abhi-logo.png',
     heroBannerUrl: '',
     heroBannerUrls: [],
     aboutHeroImageUrl: '',
@@ -129,7 +128,7 @@ const DEFAULT_SETTINGS = {
     networkHeroImageUrl: '',
     servicesHeroImageUrl: '',
     industriesHeroImageUrl: '',
-    lifeAtKrodaImageUrl: '',
+    lifeAtAbhiImageUrl: '',
     technologyHeroImageUrl: '',
     technologyImageUrl: '',
     divisionHeroImages: {},
@@ -212,15 +211,24 @@ function normalizeSettings(doc) {
       ? Object.fromEntries(plain.images.technologyImages)
       : plain.images?.technologyImages || {};
 
+  const rawContact = plain.contact || {};
+  const isLegacyContact =
+    !rawContact.email ||
+    rawContact.email.includes('krodainfotech') ||
+    (rawContact.phones || []).includes('7011331270') ||
+    (rawContact.registeredOffice || '').includes('Gurgaon');
+
   return {
-    contact: {
-      ...DEFAULT_SETTINGS.contact,
-      ...(plain.contact || {}),
-      phones:
-        Array.isArray(plain.contact?.phones) && plain.contact.phones.length > 0
-          ? plain.contact.phones
-          : DEFAULT_SETTINGS.contact.phones,
-    },
+    contact: isLegacyContact
+      ? structuredClone(DEFAULT_SETTINGS.contact)
+      : {
+        ...DEFAULT_SETTINGS.contact,
+        ...rawContact,
+        phones:
+          Array.isArray(rawContact.phones) && rawContact.phones.length > 0
+            ? rawContact.phones
+            : DEFAULT_SETTINGS.contact.phones,
+      },
     images: {
       ...DEFAULT_SETTINGS.images,
       ...(plain.images || {}),
@@ -291,7 +299,7 @@ function normalizeSettings(doc) {
 router.get('/health', (_req, res) => {
   res.json({
     status: 'ok',
-    service: 'Kroda Infotech MERN API',
+    service: 'Abhi MERN API',
     database: isDbConnected() ? 'mongodb' : 'in-memory-fallback',
     timestamp: new Date().toISOString(),
   });
@@ -447,19 +455,19 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
         };
       }
       if (customContent) {
-      memoryStore.siteSettings.customContent = {
-        industries: Array.isArray(customContent.industries)
-          ? customContent.industries
-          : memoryStore.siteSettings.customContent.industries,
-        technologies: Array.isArray(customContent.technologies)
-          ? customContent.technologies
-          : memoryStore.siteSettings.customContent.technologies,
-        clients: Array.isArray(customContent.clients)
-          ? customContent.clients
-          : memoryStore.siteSettings.customContent.clients,
-      };
-    }
-    if (theme) {
+        memoryStore.siteSettings.customContent = {
+          industries: Array.isArray(customContent.industries)
+            ? customContent.industries
+            : memoryStore.siteSettings.customContent.industries,
+          technologies: Array.isArray(customContent.technologies)
+            ? customContent.technologies
+            : memoryStore.siteSettings.customContent.technologies,
+          clients: Array.isArray(customContent.clients)
+            ? customContent.clients
+            : memoryStore.siteSettings.customContent.clients,
+        };
+      }
+      if (theme) {
         doc.theme = {
           ...(doc.theme ? doc.theme.toObject() : DEFAULT_SETTINGS.theme),
           ...theme,
@@ -605,7 +613,7 @@ router.post('/admin/upload-image', requireAdmin, async (req, res) => {
     if (!buffer.length || buffer.length > 5 * 1024 * 1024) {
       return res.status(400).json({ success: false, message: 'Image must be non-empty and under 5 MB.' });
     }
-    const cleanName = (fileName || 'kroda-image')
+    const cleanName = (fileName || 'abhi-image')
       .replace(/[^a-zA-Z0-9._-]/g, '-')
       .slice(0, 60);
 
@@ -865,7 +873,7 @@ router.post('/enquiries', publicFormLimiter, async (req, res) => {
       });
       return res.status(201).json({
         success: true,
-        message: 'Thank you. Your enquiry has been received by Kroda Infotech.',
+        message: 'Thank you. Your enquiry has been received by Abhi.',
         referenceId: enquiry._id,
       });
     }

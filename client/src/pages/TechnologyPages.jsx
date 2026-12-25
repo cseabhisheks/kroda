@@ -15,27 +15,27 @@ import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
 import CardIcon from '../components/CardIcon';
 import { useSite } from '../context/SiteContext';
-import { BUILTIN_TECHNOLOGIES } from '../data/krodaData';
+import { BUILTIN_TECHNOLOGIES } from '../data/abhiData';
 
 const WORKFLOW_STEPS = [
-  'Client Portal Access & Login',
-  'Selection of Verification Type',
-  'Entry of Customer / Case Details',
-  'Allocation to Field Executive',
-  'App Notification to Executive',
-  'Physical Visit & Geo-Tagged Photos',
-  'Encrypted Visit Data Submission',
-  'Backend Quality Check & Cross-Validation',
-  'Revisit / Exception Resolution (if locked)',
-  'Final Report Download on Client Portal',
+  'Requirement & Schema Modeling',
+  'MongoDB / SQL Data Layer Setup',
+  'Express.js RESTful API Routes',
+  'Payload Sanitization & Rate Limiting',
+  'Grok API / AI Context Integration',
+  'React.js Component Architecture',
+  'Tailwind CSS Responsive Styling',
+  'Admin CMS & Live State Sync',
+  'End-to-End Testing & Vite Build',
+  'GitHub Push & Vercel Deployment',
 ];
 
 const ANTI_FRAUD_FEATURES = [
-  { icon: MapPin, title: 'GPS Location Stamp', desc: 'Every photograph and form submission is locked with verified latitude, longitude, and timestamp.' },
-  { icon: Lock, title: 'Gallery Lock', desc: 'Prevents uploading pre-saved gallery images; photos must be captured live on-site.' },
-  { icon: ShieldAlert, title: 'Fake GPS & Camera Protection', desc: 'Built-in device checks block mock-location apps and virtual camera spoofing.' },
-  { icon: WifiOff, title: 'Offline Submission', desc: 'Encrypted local caching allows field executives to complete visits in low-network areas.' },
-  { icon: RefreshCw, title: 'Revisit Reminders', desc: 'Automated scheduling and alerts when premises are locked or require follow-up.' },
+  { icon: MapPin, title: 'Stateless HMAC Auth', desc: 'Cryptographically signed admin tokens verified across serverless instances.' },
+  { icon: Lock, title: 'NoSQL & Prototype Guards', desc: 'Recursive sanitization strips $-prefixed operators and prototype-pollution keys.' },
+  { icon: ShieldAlert, title: 'IP Rate Limiting', desc: 'Protects login and public enquiry endpoints from brute-force and spam floods.' },
+  { icon: WifiOff, title: 'Sandboxed Media Serving', desc: 'Raster-only image uploads stored in MongoDB with strict CSP and nosniff headers.' },
+  { icon: RefreshCw, title: 'Real-Time CMS Sync', desc: 'Instant database-driven updates for projects, skills, images, and themes without redeploying.' },
 ];
 
 export function TechnologyPage() {
@@ -54,7 +54,7 @@ export function TechnologyPage() {
   return (
     <div>
       {/* Hero Section with Technology Background Image */}
-      <section className="bg-[var(--kroda-navy)] text-white relative overflow-hidden">
+      <section className="bg-[var(--abhi-navy)] text-white relative overflow-hidden">
         {techHeroImage && (
           <div
             className="absolute inset-0 bg-cover bg-center"
@@ -63,7 +63,7 @@ export function TechnologyPage() {
             }}
           />
         )}
-        <div className="kroda-container relative z-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="abhi-container relative z-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col items-start gap-4 animate-slide-up">
             <nav aria-label="Breadcrumb" className="text-[12px] sm:text-[14px] text-slate-300 flex items-center gap-2">
               <Link to="/" className="hover:text-[#f7941d]">
@@ -76,26 +76,26 @@ export function TechnologyPage() {
               Technology &amp; Platforms
             </h1>
             <p className="text-[15px] sm:text-[17px] text-slate-200 max-w-2xl leading-relaxed">
-              In-house Android verification apps, real-time client visibility portals, and
-              customizable CRM systems engineered for transparent, anti-fraud field and contact
-              centre execution.
+              Full Stack MERN architecture (MongoDB, Express.js, React.js, Node.js), Grok API AI
+              integrations, SQL databases, and database-driven CMS platforms engineered by Abhishek
+              Kumar Singh.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to="/technology/verification-platform"
-                className="bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[14px] px-5 py-3 rounded-[4px]"
+                className="bg-[var(--abhi-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[14px] px-5 py-3 rounded-[4px]"
               >
-                Explore Verification Workflow →
+                Explore Architecture Workflow →
               </Link>
               <Link
                 to="/request-a-quote"
                 className="border border-white/40 hover:border-white hover:bg-white/10 text-white text-[14px] font-medium px-5 py-3 rounded-[4px]"
               >
-                Request Platform Demo
+                Start a Technical Build
               </Link>
               {isAdmin && (
                 <Link
-                  to="/admin/manage?tab=images&section=brand"
+                  to="/admin/manage?tab=images&section=industries-tech"
                   className="inline-flex items-center gap-1.5 bg-white text-[#0b2545] text-[13px] font-medium px-3.5 py-2.5 rounded-[4px]"
                 >
                   <Pencil className="w-3.5 h-3.5" /> Edit Hero Image
@@ -125,18 +125,18 @@ export function TechnologyPage() {
         </div>
       </section>
       <section className="bg-white">
-        <Reveal className="kroda-container pt-12 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <Reveal className="abhi-container pt-12 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-64 relative overflow-hidden flex items-end p-3">
             {techImage && (
-              <img src={techImage} alt="Kroda Verification App & Technology" className="absolute inset-0 w-full h-full object-cover" />
+              <img src={techImage} alt="Abhi Verification App & Technology" className="absolute inset-0 w-full h-full object-cover" />
             )}
             <div className="relative z-10 flex items-center justify-between w-full">
               <span className="text-[12px] font-medium bg-white/90 text-[#0b2545] px-2.5 py-1">
-                Android App &amp; Client Portal
+                MERN Stack &amp; Grok AI
               </span>
               {isAdmin && (
                 <Link
-                  to="/admin/manage?tab=images&section=brand"
+                  to="/admin/manage?tab=images&section=industries-tech"
                   className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-1 rounded-[4px]"
                 >
                   <Pencil className="w-3 h-3" /> Edit Image
@@ -146,21 +146,21 @@ export function TechnologyPage() {
           </div>
           <div className="lg:col-span-7 flex flex-col gap-3">
             <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">
-              Built In-House for Transparency
+              Engineered for Scalability &amp; Real-Time Control
             </h2>
             <p className="text-[16px] text-[#222] leading-relaxed">
-              Our proprietary Android verification platform, real-time client visibility portals,
-              and customizable CRM eliminate external development dependencies and enforce strict
-              GPS, timestamp, and anti-spoofing controls.
+              Every DevMagnets build combines React.js + Tailwind CSS frontends, Node.js + Express.js
+              RESTful APIs, MongoDB &amp; SQL data modeling, and Grok API AI context handling with
+              live database-driven CMS updates.
             </p>
           </div>
         </Reveal>
-        <Reveal direction="right" className="kroda-container pb-12 pt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Reveal direction="right" className="abhi-container pb-12 pt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
           {visibleBuiltinTechs.map((tech) => {
             const IconComp = techIcons[tech.id] || Globe;
             const imgUrl = settings.images.technologyImages?.[tech.id];
             return (
-              <div key={tech.id} className="border border-[#cbd5e1] flex flex-col overflow-hidden kroda-card-lift bg-white">
+              <div key={tech.id} className="border border-[#cbd5e1] flex flex-col overflow-hidden abhi-card-lift bg-white">
                 <div
                   className={`w-full h-48 sm:h-56 border-b border-[#cbd5e1] relative flex items-center justify-center overflow-hidden ${
                     imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
@@ -202,7 +202,7 @@ export function TechnologyPage() {
           {customTechs.map((tech) => {
             const imgUrl = tech.imageUrl;
             return (
-              <div key={tech.id || tech.title} className="border border-[#cbd5e1] flex flex-col overflow-hidden kroda-card-lift bg-white">
+              <div key={tech.id || tech.title} className="border border-[#cbd5e1] flex flex-col overflow-hidden abhi-card-lift bg-white">
                 <div
                   className={`w-full h-48 sm:h-56 border-b border-[#cbd5e1] relative flex items-center justify-center overflow-hidden ${
                     imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
@@ -245,7 +245,7 @@ export function TechnologyPage() {
           })}
         </Reveal>
         {isAdmin && (
-          <div className="kroda-container pb-10">
+          <div className="abhi-container pb-10">
             <Link
               to="/admin/manage?tab=cards&section=technology"
               className="inline-flex items-center gap-1.5 bg-[#f7941d] text-[#0b2545] text-[13px] font-medium px-4 py-2 rounded-[4px]"
@@ -257,7 +257,7 @@ export function TechnologyPage() {
       </section>
 
       <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <Reveal className="kroda-container py-12 flex flex-col gap-8">
+        <Reveal className="abhi-container py-12 flex flex-col gap-8">
           <div className="max-w-3xl">
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
               Enterprise Security, API Integrations &amp; Data Governance
@@ -284,7 +284,7 @@ export function TechnologyPage() {
                 desc: 'Every edit, revisit, and quality-check approval is timestamped with user identity logs for complete regulatory readiness.',
               },
             ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+              <div key={title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 abhi-card-lift">
                 <Icon className="w-6 h-6 text-[#1b75bc]" />
                 <h3 className="font-heading text-[19px] font-medium text-[#0b2545]">{title}</h3>
                 <p className="text-[14px] text-[#222] leading-relaxed">{desc}</p>
@@ -303,15 +303,15 @@ export function VerificationPlatformPage() {
       <PageBanner
         breadcrumbs={[
           { label: 'Technology', to: '/technology' },
-          { label: 'Verification Platform' },
+          { label: 'MERN & AI Architecture' },
         ]}
-        title="Android Verification Platform"
-        subtitle="End-to-end digital audit trail from client portal entry to final QC-approved report."
+        title="Full Stack MERN & AI Architecture"
+        subtitle="From MongoDB schema design and Express REST APIs to Grok AI integration and React + Tailwind UI."
       />
       <section className="bg-white">
-        <Reveal className="kroda-container py-12">
+        <Reveal className="abhi-container py-12">
           <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-6">
-            10-Step Verification Workflow
+            10-Step Engineering Workflow
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {WORKFLOW_STEPS.map((step, i) => (
@@ -327,9 +327,9 @@ export function VerificationPlatformPage() {
       </section>
 
       <section className="bg-[#f2f5f9]">
-        <Reveal direction="right" className="kroda-container py-12">
+        <Reveal direction="right" className="abhi-container py-12">
           <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-6">
-            Built-in Anti-Fraud Controls
+            Built-in Security &amp; Architecture Controls
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {ANTI_FRAUD_FEATURES.map(({ icon: Icon, title, desc }) => (
@@ -343,14 +343,14 @@ export function VerificationPlatformPage() {
               <div className="flex items-start gap-2">
                 <CheckCircle2 className="w-5 h-5 text-[#f7941d] shrink-0 mt-0.5" />
                 <p className="text-[15px]">
-                  Every visit report passes backend maker-checker verification before client release.
+                  Every DevMagnets application is built with clean RESTful APIs, responsive UI, and production security headers.
                 </p>
               </div>
               <Link
                 to="/request-a-quote"
                 className="mt-4 inline-block bg-[#f7941d] text-[#0b2545] font-medium text-[14px] px-4 py-2.5 rounded-[4px] text-center"
               >
-                Schedule a Platform Walkthrough
+                Start a Technical Discussion
               </Link>
             </div>
           </div>

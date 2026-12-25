@@ -3,7 +3,7 @@ import { Pencil, CheckCircle2, ShieldCheck, Layers, ArrowRight } from 'lucide-re
 import HeroBannerWithImage from '../components/HeroBannerWithImage';
 import Reveal from '../components/Reveal';
 import AnimatedCounter from '../components/AnimatedCounter';
-import { INDUSTRIES, SERVICE_DIVISIONS } from '../data/krodaData';
+import { INDUSTRIES, SERVICE_DIVISIONS } from '../data/abhiData';
 import { useSite } from '../context/SiteContext';
 
 export default function IndustriesPage() {
@@ -24,14 +24,14 @@ export default function IndustriesPage() {
         icon={Layers}
       />
       <section className="bg-[#f2f5f9] border-b border-[#cbd5e1]">
-        <div className="kroda-container py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="abhi-container py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { value: '8+', label: 'Core Enterprise Sectors' },
-            { value: '29', label: 'Indian States Covered' },
-            { value: '8,000+', label: 'Serviceable Pin Codes' },
-            { value: '99.4%', label: 'SLA & Audit Accuracy' },
+            { value: '6+', label: 'Technical Domains Served' },
+            { value: 'MERN', label: 'Primary Full-Stack Engine' },
+            { value: 'Grok API', label: 'Conversational AI Integration' },
+            { value: '100%', label: 'Responsive & API-Driven' },
           ].map((stat) => (
-            <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
+            <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 abhi-card-lift">
               <p className="font-heading text-[24px] font-medium text-[#0b2545]">
                 <AnimatedCounter value={stat.value} />
               </p>
@@ -41,7 +41,7 @@ export default function IndustriesPage() {
         </div>
       </section>
       <section className="bg-white">
-        <div className="kroda-container py-12 flex flex-col gap-6">
+        <div className="abhi-container py-12 flex flex-col gap-6">
           {isAdmin && (
             <div className="flex justify-end">
               <Link
@@ -58,7 +58,7 @@ export default function IndustriesPage() {
               <Reveal
                 key={ind.id}
                 delay={idx * 40}
-                className={`border border-[#cbd5e1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center kroda-card-lift ${
+                className={`border border-[#cbd5e1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center abhi-card-lift ${
                   idx % 2 === 1 ? 'bg-[#f2f5f9]' : 'bg-white'
                 }`}
               >
@@ -126,37 +126,37 @@ export default function IndustriesPage() {
       </section>
 
       <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+        <Reveal className="abhi-container py-12 flex flex-col gap-6">
           <div className="max-w-3xl">
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
-              Flexible Sector Engagement Models
+              Flexible Engineering Engagement Models
             </h2>
             <p className="text-[15px] text-[#64748b] mt-1">
-              Every industry operates on different volume cycles and compliance mandates. Choose an operating model tailored to your SLAs.
+              Whether launching a startup MVP, integrating Grok AI, or building a dynamic MERN portfolio, choose the workflow that fits your scope.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 icon: Layers,
-                title: 'Dedicated Seat & Pod Model',
-                desc: 'Ring-fenced contact centre agents, team leads, and QA auditors trained exclusively on your CRM, scripts, and brand tone.',
-                points: ['Fixed monthly seat pricing', 'Custom shift & language coverage', 'Daily shrinkage & QA dashboards'],
+                title: 'End-to-End MERN Build',
+                desc: 'Complete React.js + Tailwind CSS frontend, Express.js REST API, and MongoDB schema architecture.',
+                points: ['Database-driven CMS', 'Responsive mobile UI', 'Vercel & Atlas deployment'],
               },
               {
                 icon: ShieldCheck,
-                title: 'Per-Case / Transaction Model',
-                desc: 'Pay-per-verification or per-visit pricing for FI, RCU, KYC validation, and document pickup across urban and rural pin codes.',
-                points: ['Zero fixed overhead', '24–48 hr standard field TAT', 'GPS-locked photo & audit evidence'],
+                title: 'AI & API Integration',
+                desc: 'Embedding Grok API conversational AI with memory-based context handling into web apps.',
+                points: ['Context-aware responses', 'Rate-limited REST APIs', 'Clean error fallbacks'],
               },
               {
                 icon: CheckCircle2,
-                title: 'Managed 3PL & Field Fleet',
-                desc: 'End-to-end warehousing, inventory reconciliation, procurement support, and last-mile delivery backed by hub SLA tracking.',
-                points: ['Dedicated & shared warehouse bays', 'Real-time dispatch & POD capture', 'Pan-India hub scalability'],
+                title: 'SDE / Full Stack Collaboration',
+                desc: 'Available for Software Development / Full Stack internships, freelance builds, and engineering teams.',
+                points: ['Java & JavaScript (ES6+)', 'Git & GitHub workflows', 'Security-aware coding'],
               },
             ].map(({ icon: Icon, title, desc, points }) => (
-              <div key={title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+              <div key={title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 abhi-card-lift">
                 <Icon className="w-6 h-6 text-[#1b75bc]" />
                 <h3 className="font-heading text-[19px] font-medium text-[#0b2545]">{title}</h3>
                 <p className="text-[14px] text-[#222] leading-relaxed">{desc}</p>

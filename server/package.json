@@ -1,14 +1,14 @@
 {
-  "name": "kroda-server",
+  "name": "abhi-server",
   "version": "1.0.0",
-  "description": "Backend API for Kroda Infotech Services Pvt. Ltd. (MERN Stack)",
+  "description": "Backend API for Abhi (DevMagnets) (MERN Stack)",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js"
   },
-  "keywords": ["kroda", "mern", "express", "mongodb"],
-  "author": "Kroda Infotech Services Pvt. Ltd.",
+  "keywords": ["abhi", "mern", "express", "mongodb"],
+  "author": "Abhi (DevMagnets)",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.6",

@@ -4,24 +4,24 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const HIGHLIGHTS = [
   {
-    badge: 'PAN-INDIA NETWORK',
-    text: '5,500+ direct & indirect workforce operating across 29 states and 8,000+ pin codes.',
-    to: '/about/network',
+    badge: 'FULL STACK MERN',
+    text: 'DevMagnets by Abhishek Kumar Singh — MongoDB, Express.js, React.js, Node.js & Tailwind CSS.',
+    to: '/our-services',
   },
   {
-    badge: 'FIELD VERIFICATION',
-    text: '2,500+ field executives equipped with GPS-locked, anti-fraud Android verification apps.',
-    to: '/technology/verification-platform',
+    badge: 'AI CHAT & GROK API',
+    text: 'Real-time AI Chat App with memory-based context handling and optimized RESTful APIs.',
+    to: '/technology',
   },
   {
-    badge: 'CONTACT CENTRE',
-    text: '300+ multilingual contact centre seats for inbound, outbound, tele-sales & retention.',
-    to: '/services/contact-centre-solutions',
+    badge: 'DYNAMIC MERN CMS',
+    text: 'Database-driven portfolio & web platforms with real-time updates without code changes.',
+    to: '/clients',
   },
   {
-    badge: '3PL & RECORDS',
-    text: '2,00,000 sq. ft. 3PL warehousing across 13 states + 1,25,000-box Bhiwandi records facility.',
-    to: '/services/third-party-logistics',
+    badge: 'NOIDA • CSE 9.27 CGPA',
+    text: 'B.Tech CSE (MUIT Noida) • Cyber Security (Samatrix) & HTML (IIT Bombay) Certified.',
+    to: '/about',
   },
 ];
 
@@ -41,16 +41,16 @@ export default function TextSlider() {
 
   return (
     <div
-      className="bg-[var(--kroda-mist)] border-b border-[#cbd5e1]"
+      className="bg-[var(--abhi-mist)] border-b border-[#cbd5e1]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="kroda-container py-2 flex items-center justify-between gap-4">
+      <div className="abhi-container py-2 flex items-center justify-between gap-4">
         <button
           type="button"
           onClick={() => setIndex((prev) => (prev - 1 + HIGHLIGHTS.length) % HIGHLIGHTS.length)}
           aria-label="Previous highlight"
-          className="p-1 text-[var(--kroda-navy)] hover:text-[var(--kroda-blue)] cursor-pointer shrink-0"
+          className="p-1 text-[var(--abhi-navy)] hover:text-[var(--abhi-blue)] cursor-pointer shrink-0"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
@@ -60,10 +60,10 @@ export default function TextSlider() {
           to={current.to}
           className="flex items-center justify-center gap-2.5 text-center animate-slide-up overflow-hidden"
         >
-          <span className="hidden sm:inline-block bg-[var(--kroda-orange)] text-[#0b2545] text-[11px] font-bold px-2 py-0.5 rounded-[2px] tracking-wider shrink-0">
+          <span className="hidden sm:inline-block bg-[var(--abhi-orange)] text-[#0b2545] text-[11px] font-bold px-2 py-0.5 rounded-[2px] tracking-wider shrink-0">
             {current.badge}
           </span>
-          <span className="text-[13px] sm:text-[14px] text-[var(--kroda-navy)] font-medium truncate">
+          <span className="text-[13px] sm:text-[14px] text-[var(--abhi-navy)] font-medium truncate">
             {current.text}
           </span>
         </Link>
@@ -77,7 +77,7 @@ export default function TextSlider() {
                 onClick={() => setIndex(idx)}
                 aria-label={`Slide ${idx + 1}`}
                 className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  idx === index ? 'w-4 bg-[var(--kroda-blue)]' : 'w-1.5 bg-[#94a3b8]'
+                  idx === index ? 'w-4 bg-[var(--abhi-blue)]' : 'w-1.5 bg-[#94a3b8]'
                 }`}
               />
             ))}
@@ -86,7 +86,7 @@ export default function TextSlider() {
             type="button"
             onClick={() => setIndex((prev) => (prev + 1) % HIGHLIGHTS.length)}
             aria-label="Next highlight"
-            className="p-1 text-[var(--kroda-navy)] hover:text-[var(--kroda-blue)] cursor-pointer"
+            className="p-1 text-[var(--abhi-navy)] hover:text-[var(--abhi-blue)] cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

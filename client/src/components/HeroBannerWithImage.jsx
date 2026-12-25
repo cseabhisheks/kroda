@@ -19,7 +19,7 @@ export default function HeroBannerWithImage({
     imageUrlProp !== undefined ? imageUrlProp : imageKey ? settings.images?.[imageKey] : '';
 
   return (
-    <section className="bg-[var(--kroda-navy)] text-white relative overflow-hidden">
+    <section className="bg-[var(--abhi-navy)] text-white relative overflow-hidden">
       {imageUrl && (
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -28,7 +28,7 @@ export default function HeroBannerWithImage({
           }}
         />
       )}
-      <div className="kroda-container relative z-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="abhi-container relative z-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <div className="lg:col-span-7 flex flex-col items-start gap-4 animate-slide-up">
           <nav
             aria-label="Breadcrumb"
@@ -62,7 +62,7 @@ export default function HeroBannerWithImage({
             {primaryCta && (
               <Link
                 to={primaryCta.to}
-                className="bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[14px] px-5 py-3 rounded-[4px]"
+                className="bg-[var(--abhi-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[14px] px-5 py-3 rounded-[4px]"
               >
                 {primaryCta.label}
               </Link>

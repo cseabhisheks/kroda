@@ -4,7 +4,7 @@ import { Briefcase } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
 import CardIcon from '../components/CardIcon';
-import { COMPANY_INFO } from '../data/krodaData';
+import { COMPANY_INFO } from '../data/abhiData';
 import { useSite } from '../context/SiteContext';
 import { apiUrl } from '../config/api';
 
@@ -82,19 +82,19 @@ export default function CareersPage() {
   return (
     <div>
       <PageBanner
-        breadcrumbs={[{ label: 'Careers' }]}
-        title="Careers at Kroda"
-        subtitle="Join 5,500+ professionals across Field Verification, Contact Centres, 3PL Logistics, HR, and IT."
+        breadcrumbs={[{ label: 'Careers & Collaboration' }]}
+        title="Careers & Collaboration at DevMagnets"
+        subtitle="Open for Software Development / Full Stack MERN internships, entry-level SDE roles, and technical collaborations."
       />
 
       {/* Job Openings */}
       <section className="bg-white">
-        <Reveal className="kroda-container py-12">
+        <Reveal className="abhi-container py-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
             <div>
-              <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">Job Openings</h2>
+              <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">Open Roles &amp; Collaborations</h2>
               <p className="text-[15px] text-[#64748b]">
-                Current opportunities across Gurgaon, Bhiwandi, and Pan-India hubs.
+                Based in Noida, Sector-49 • Open to remote &amp; hybrid engineering teams.
               </p>
             </div>
             <div className="flex items-center gap-3">
@@ -115,7 +115,7 @@ export default function CareersPage() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {jobs.map((job) => (
-                <div key={job._id || job.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+                <div key={job._id || job.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 abhi-card-lift">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <CardIcon icon={Briefcase} />
@@ -147,10 +147,10 @@ export default function CareersPage() {
 
       {/* Employee Benefits & Hiring Process */}
       <section className="bg-white border-t border-[#cbd5e1]">
-        <Reveal direction="right" className="kroda-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <Reveal direction="right" className="abhi-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-6 flex flex-col gap-4">
             <h2 className="font-heading text-[24px] font-medium text-[#0b2545]">
-              Why Build Your Career at Kroda
+              Why Build Your Career at Abhi
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {[
@@ -171,7 +171,7 @@ export default function CareersPage() {
                   desc: 'Transfer and leadership opportunities across 29 states and regional centres.',
                 },
               ].map((b) => (
-                <div key={b.title} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9] kroda-card-lift">
+                <div key={b.title} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9] abhi-card-lift">
                   <h3 className="font-heading text-[16px] font-medium text-[#0b2545]">{b.title}</h3>
                   <p className="text-[13px] text-[#222] mt-1 leading-relaxed">{b.desc}</p>
                 </div>
@@ -201,7 +201,7 @@ export default function CareersPage() {
                   desc: 'Digital background verification, offer letter issuance, and classroom/app induction.',
                 },
               ].map((s) => (
-                <div key={s.step} className="border border-[#cbd5e1] p-4 flex items-start gap-3 kroda-card-lift">
+                <div key={s.step} className="border border-[#cbd5e1] p-4 flex items-start gap-3 abhi-card-lift">
                   <span className="font-heading text-[20px] font-medium text-[#f7941d] shrink-0">{s.step}</span>
                   <div>
                     <h3 className="font-heading text-[16px] font-medium text-[#0b2545]">{s.title}</h3>
@@ -216,7 +216,7 @@ export default function CareersPage() {
 
       {/* Apply Now Form */}
       <section id="apply-now-form" className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <Reveal className="kroda-container py-12 max-w-4xl">
+        <Reveal className="abhi-container py-12 max-w-4xl">
           <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-2">Apply Now</h2>
           <p className="text-[15px] text-[#222] mb-6">
             {selectedRole

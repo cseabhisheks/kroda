@@ -21,7 +21,7 @@ import {
   HOME_STATS,
   NETWORK_STATS,
   LEADERSHIP,
-} from '../data/krodaData';
+} from '../data/abhiData';
 
 export default function AdminDashboardPage() {
   const [searchParams] = useSearchParams();
@@ -102,9 +102,9 @@ export default function AdminDashboardPage() {
   return (
     <AdminShell
       title="Admin Dashboard"
-      subtitle="Monitor live system health, submission counts, and Kroda’s operational directory."
+      subtitle="Monitor live system health, submission counts, and Abhi’s operational directory."
     >
-      <div className="kroda-container py-10 flex flex-col gap-10">
+      <div className="abhi-container py-10 flex flex-col gap-10">
         {/* Section 1: Live System & Queue Overview */}
         <section className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -134,7 +134,7 @@ export default function AdminDashboardPage() {
           </div>
 
           <Reveal className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
+            <div className="bg-white border border-[#cbd5e1] p-4 abhi-card-lift">
               <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Backend Status</span>
                 <Activity className="w-4 h-4 text-[#1b75bc]" />
@@ -146,7 +146,7 @@ export default function AdminDashboardPage() {
                 DB: {healthInfo?.database || 'mongodb'}
               </p>
             </div>
-            <div className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
+            <div className="bg-white border border-[#cbd5e1] p-4 abhi-card-lift">
               <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Active Hero Slides</span>
                 <ImageIcon className="w-4 h-4 text-[#1b75bc]" />
@@ -158,7 +158,7 @@ export default function AdminDashboardPage() {
                 {divisionImgCount}/8 Divisions set
               </p>
             </div>
-            <div className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
+            <div className="bg-white border border-[#cbd5e1] p-4 abhi-card-lift">
               <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Open Queue</span>
                 <Clock className="w-4 h-4 text-[#f7941d]" />
@@ -170,7 +170,7 @@ export default function AdminDashboardPage() {
                 {statusCounts.new} New • {statusCounts.working} Working
               </p>
             </div>
-            <div className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
+            <div className="bg-white border border-[#cbd5e1] p-4 abhi-card-lift">
               <div className="flex items-center justify-between text-[#64748b] text-[13px]">
                 <span>Solved Cases</span>
                 <CheckCircle2 className="w-4 h-4 text-[#1b75bc]" />
@@ -185,7 +185,7 @@ export default function AdminDashboardPage() {
           </Reveal>
 
           {/* Quick Submissions Summary Strip */}
-          <Reveal delay={60} className="bg-[#f2f5f9] border border-[#cbd5e1] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 kroda-card-lift">
+          <Reveal delay={60} className="bg-[#f2f5f9] border border-[#cbd5e1] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 abhi-card-lift">
             <div className="flex items-start gap-3">
               <Inbox className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
               <div>
@@ -202,7 +202,7 @@ export default function AdminDashboardPage() {
             </div>
             <Link
               to="/admin/manage?tab=submissions"
-              className="bg-[var(--kroda-blue)] hover:opacity-95 text-white px-5 py-2.5 rounded-[4px] text-[14px] font-medium w-fit shrink-0"
+              className="bg-[var(--abhi-blue)] hover:opacity-95 text-white px-5 py-2.5 rounded-[4px] text-[14px] font-medium w-fit shrink-0"
             >
               Manage Submissions →
             </Link>
@@ -216,7 +216,7 @@ export default function AdminDashboardPage() {
               <Globe className="w-5 h-5 text-[#1b75bc]" />
               <div>
                 <h2 className="font-heading text-[20px] font-medium text-[#0b2545]">
-                  Kroda Operational Footprint
+                  Abhi Operational Footprint
                 </h2>
                 <p className="text-[13px] text-[#64748b]">
                   Published capacity figures across Home, About, and Pan-India Network pages.
@@ -225,7 +225,7 @@ export default function AdminDashboardPage() {
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
               {[...HOME_STATS, ...NETWORK_STATS].map((stat) => (
-                <div key={stat.label} className="bg-[#f2f5f9] border border-[#cbd5e1] p-3.5 kroda-card-lift">
+                <div key={stat.label} className="bg-[#f2f5f9] border border-[#cbd5e1] p-3.5 abhi-card-lift">
                   <p className="font-heading text-[20px] font-medium text-[#0b2545]">
                     <AnimatedCounter value={stat.value} />
                   </p>
@@ -249,7 +249,7 @@ export default function AdminDashboardPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {SERVICE_DIVISIONS.map((div) => (
-                <div key={div.slug} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9] kroda-card-lift">
+                <div key={div.slug} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9] abhi-card-lift">
                   <div className="flex items-center justify-between gap-2">
                     <p className="font-heading text-[15px] font-medium text-[#0b2545]">
                       {div.code} – {div.title}
@@ -334,7 +334,7 @@ export default function AdminDashboardPage() {
                       return (
                         <div
                           key={person.id || person.name}
-                          className="border border-[#cbd5e1] p-3.5 bg-[#f2f5f9] kroda-card-lift flex items-start gap-3"
+                          className="border border-[#cbd5e1] p-3.5 bg-[#f2f5f9] abhi-card-lift flex items-start gap-3"
                         >
                           <div className="w-12 h-12 rounded-[4px] border border-[#cbd5e1] bg-white overflow-hidden shrink-0 flex items-center justify-center">
                             {photoUrl ? (

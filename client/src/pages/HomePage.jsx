@@ -31,7 +31,7 @@ import {
   INDUSTRIES,
   CLIENTS,
   BUILTIN_TECHNOLOGIES,
-} from '../data/krodaData';
+} from '../data/abhiData';
 import { useSite } from '../context/SiteContext';
 
 const HERO_SLIDES = [
@@ -40,16 +40,16 @@ const HERO_SLIDES = [
     subtitle: COMPANY_INFO.heroSubtitle,
   },
   {
-    headline: 'Field Verification & Risk Control',
-    subtitle: '2,500+ Feet-on-Street executives across 8,000+ pin codes with GPS-locked Android reporting.',
+    headline: 'Portfolio Website (MERN CMS)',
+    subtitle: 'Database-driven content management with structured schemas for skills, education, and projects—updatable without code changes.',
   },
   {
-    headline: '300+ Seat Contact Centres',
-    subtitle: 'Multilingual inbound, outbound, tele-sales, tele-verification, and customer retention desks.',
+    headline: 'AI Chat App (MERN + Grok API)',
+    subtitle: 'Real-time conversational AI application with memory-based context handling, RESTful APIs, and responsive React UI.',
   },
   {
-    headline: 'Pan-India 3PL & Records Storage',
-    subtitle: '2,00,000 sq. ft. warehousing across 13 states plus 1,25,000-box archival storage in Bhiwandi.',
+    headline: 'Abhishek Kumar Singh • Noida',
+    subtitle: 'B.Tech CSE (9.27 CGPA) • Java, JavaScript (ES6+), React.js, Node.js, Express.js, MongoDB, SQL & Tailwind CSS.',
   },
 ];
 
@@ -81,7 +81,7 @@ export default function HomePage() {
     SERVICE_DIVISIONS.find((d) => d.slug === selectedSlug) || SERVICE_DIVISIONS[0];
 
   const divisionImageUrl = settings.images.divisionImages?.[selectedDivision.slug];
-  const lifeImageUrl = settings.images.lifeAtKrodaImageUrl;
+  const lifeImageUrl = settings.images.lifeAtAbhiImageUrl;
 
   const clientMarqueeRef = useRef(null);
   const marqueePausedRef = useRef(false);
@@ -126,7 +126,7 @@ export default function HomePage() {
   return (
     <div>
       {/* Intro Video Section (from public folder, header overlays on top until scroll) */}
-      <section className="relative w-full h-screen min-h-[500px] sm:min-h-[540px] overflow-hidden bg-[var(--kroda-navy)] flex items-center">
+      <section className="relative w-full h-screen min-h-[500px] sm:min-h-[540px] overflow-hidden bg-[var(--abhi-navy)] flex items-center">
         <video
           src="/WhatsApp%20Video%202026-12-25%20at%203.07.53%20PM.mp4"
           autoPlay
@@ -136,27 +136,27 @@ export default function HomePage() {
           className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b2545]/90 via-[#0b2545]/65 to-[#0b2545]/45 pointer-events-none" />
-        <div className="w-full kroda-container relative z-10 pt-24 pb-10 sm:pb-12 flex flex-col items-start text-left gap-4 sm:gap-5 animate-slide-up">
+        <div className="w-full abhi-container relative z-10 pt-24 pb-10 sm:pb-12 flex flex-col items-start text-left gap-4 sm:gap-5 animate-slide-up">
           <div className="flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-[13px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-slate-200 font-medium">
-            <span className="w-6 sm:w-8 h-[2px] bg-[var(--kroda-orange)] shrink-0" />
-            <span>Kroda Infotech Services Pvt. Ltd. &bull; Pan-India BPO, KPO &amp; 3PL</span>
+            <span className="w-6 sm:w-8 h-[2px] bg-[var(--abhi-orange)] shrink-0" />
+            <span>DevMagnets &bull; Abhishek Kumar Singh &bull; Full Stack MERN Developer</span>
           </div>
 
           <h1 className="font-heading text-[34px] sm:text-[64px] lg:text-[74px] font-bold leading-[1.04] tracking-tight uppercase">
-            <span className="block text-slate-200">OPERATIONS,</span>
-            <span className="block text-[var(--kroda-orange)]">DELIVERED.</span>
+            <span className="block text-slate-200">CODE,</span>
+            <span className="block text-[var(--abhi-orange)]">ENGINEERED.</span>
           </h1>
 
           <p className="text-[15px] sm:text-[18px] text-slate-100 max-w-2xl leading-relaxed">
-            We are a Tech + Services partner. From Contact Centres, Field Verification &amp; Risk
-            Control to 3PL Warehousing, HRMS and IT — Kroda runs the operations that keep
-            India&rsquo;s enterprises moving.
+            Building scalable MERN stack web applications, RESTful APIs, database-driven CMS
+            platforms, and AI-integrated systems with React.js, Node.js, Express.js, MongoDB,
+            and Tailwind CSS.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2 w-full sm:w-auto">
             <Link
               to="/our-services"
-              className="w-full sm:w-auto justify-center bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-semibold text-[13px] sm:text-[14px] tracking-wider uppercase px-5 sm:px-6 py-3 sm:py-3.5 rounded-[4px] inline-flex items-center gap-2 transition-opacity"
+              className="w-full sm:w-auto justify-center bg-[var(--abhi-orange)] hover:opacity-90 text-[#0b2545] font-semibold text-[13px] sm:text-[14px] tracking-wider uppercase px-5 sm:px-6 py-3 sm:py-3.5 rounded-[4px] inline-flex items-center gap-2 transition-opacity"
             >
               Explore Our Services <ArrowRight className="w-4 h-4" />
             </Link>
@@ -171,7 +171,7 @@ export default function HomePage() {
       </section>
 
       {/* 01 - Main Banner with Auto-Sliding Images & Text */}
-      <section className="bg-[var(--kroda-navy)] text-white relative overflow-hidden transition-colors">
+      <section className="bg-[var(--abhi-navy)] text-white relative overflow-hidden transition-colors">
         {heroSlidesImages.map((imgUrl, idx) => {
           const isCurrent = idx === heroIndex % heroSlidesImages.length;
           return (
@@ -186,11 +186,11 @@ export default function HomePage() {
             />
           );
         })}
-        <div className="kroda-container relative z-10 pt-24 pb-16 sm:pt-36 sm:pb-20 flex flex-col items-start gap-5">
+        <div className="abhi-container relative z-10 pt-24 pb-16 sm:pt-36 sm:pb-20 flex flex-col items-start gap-5">
           {isAdmin && (
             <Link
               to="/admin?tab=images"
-              className="inline-flex items-center gap-1.5 bg-[var(--kroda-orange)] text-[#0b2545] text-[12px] font-medium px-3 py-1.5 rounded-[4px]"
+              className="inline-flex items-center gap-1.5 bg-[var(--abhi-orange)] text-[#0b2545] text-[12px] font-medium px-3 py-1.5 rounded-[4px]"
             >
               <Pencil className="w-3.5 h-3.5" /> Edit Hero Slides ({heroSlidesImages.length})
             </Link>
@@ -206,7 +206,7 @@ export default function HomePage() {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               to="/our-services"
-              className="bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[15px] px-6 py-3.5 rounded-[4px] transition-colors"
+              className="bg-[var(--abhi-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[15px] px-6 py-3.5 rounded-[4px] transition-colors"
             >
               Explore our services
             </Link>
@@ -225,7 +225,7 @@ export default function HomePage() {
                 onClick={() => setHeroIndex(idx)}
                 aria-label={`Hero slide ${idx + 1}`}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === heroIndex ? 'w-8 bg-[var(--kroda-orange)]' : 'w-2.5 bg-white/40 hover:bg-white/70'
+                  idx === heroIndex ? 'w-8 bg-[var(--abhi-orange)]' : 'w-2.5 bg-white/40 hover:bg-white/70'
                 }`}
               />
             ))}
@@ -235,21 +235,22 @@ export default function HomePage() {
 
       {/* 01 - Company Introduction ("Who we are" Figma 4:2) */}
       <section className="bg-white">
-        <Reveal className="kroda-container py-10 flex flex-col gap-4">
+        <Reveal className="abhi-container py-10 flex flex-col gap-4">
           <h2 className="font-heading text-[26px] sm:text-[28px] font-medium text-[#0b2545]">
             Who we are
           </h2>
           <p className="text-[17px] text-[#222] leading-relaxed max-w-5xl">
-            {COMPANY_INFO.name} is a dynamic start-up providing outsourcing, BPO, KPO and 3PL logistics
-            services to businesses across industries. We help organisations streamline operations,
-            improve efficiency and reduce operational costs through tailored services and technology.
+            {COMPANY_INFO.name} is the full-stack engineering studio &amp; portfolio led by{' '}
+            <strong>{COMPANY_INFO.founderName}</strong> (B.Tech CSE, 9.27 CGPA, Noida). Skilled in
+            MERN stack development with hands-on experience in building scalable web applications,
+            RESTful APIs, database-driven CMS platforms, and AI-integrated systems using Grok API.
           </p>
         </Reveal>
       </section>
 
       {/* Stats Grid (Figma 1:73) */}
       <section className="bg-white">
-        <Reveal className="kroda-container py-8 sm:py-12" delay={80}>
+        <Reveal className="abhi-container py-8 sm:py-12" delay={80}>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {HOME_STATS.map((stat, idx) => {
               const statIcons = [Users, UserCheck, MapPin, Warehouse];
@@ -257,7 +258,7 @@ export default function HomePage() {
               return (
                 <div
                   key={stat.label}
-                  className="bg-white border border-[#cbd5e1] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 kroda-card-lift"
+                  className="bg-white border border-[#cbd5e1] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 abhi-card-lift"
                 >
                   <CardIcon icon={StatIcon} />
                   <div className="flex flex-col gap-0.5">
@@ -275,7 +276,7 @@ export default function HomePage() {
 
       {/* Our Services / Businesses Interactive Showcase (Figma 1:87) */}
       <section className="bg-white">
-        <Reveal className="kroda-container py-12" delay={100}>
+        <Reveal className="abhi-container py-12" delay={100}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Index */}
             <div className="lg:col-span-4 flex flex-col gap-2">
@@ -362,15 +363,15 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* A Network Across India (Figma 1:104) */}
+      {/* Engineering Stack & Reach */}
       <section className="bg-[#0b2545] text-white">
-        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+        <Reveal className="abhi-container py-12 flex flex-col gap-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2 className="font-heading text-[28px] sm:text-[32px] font-medium">
-              A network across India
+              Engineering &amp; Technical Depth
             </h2>
             <Link to="/about/network" className="text-[15px] text-[#f7941d] hover:underline">
-              Explore our Pan-India network →
+              Explore full tech stack &amp; education →
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -378,7 +379,7 @@ export default function HomePage() {
               const netIcons = [Map, Building2, Headphones];
               const NetIcon = netIcons[idx % netIcons.length];
               return (
-                <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 flex items-center gap-3.5 kroda-card-lift">
+                <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 flex items-center gap-3.5 abhi-card-lift">
                   <CardIcon icon={NetIcon} />
                   <div className="flex flex-col gap-0.5">
                     <p className="font-heading text-[22px] font-medium text-[#0b2545]">
@@ -395,7 +396,7 @@ export default function HomePage() {
 
       {/* Industries We Serve (Figma 1:116) */}
       <section className="bg-white">
-        <Reveal className="kroda-container py-12 flex flex-col gap-5">
+        <Reveal className="abhi-container py-12 flex flex-col gap-5">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
               Industries we serve
@@ -425,7 +426,7 @@ export default function HomePage() {
                 <Link
                   key={ind.id}
                   to="/industries"
-                  className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] flex flex-col overflow-hidden transition-colors kroda-card-lift"
+                  className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] flex flex-col overflow-hidden transition-colors abhi-card-lift"
                 >
                   <div className={`w-full h-20 sm:h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'}`}>
                     {imgUrl ? (
@@ -450,7 +451,7 @@ export default function HomePage() {
 
       {/* Technology and Strengths (Figma 1:131) */}
       <section className="bg-white">
-        <Reveal className="kroda-container py-12 flex flex-col gap-5">
+        <Reveal className="abhi-container py-12 flex flex-col gap-5">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
               Technology and strengths
@@ -466,17 +467,17 @@ export default function HomePage() {
               <Link
                 key={tech.id}
                 to={tech.linkTo}
-                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors kroda-card-lift"
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors abhi-card-lift"
               >
                 <ShieldCheck className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
-                <span className="text-[16px] text-[#222]">{tech.homeLabel}</span>
+                <span className="text-[16px] text-[#222]">{tech.homeLabel || tech.title}</span>
               </Link>
             ))}
             {(settings.customContent?.technologies || []).map((tech) => (
               <Link
                 key={tech.id || tech.title}
                 to={tech.linkTo || '/technology'}
-                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors kroda-card-lift"
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors abhi-card-lift"
               >
                 <Globe className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
                 <span className="text-[16px] text-[#222]">{tech.title}</span>
@@ -488,13 +489,13 @@ export default function HomePage() {
 
       {/* Our Clients (Figma 1:140) */}
       <section className="bg-[#f2f5f9]">
-        <Reveal className="kroda-container py-12 flex flex-col gap-5">
+        <Reveal className="abhi-container py-12 flex flex-col gap-5">
           <div className="flex items-center justify-between gap-4">
             <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
-              Our clients
+              Featured Projects &amp; Builds
             </h2>
             <Link to="/clients" className="text-[15px] text-[#1b75bc] hover:underline">
-              See all clients →
+              See all projects →
             </Link>
           </div>
           <div
@@ -512,7 +513,7 @@ export default function HomePage() {
             onTouchEnd={() => {
               marqueePausedRef.current = false;
             }}
-            className="overflow-x-auto kroda-scrollbar-hidden pb-1"
+            className="overflow-x-auto abhi-scrollbar-hidden pb-1"
           >
             <div className="flex gap-4 w-max">
               {[...allHomeClients, ...allHomeClients].map((client, idx) => {
@@ -520,7 +521,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={`${client.id || client.name}-${idx}`}
-                    className="w-[165px] sm:w-[210px] shrink-0 bg-white border border-[#cbd5e1] flex flex-col overflow-hidden kroda-card-lift"
+                    className="w-[165px] sm:w-[210px] shrink-0 bg-white border border-[#cbd5e1] flex flex-col overflow-hidden abhi-card-lift"
                   >
                     <div
                       className={`w-full h-20 sm:h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
@@ -549,21 +550,21 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* Life at Kroda (Figma 1:155) */}
+      {/* Founder & Engineering Culture */}
       <section className="bg-white">
-        <Reveal className="kroda-container py-12">
+        <Reveal className="abhi-container py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[290px] p-6 flex flex-col justify-between relative overflow-hidden">
               {lifeImageUrl && (
                 <img
                   src={lifeImageUrl}
-                  alt="Life at Kroda"
+                  alt="Abhishek Kumar Singh — DevMagnets"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               )}
               <div className="relative z-10 flex items-center justify-between gap-2">
                 <span className="text-[14px] text-[#0b2545] bg-white/85 px-2.5 py-1 font-medium">
-                  Photo: Team
+                  Founder &amp; Lead Engineer
                 </span>
                 {isAdmin && (
                   <Link
@@ -575,25 +576,25 @@ export default function HomePage() {
                 )}
               </div>
               <p className="relative z-10 font-heading text-[18px] text-[#0b2545] bg-white/85 p-3 border border-[#cbd5e1]">
-                5,500+ professionals driving field, contact centre, and logistics operations across India.
+                Abhishek Kumar Singh • B.Tech CSE (9.27 CGPA) • Noida, Sec-49
               </p>
             </div>
             <div className="lg:col-span-7 flex flex-col gap-3">
               <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
-                Life at Kroda
+                Engineering at DevMagnets
               </h2>
               <div className="border-t border-[#cbd5e1] py-3 text-[16px] text-[#222]">
-                Teamwork and collaboration across regional hubs
+                Hands-on MERN stack architecture, RESTful APIs, and AI-integrated systems (Grok API)
               </div>
               <div className="border-t border-[#cbd5e1] py-3 text-[16px] text-[#222]">
-                Reward and recognition programs for field &amp; operations teams
+                Certified in Cyber Security (Samatrix Consulting) &amp; HTML Training (IIT Bombay)
               </div>
               <div className="border-t border-[#cbd5e1] pt-4">
                 <Link
                   to="/careers"
                   className="inline-flex items-center gap-2 text-[#1b75bc] font-medium text-[16px] hover:underline"
                 >
-                  See careers &amp; open positions <ArrowRight className="w-4 h-4" />
+                  Open for SDE / Full Stack roles &amp; collaborations <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

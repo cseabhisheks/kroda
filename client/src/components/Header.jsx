@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ChevronDown, Menu, X, Phone, Pencil, LogOut, Moon, Sun } from 'lucide-react';
-import { SERVICE_DIVISIONS, COMPANY_INFO } from '../data/krodaData';
+import { SERVICE_DIVISIONS, COMPANY_INFO } from '../data/abhiData';
 import { useSite } from '../context/SiteContext';
 
 export default function Header() {
@@ -55,7 +55,7 @@ export default function Header() {
     const el = headerRef.current;
     if (!el) return;
     const updateHeight = () => {
-      document.documentElement.style.setProperty('--kroda-header-h', `${el.offsetHeight}px`);
+      document.documentElement.style.setProperty('--abhi-header-h', `${el.offsetHeight}px`);
     };
     updateHeight();
     const ro = new ResizeObserver(updateHeight);
@@ -84,7 +84,7 @@ export default function Header() {
       {/* Admin Mode Quick Bar */}
       {isAdmin && (
         <div className="bg-[#f7941d] text-[#0b2545] text-[13px] font-medium">
-          <div className="kroda-container py-1.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="abhi-container py-1.5 flex flex-wrap items-center justify-between gap-3">
             <span>Admin Mode Active — Quick edit options enabled across the site</span>
             <div className="flex items-center gap-4">
               <Link to="/admin" className="inline-flex items-center gap-1 underline">
@@ -113,16 +113,21 @@ export default function Header() {
         className={`text-[12px] sm:text-[13px] transition-colors ${
           isOverlayHeader
             ? 'bg-transparent text-white/90 border-0'
-            : 'bg-[var(--kroda-navy)] text-white'
+            : 'bg-[var(--abhi-navy)] text-white'
         }`}
       >
-        <div className="kroda-container flex flex-wrap items-center justify-between sm:justify-end gap-x-4 gap-y-1.5 sm:gap-8 py-2 sm:py-2.5">
+        <div className="abhi-container flex flex-wrap items-center justify-between sm:justify-end gap-x-4 gap-y-1.5 sm:gap-8 py-2 sm:py-2.5">
           <Link to="/technology/verification-platform" className="hover:text-[#f7941d] transition-colors">
-            Client login
+            Tech Stack
           </Link>
-          <Link to="/report-fraud" className="hover:text-[#f7941d] transition-colors">
-            Report fraud
-          </Link>
+          <a
+            href={COMPANY_INFO.github}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-[#f7941d] transition-colors"
+          >
+            GitHub
+          </a>
           <Link to="/contact" className="hover:text-[#f7941d] transition-colors">
             Contact
           </Link>
@@ -143,17 +148,26 @@ export default function Header() {
 
       {/* Main Navigation Bar */}
       <div className={isOverlayHeader ? 'bg-transparent' : 'bg-white'}>
-        <div className="kroda-container flex items-center justify-between gap-6 py-3.5">
+        <div className="abhi-container flex items-center justify-between gap-6 py-3.5">
           <Link
             to="/"
             className={`flex items-center shrink-0 ${
               isDark || isOverlayHeader ? 'bg-white logo-badge px-2.5 py-1 rounded-[4px]' : ''
             }`}
-            aria-label="Kroda Infotech Home"
+            aria-label="DevMagnets Home"
           >
             <img
-              src={settings.images.logoUrl || '/kroda-logo.png'}
-              alt="Kroda Infotech – Grow Together"
+              src={
+                !settings.images.logoUrl || settings.images.logoUrl.includes('kroda-logo')
+                  ? '/abhi-logo.png'
+                  : settings.images.logoUrl
+              }
+              onError={(e) => {
+                if (!e.currentTarget.src.endsWith('/abhi-logo.png')) {
+                  e.currentTarget.src = '/abhi-logo.png';
+                }
+              }}
+              alt="DevMagnets – Abhishek Kumar Singh"
               className={`h-8 sm:h-11 w-auto object-contain ${
                 isDark || isOverlayHeader ? '' : 'mix-blend-multiply'
               }`}
@@ -255,7 +269,7 @@ export default function Header() {
                   : 'text-[#0b2545] hover:text-[#1b75bc]'
                 }`}
             >
-              Our Clients
+              Projects
             </Link>
 
             <Link
@@ -272,7 +286,7 @@ export default function Header() {
 
             <Link
               to="/request-a-quote"
-              className="bg-[var(--kroda-blue)] hover:opacity-90 text-white text-[15px] px-5 py-3 rounded-[4px] transition-colors shrink-0"
+              className="bg-[var(--abhi-blue)] hover:opacity-90 text-white text-[15px] px-5 py-3 rounded-[4px] transition-colors shrink-0"
             >
               Request a Quote
             </Link>
@@ -297,7 +311,7 @@ export default function Header() {
       {/* Desktop Services Mega Menu (matching Figma 1:201) */}
       {openMenu === 'services' && (
         <div className="hidden lg:block bg-white border-t border-[#cbd5e1] shadow-xl">
-          <div className="kroda-container py-10">
+          <div className="abhi-container py-10">
             <div className="grid grid-cols-12 gap-10 items-start">
               {/* Left Column: 8 Service Divisions (13.1 - 13.8) */}
               <div className="col-span-4 flex flex-col">
@@ -394,9 +408,9 @@ export default function Header() {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="lg:hidden bg-white border-t border-[#cbd5e1] max-h-[80vh] overflow-y-auto">
-          <div className="kroda-container py-5 flex flex-col gap-4">
+          <div className="abhi-container py-5 flex flex-col gap-4">
             <div className="flex flex-col gap-2 border-b border-[#cbd5e1] pb-4">
-              <p className="font-heading text-[13px] uppercase text-[#64748b]">About Kroda</p>
+              <p className="font-heading text-[13px] uppercase text-[#64748b]">About Abhi</p>
               <Link to="/about" className="py-1 text-[16px] text-[#0b2545]">About Us</Link>
               <Link to="/our-mission" className="py-1 text-[16px] text-[#0b2545]">Our Mission</Link>
               <Link to="/our-values" className="py-1 text-[16px] text-[#0b2545]">Our Values</Link>

@@ -4,10 +4,10 @@ import { Building2, Pencil, CheckCircle2, ShieldCheck, BarChart3, ArrowRight } f
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
 import AnimatedCounter from '../components/AnimatedCounter';
-import { CLIENTS } from '../data/krodaData';
+import { CLIENTS } from '../data/abhiData';
 import { useSite } from '../context/SiteContext';
 
-const CATEGORIES = ['All', 'Verification & Risk', 'Logistics & 3PL', 'Contact Centre & Logistics', 'Field Inspection'];
+const CATEGORIES = ['All', 'MERN & Dynamic CMS', 'AI & Conversational Web', 'Full Stack Web & CMS', 'Backend & Security'];
 
 export default function ClientsPage() {
   const { settings, isAdmin } = useSite();
@@ -30,19 +30,19 @@ export default function ClientsPage() {
   return (
     <div>
       <PageBanner
-        breadcrumbs={[{ label: 'Our Clients' }]}
-        title="Clients & Partnerships"
-        subtitle="Trusted by leading banks, NBFCs, fintechs, telecom providers, and enterprise partners."
+        breadcrumbs={[{ label: 'Projects' }]}
+        title="Projects & Featured Builds"
+        subtitle="MERN stack platforms, AI-integrated chat apps, RESTful APIs, and responsive React.js builds by Abhishek Kumar Singh."
       />
       <section className="bg-[#f2f5f9] border-b border-[#cbd5e1]">
-        <div className="kroda-container py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="abhi-container py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { value: '5,500+', label: 'Active Workforce' },
-            { value: '45+', label: 'Enterprise & BFSI Mandates' },
-            { value: '24–48 hr', label: 'Standard Field TAT' },
-            { value: '99.2%', label: 'Audit & SLA Compliance' },
+            { value: '2', label: 'Flagship MERN + AI Projects' },
+            { value: '9.27', label: 'B.Tech CSE CGPA' },
+            { value: '100%', label: 'Database-Driven CMS Builds' },
+            { value: '24x7', label: 'Live on Vercel & GitHub' },
           ].map((stat) => (
-            <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
+            <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 abhi-card-lift">
               <p className="font-heading text-[24px] font-medium text-[#0b2545]">
                 <AnimatedCounter value={stat.value} />
               </p>
@@ -52,7 +52,7 @@ export default function ClientsPage() {
         </div>
       </section>
       <section className="bg-white">
-        <div className="kroda-container py-12 flex flex-col gap-6">
+        <div className="abhi-container py-12 flex flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-2">
               {dynamicCategories.map((cat) => (
@@ -84,7 +84,7 @@ export default function ClientsPage() {
             {visibleClients.map((client) => {
               const imgUrl = client.imageUrl || settings.images.clientImages?.[client.name];
               return (
-                <div key={client.id || client.name} className="border border-[#cbd5e1] p-4 sm:p-5 flex flex-col gap-3 kroda-card-lift">
+                <div key={client.id || client.name} className="border border-[#cbd5e1] p-4 sm:p-5 flex flex-col gap-3 abhi-card-lift">
                   <div className="grid grid-cols-2 gap-3 items-center">
                     <div
                       className={`w-full h-20 sm:h-24 border border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
@@ -127,37 +127,37 @@ export default function ClientsPage() {
       </section>
 
       <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <Reveal className="kroda-container py-12 flex flex-col gap-8">
+        <Reveal className="abhi-container py-12 flex flex-col gap-8">
           <div>
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
-              Enterprise Governance &amp; Case Outcomes
+              Flagship Project Highlights
             </h2>
             <p className="text-[15px] text-[#64748b] mt-1">
-              Structured account governance, real-time MIS visibility, and measurable SLA improvements across mandates.
+              Hands-on MERN stack, Grok API, and database-driven web engineering builds.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 icon: ShieldCheck,
-                tag: 'BFSI & NBFC Verification',
-                title: '42% Faster Loan Onboarding TAT',
-                desc: 'Deployed GPS-locked Android field verification and maker-checker RCU audits across 1,400+ pin codes, cutting residence/office FI turnaround from 72 hours to under 36 hours.',
+                tag: 'MERN Stack CMS',
+                title: 'Portfolio Website (MERN)',
+                desc: 'Developed a dynamic portfolio platform with database-driven content management, structured schemas for skills, education & projects, and backend APIs for real-time updates without code changes.',
               },
               {
                 icon: BarChart3,
-                tag: 'Contact Centre & Retention',
-                title: '94% First-Contact Resolution & EMI Recovery',
-                desc: 'Built multilingual inbound/outbound voice pods with integrated CRM dialers, improving early-bucket EMI cure rates and customer retention scores.',
+                tag: 'MERN + Grok API',
+                title: 'AI Chat App with Context Memory',
+                desc: 'Built a real-time AI chat application with memory-based context handling for personalized responses, Grok API integration, optimized RESTful APIs, and a responsive React UI.',
               },
               {
                 icon: CheckCircle2,
-                tag: '3PL & Last-Mile Operations',
-                title: '99.6% Inventory & POD Accuracy',
-                desc: 'Consolidated regional warehousing, barcode indexing, and last-mile dispatch with live hub-level tracking and zero-gap reconciliation.',
+                tag: 'Security & Architecture',
+                title: 'Hardened Serverless REST APIs',
+                desc: 'Implemented stateless HMAC admin auth, IP rate limiting, NoSQL sanitization, and MongoDB binary media storage for smooth Vercel deployments.',
               },
             ].map(({ icon: Icon, tag, title, desc }) => (
-              <div key={title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+              <div key={title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 abhi-card-lift">
                 <div className="flex items-center justify-between">
                   <span className="text-[12px] font-medium text-[#1b75bc] bg-[#f2f5f9] border border-[#cbd5e1] px-2.5 py-0.5">
                     {tag}
@@ -172,9 +172,9 @@ export default function ClientsPage() {
 
           <div className="bg-[#0b2545] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="font-heading text-[22px] font-medium">Partner with Kroda Infotech</h3>
+              <h3 className="font-heading text-[22px] font-medium">Collaborate with DevMagnets</h3>
               <p className="text-[14px] text-slate-200 mt-1">
-                Schedule an operational discovery call with our enterprise delivery team.
+                Looking for a Full Stack MERN Developer or a custom web/AI application? Let’s connect.
               </p>
             </div>
             <Link

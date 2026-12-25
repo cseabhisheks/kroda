@@ -12,7 +12,7 @@ import {
 import HeroBannerWithImage from '../components/HeroBannerWithImage';
 import Reveal from '../components/Reveal';
 import CardIcon from '../components/CardIcon';
-import { SERVICE_DIVISIONS, APPROACH_STEPS } from '../data/krodaData';
+import { SERVICE_DIVISIONS, APPROACH_STEPS } from '../data/abhiData';
 import { useSite } from '../context/SiteContext';
 
 export function AllServicesPage() {
@@ -28,11 +28,11 @@ export function AllServicesPage() {
         icon={Layers}
       />
       <section className="bg-white">
-        <div className="kroda-container py-12 flex flex-col gap-8">
+        <div className="abhi-container py-12 flex flex-col gap-8">
           {SERVICE_DIVISIONS.map((div) => {
             const imgUrl = settings.images.divisionImages?.[div.slug];
             return (
-              <Reveal key={div.slug} className="border border-[#cbd5e1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 kroda-card-lift">
+              <Reveal key={div.slug} className="border border-[#cbd5e1] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 abhi-card-lift">
                 <div className="lg:col-span-5 flex flex-col gap-3">
                   <div className="bg-[#c9d8ea] border border-[#cbd5e1] h-44 relative overflow-hidden flex items-end p-3">
                     {imgUrl && (
@@ -84,18 +84,18 @@ export function AllServicesPage() {
       </section>
 
       <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+        <Reveal className="abhi-container py-12 flex flex-col gap-6">
           <div className="max-w-3xl">
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
               Integrated Multi-Division Execution
             </h2>
             <p className="text-[15px] text-[#64748b] mt-1">
-              Many enterprise clients combine multiple Kroda divisions under a single SLA—for example, pairing Tele-Verification with Field Investigation, Document Management, and EMI Collection.
+              Many enterprise clients combine multiple Abhi divisions under a single SLA—for example, pairing Tele-Verification with Field Investigation, Document Management, and EMI Collection.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {APPROACH_STEPS.map((step) => (
-              <div key={step.step} className="bg-white border border-[#cbd5e1] p-5 flex flex-col gap-2 kroda-card-lift">
+              <div key={step.step} className="bg-white border border-[#cbd5e1] p-5 flex flex-col gap-2 abhi-card-lift">
                 <span className="font-heading text-[22px] font-medium text-[#f7941d]">{step.step}</span>
                 <h3 className="font-heading text-[17px] font-medium text-[#0b2545]">{step.title}</h3>
                 <p className="text-[13px] text-[#222] leading-relaxed">{step.description}</p>
@@ -131,7 +131,7 @@ export function ServiceDivisionPage() {
 
   if (!division) {
     return (
-      <div className="kroda-container py-16">
+      <div className="abhi-container py-16">
         <h1 className="font-heading text-[28px] text-[#0b2545]">Service division not found</h1>
         <Link to="/our-services" className="text-[#1b75bc] underline mt-4 inline-block">
           Back to Our Services
@@ -156,7 +156,7 @@ export function ServiceDivisionPage() {
 
       {/* Overview */}
       <section className="bg-white">
-        <div className="kroda-container py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="abhi-container py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-4 bg-[#c9d8ea] border border-[#cbd5e1] h-64 relative overflow-hidden flex items-end p-3">
             {settings.images.divisionImages?.[division.slug] && (
               <img
@@ -199,7 +199,7 @@ export function ServiceDivisionPage() {
 
       {/* Services Grid (matching Figma 1:819) */}
       <section className="bg-white">
-        <div className="kroda-container py-10 flex flex-col gap-5">
+        <div className="abhi-container py-10 flex flex-col gap-5">
           <h2 className="font-heading text-[28px] sm:text-[32px] font-medium text-[#0b2545]">
             Services under {division.title}
           </h2>
@@ -208,7 +208,7 @@ export function ServiceDivisionPage() {
               <Link
                 key={sub.slug}
                 to={`/services/${division.slug}/${sub.slug}`}
-                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex flex-col gap-3 transition-colors kroda-card-lift"
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex flex-col gap-3 transition-colors abhi-card-lift"
               >
                 <div className="flex items-center gap-3">
                   <CardIcon
@@ -237,13 +237,13 @@ export function ServiceDivisionPage() {
 
       {/* How we engage (matching Figma 1:852) */}
       <section className="bg-[#f2f5f9]">
-        <div className="kroda-container py-12 flex flex-col gap-5">
+        <div className="abhi-container py-12 flex flex-col gap-5">
           <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">How we engage</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {APPROACH_STEPS.map((s, idx) => {
               const stepIcons = [MessageSquare, Compass, Settings, TrendingUp];
               return (
-                <div key={s.step} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-2.5 kroda-card-lift">
+                <div key={s.step} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-2.5 abhi-card-lift">
                   <div className="flex items-center gap-3">
                     <CardIcon icon={stepIcons[idx % stepIcons.length]} />
                     <p className="text-[16px] font-medium text-[#0b2545] leading-snug">
@@ -269,7 +269,7 @@ export function SubServiceDetailPage() {
 
   if (!division || !subService) {
     return (
-      <div className="kroda-container py-16">
+      <div className="abhi-container py-16">
         <h1 className="font-heading text-[28px] text-[#0b2545]">Service not found</h1>
         <Link to="/our-services" className="text-[#1b75bc] underline mt-4 inline-block">
           Back to Our Services
@@ -294,20 +294,20 @@ export function SubServiceDetailPage() {
       />
 
       <section className="bg-white">
-        <div className="kroda-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="abhi-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-8 flex flex-col gap-6">
             <div>
               <h2 className="font-heading text-[26px] font-medium text-[#0b2545] mb-3">
                 What is included
               </h2>
               <p className="text-[16px] text-[#222] leading-relaxed mb-4">
-                Delivered as part of Kroda Infotech’s <strong>{division.title}</strong> ({division.code})
+                Delivered as part of Abhi’s <strong>{division.title}</strong> ({division.code})
                 vertical, our {subService.title} service combines trained specialists, documented SOPs,
                 and real-time client reporting.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {subService.deliverables.map((del) => (
-                  <div key={del} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9] flex items-start gap-2.5 kroda-card-lift">
+                  <div key={del} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9] flex items-start gap-2.5 abhi-card-lift">
                     <CheckCircle2 className="w-4 h-4 text-[#1b75bc] shrink-0 mt-0.5" />
                     <p className="text-[15px] font-medium text-[#0b2545]">{del}</p>
                   </div>

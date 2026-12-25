@@ -92,7 +92,7 @@ app.use('/api', apiRoutes);
 
 app.get('/', (_req, res) => {
   res.json({
-    name: 'Kroda Infotech Services Pvt. Ltd. API',
+    name: 'Abhi (DevMagnets) API',
     status: 'running',
     health: '/api/health',
   });
@@ -107,7 +107,7 @@ async function startServer() {
   }
 
   app.listen(PORT, () => {
-    console.log(`Kroda Infotech Express server listening on http://localhost:${PORT}`);
+    console.log(`Abhi Express server listening on http://localhost:${PORT}`);
   });
 }
 

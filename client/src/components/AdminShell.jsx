@@ -46,8 +46,8 @@ export default function AdminShell({ title, subtitle, breadcrumbLabel, children 
           subtitle="Sign in to access the Admin Dashboard, manage images, contact details, and submissions."
         />
         <section className="bg-white">
-          <Reveal className="kroda-container py-12 max-w-lg">
-            <form onSubmit={handleLogin} className="border border-[#cbd5e1] bg-white p-6 sm:p-8 flex flex-col gap-5 kroda-card-lift">
+          <Reveal className="abhi-container py-12 max-w-lg">
+            <form onSubmit={handleLogin} className="border border-[#cbd5e1] bg-white p-6 sm:p-8 flex flex-col gap-5 abhi-card-lift">
               <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-4">
                 <ShieldCheck className="w-5 h-5 text-[#1b75bc]" />
                 <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
@@ -93,7 +93,7 @@ export default function AdminShell({ title, subtitle, breadcrumbLabel, children 
                 <button
                   type="submit"
                   disabled={loggingIn}
-                  className="bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white py-3 px-6 rounded-[4px] text-[15px] transition-colors cursor-pointer"
+                  className="bg-[var(--abhi-blue)] hover:opacity-95 disabled:opacity-60 text-white py-3 px-6 rounded-[4px] text-[15px] transition-colors cursor-pointer"
                 >
                   {loggingIn ? 'Authenticating...' : 'Sign In as Admin'}
                 </button>
@@ -125,14 +125,14 @@ export default function AdminShell({ title, subtitle, breadcrumbLabel, children 
       {/* Top Admin Navigation Bar between Dashboard & Manage */}
       <div
         className="sticky z-40 bg-[#f2f5f9] border-b border-[#cbd5e1] shadow-sm"
-        style={{ top: 'var(--kroda-header-h, 0px)' }}
+        style={{ top: 'var(--abhi-header-h, 0px)' }}
       >
-        <div className="kroda-container py-3 flex flex-wrap items-center justify-between gap-4">
+        <div className="abhi-container py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/admin"
               className={`inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium rounded-[4px] border transition-colors ${!isManagePage
-                ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
+                ? 'bg-[var(--abhi-navy)] text-white border-[var(--abhi-navy)]'
                 : 'bg-white text-[#0b2545] border-[#cbd5e1] hover:border-[#1b75bc]'
                 }`}
             >
@@ -142,7 +142,7 @@ export default function AdminShell({ title, subtitle, breadcrumbLabel, children 
             <Link
               to="/admin/manage?tab=submissions"
               className={`inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium rounded-[4px] border transition-colors ${isManagePage
-                ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
+                ? 'bg-[var(--abhi-navy)] text-white border-[var(--abhi-navy)]'
                 : 'bg-white text-[#0b2545] border-[#cbd5e1] hover:border-[#1b75bc]'
                 }`}
             >

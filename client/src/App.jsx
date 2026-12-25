@@ -66,7 +66,7 @@ export default function App() {
 
           {/* 07 - Why Choose Us */}
           <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
-          <Route path="/about/why-kroda" element={<WhyChooseUsPage />} />
+          <Route path="/about/why-abhi" element={<WhyChooseUsPage />} />
 
           {/* 08 - Our Approach */}
           <Route path="/our-approach" element={<ApproachPage />} />
@@ -100,7 +100,7 @@ export default function App() {
             element={
               <LegalPage
                 title="Privacy Policy"
-                summary="How Kroda Infotech Services Pvt. Ltd. collects, processes, and protects personal and KYC data."
+                summary="How Abhi (DevMagnets) collects, processes, and protects personal and KYC data."
                 points={[
                   { heading: 'Data Collection & Purpose', body: 'Personal and verification data is processed strictly under client authorization and applicable Indian law.' },
                   { heading: 'Retention & Disposal', body: 'Records are retained only for contracted durations and disposed of via certified shredding or secure deletion.' },
@@ -113,10 +113,10 @@ export default function App() {
             element={
               <LegalPage
                 title="Terms of Use"
-                summary="Terms governing use of the Kroda Infotech website and enquiry portals."
+                summary="Terms governing use of the Abhi website and enquiry portals."
                 points={[
                   { heading: 'Scope of Information', body: 'Service descriptions are indicative; commercial deliverables are governed by executed Master Service Agreements (MSAs).' },
-                  { heading: 'Corporate Identity', body: 'Kroda Infotech Services Pvt. Ltd. (CIN: U63114HR2024PTC125782), Gurgaon, Haryana.' },
+                  { heading: 'Corporate Identity', body: 'Abhi (DevMagnets) (CIN: U63114HR2024PTC125782), Gurgaon, Haryana.' },
                 ]}
               />
             }

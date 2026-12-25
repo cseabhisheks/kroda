@@ -35,7 +35,7 @@ import {
   HOME_STATS,
   NETWORK_STATS,
   LEADERSHIP,
-} from '../data/krodaData';
+} from '../data/abhiData';
 
 const STATUS_STYLES = {
   new: 'bg-slate-100 text-slate-800 border-slate-300',
@@ -79,7 +79,7 @@ export default function AdminPage() {
     heroBannerUrl: '',
     heroBannerUrls: [],
     aboutImageUrl: '',
-    lifeAtKrodaImageUrl: '',
+    lifeAtAbhiImageUrl: '',
     technologyImageUrl: '',
     divisionImages: {},
     industryImages: {},
@@ -116,13 +116,13 @@ export default function AdminPage() {
       cin: settings.contact.cin || '',
     });
     setImageForm({
-      logoUrl: settings.images.logoUrl || '/kroda-logo.png',
+      logoUrl: settings.images.logoUrl || '/abhi-logo.png',
       heroBannerUrl: settings.images.heroBannerUrl || '',
       heroBannerUrls: Array.isArray(settings.images.heroBannerUrls)
         ? settings.images.heroBannerUrls
         : [],
       aboutImageUrl: settings.images.aboutImageUrl || '',
-      lifeAtKrodaImageUrl: settings.images.lifeAtKrodaImageUrl || '',
+      lifeAtAbhiImageUrl: settings.images.lifeAtAbhiImageUrl || '',
       technologyImageUrl: settings.images.technologyImageUrl || '',
       divisionImages: settings.images.divisionImages || {},
       industryImages: settings.images.industryImages || {},
@@ -347,7 +347,7 @@ export default function AdminPage() {
           subtitle="Sign in to manage website images, hero slides, office contact details, and submissions."
         />
         <section className="bg-white">
-          <div className="kroda-container py-12 max-w-lg">
+          <div className="abhi-container py-12 max-w-lg">
             <form onSubmit={handleLogin} className="border border-[#cbd5e1] bg-white p-6 sm:p-8 flex flex-col gap-5">
               <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-4">
                 <ShieldCheck className="w-5 h-5 text-[#1b75bc]" />
@@ -394,7 +394,7 @@ export default function AdminPage() {
                 <button
                   type="submit"
                   disabled={loggingIn}
-                  className="bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white py-3 px-6 rounded-[4px] text-[15px] transition-colors cursor-pointer"
+                  className="bg-[var(--abhi-blue)] hover:opacity-95 disabled:opacity-60 text-white py-3 px-6 rounded-[4px] text-[15px] transition-colors cursor-pointer"
                 >
                   {loggingIn ? 'Authenticating...' : 'Sign In as Admin'}
                 </button>
@@ -540,7 +540,7 @@ export default function AdminPage() {
 
       {/* Action Bar */}
       <div className="bg-[#f2f5f9] border-b border-[#cbd5e1]">
-        <div className="kroda-container py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="abhi-container py-3 flex flex-wrap items-center justify-between gap-3">
           <p className="text-[14px] text-[#0b2545]">
             Signed in as <strong>Administrator</strong>
           </p>
@@ -563,7 +563,7 @@ export default function AdminPage() {
       </div>
 
       {/* Main Workspace */}
-      <div className="kroda-container py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="abhi-container py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Navigation Sidebar */}
         <aside className="lg:col-span-3 bg-[#f2f5f9] border border-[#cbd5e1] p-4 flex flex-col gap-1 lg:sticky lg:top-24">
           <p className="font-heading text-[14px] font-medium text-[#0b2545] pb-2 mb-1 border-b border-[#cbd5e1]">
@@ -804,7 +804,7 @@ export default function AdminPage() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center gap-2 bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white px-6 py-3 rounded-[4px] text-[15px] font-medium cursor-pointer shadow-sm"
+                    className="inline-flex items-center gap-2 bg-[var(--abhi-blue)] hover:opacity-95 disabled:opacity-60 text-white px-6 py-3 rounded-[4px] text-[15px] font-medium cursor-pointer shadow-sm"
                   >
                     <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save Contact Details'}
                   </button>
@@ -819,16 +819,16 @@ export default function AdminPage() {
                   </h3>
                   <span className="text-[12px] text-[#64748b]">Real-time preview</span>
                 </div>
-                <div className="bg-[var(--kroda-navy)] text-white rounded-[4px] p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+                <div className="bg-[var(--abhi-navy)] text-white rounded-[4px] p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
                   <div>
-                    <p className="font-medium text-[var(--kroda-orange)] mb-1">Phones &amp; Emails</p>
+                    <p className="font-medium text-[var(--abhi-orange)] mb-1">Phones &amp; Emails</p>
                     <p>Phones: {[contactForm.phone1, contactForm.phone2].filter(Boolean).join(' / ') || '—'}</p>
                     <p>Business: {contactForm.email || '—'}</p>
                     <p>Careers: {contactForm.careersEmail || '—'}</p>
                     <p>Grievance: {contactForm.grievanceEmail || '—'}</p>
                   </div>
                   <div>
-                    <p className="font-medium text-[var(--kroda-orange)] mb-1">Registered &amp; Admin Offices</p>
+                    <p className="font-medium text-[var(--abhi-orange)] mb-1">Registered &amp; Admin Offices</p>
                     <p>Admin: {contactForm.adminOffice || '—'}</p>
                     <p className="mt-1">Registered: {contactForm.registeredOffice || '—'}</p>
                     <p className="mt-1 text-slate-300">CIN: {contactForm.cin || '—'}</p>
@@ -854,7 +854,7 @@ export default function AdminPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white px-5 py-2.5 rounded-[4px] text-[14px] font-medium cursor-pointer shadow-sm"
+                  className="inline-flex items-center gap-2 bg-[var(--abhi-blue)] hover:opacity-95 disabled:opacity-60 text-white px-5 py-2.5 rounded-[4px] text-[14px] font-medium cursor-pointer shadow-sm"
                 >
                   <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save All Images'}
                 </button>
@@ -871,8 +871,8 @@ export default function AdminPage() {
                       Upload multiple pictures to automatically slide in the Home Hero section.
                     </p>
                   </div>
-                  <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-[var(--kroda-navy)] hover:opacity-95 text-white px-4 py-2.5 rounded-[4px] cursor-pointer shadow-sm">
-                    <Upload className="w-4 h-4 text-[var(--kroda-orange)]" />
+                  <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-[var(--abhi-navy)] hover:opacity-95 text-white px-4 py-2.5 rounded-[4px] cursor-pointer shadow-sm">
+                    <Upload className="w-4 h-4 text-[var(--abhi-orange)]" />
                     <span>
                       {uploadingKey === 'heroBannerUrls' ? 'Uploading...' : 'Upload Hero Pictures'}
                     </span>
@@ -920,7 +920,7 @@ export default function AdminPage() {
                             alt={`Hero Slide ${idx + 1}`}
                             className="h-full w-full object-cover"
                           />
-                          <span className="absolute top-2 left-2 bg-[var(--kroda-navy)]/90 text-white text-[11px] font-medium px-2 py-0.5 rounded">
+                          <span className="absolute top-2 left-2 bg-[var(--abhi-navy)]/90 text-white text-[11px] font-medium px-2 py-0.5 rounded">
                             Slide #{idx + 1}
                           </span>
                         </div>
@@ -949,7 +949,7 @@ export default function AdminPage() {
                   {[
                     { key: 'logoUrl', label: 'Website Logo (Header & Footer)' },
                     { key: 'aboutImageUrl', label: 'About Us — Company Overview Photo' },
-                    { key: 'lifeAtKrodaImageUrl', label: 'Home — Life at Kroda Team Photo' },
+                    { key: 'lifeAtAbhiImageUrl', label: 'Home — Life at Abhi Team Photo' },
                     { key: 'technologyImageUrl', label: 'Technology & Verification Platform Photo' },
                   ].map((slot) => (
                     <div
@@ -974,7 +974,7 @@ export default function AdminPage() {
                         type="text"
                         value={imageForm[slot.key] || ''}
                         onChange={(e) => setImageForm({ ...imageForm, [slot.key]: e.target.value })}
-                        placeholder="Image URL (e.g. /kroda-logo.png or https://...)"
+                        placeholder="Image URL (e.g. /abhi-logo.png or https://...)"
                         className="w-full border border-[#cbd5e1] rounded-[4px] bg-white px-3 py-2 text-[13px]"
                       />
                       <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-white border border-[#cbd5e1] hover:border-[#1b75bc] px-3.5 py-2 rounded-[4px] w-fit cursor-pointer">
@@ -1196,7 +1196,7 @@ export default function AdminPage() {
                       type="button"
                       onClick={() => setSubCategory(tab.id)}
                       className={`px-3 py-1.5 text-[12px] font-medium rounded-[4px] border cursor-pointer transition-colors ${subCategory === tab.id
-                        ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
+                        ? 'bg-[var(--abhi-navy)] text-white border-[var(--abhi-navy)]'
                         : 'bg-[#f8fafc] text-[#222] border-[#cbd5e1] hover:border-[#1b75bc]'
                         }`}
                     >
@@ -1288,7 +1288,7 @@ export default function AdminPage() {
                   <Globe className="w-5 h-5 text-[#1b75bc]" />
                   <div>
                     <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
-                      Kroda Operational Footprint
+                      Abhi Operational Footprint
                     </h2>
                     <p className="text-[13px] text-[#64748b]">
                       Published capacity figures across Home, About, and Pan-India Network pages.

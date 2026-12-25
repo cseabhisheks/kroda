@@ -8,7 +8,7 @@ const parsePositiveInt = (value, fallback) => {
 const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   port: parsePositiveInt(process.env.PORT, 5000),
-  mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/kroda_infotech',
+  mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/abhi_infotech',
   clientOrigins: (process.env.CLIENT_ORIGIN || '*')
     .split(',')
     .map((origin) => origin.trim().replace(/\/+$/, ''))

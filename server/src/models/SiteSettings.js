@@ -4,23 +4,22 @@ const siteSettingsSchema = new mongoose.Schema(
   {
     key: { type: String, default: 'default', unique: true },
     contact: {
-      phones: { type: [String], default: ['7011331270', '9599821949'] },
-      email: { type: String, default: 'info@krodainfotech.com' },
-      careersEmail: { type: String, default: 'careers@krodainfotech.com' },
-      grievanceEmail: { type: String, default: 'grievance@krodainfotech.com' },
+      phones: { type: [String], default: ['+91 9311450431'] },
+      email: { type: String, default: 'singhabhishek.engineer@gmail.com' },
+      careersEmail: { type: String, default: 'singhabhishek.engineer@gmail.com' },
+      grievanceEmail: { type: String, default: 'singhabhishek.engineer@gmail.com' },
       registeredOffice: {
         type: String,
-        default:
-          'Plot No. 133, 2nd Floor, Sector 9A, near Railway Shuraksha Apartment, Gurgaon, Haryana 122006',
+        default: 'Sector-49, Noida, Uttar Pradesh, India',
       },
       adminOffice: {
         type: String,
-        default: 'B6, Hartron Complex, Electronic City, Sector 18, Gurgaon, Haryana 122015',
+        default: 'Sector-49, Noida, Uttar Pradesh, India',
       },
-      cin: { type: String, default: 'U63114HR2024PTC125782' },
+      cin: { type: String, default: 'singhabhishek.engineer@gmail.com' },
     },
     images: {
-      logoUrl: { type: String, default: '/kroda-logo.png' },
+      logoUrl: { type: String, default: '/abhi-logo.png' },
       heroBannerUrl: { type: String, default: '' },
       heroBannerUrls: { type: [String], default: [] },
       aboutHeroImageUrl: { type: String, default: '' },
@@ -33,7 +32,7 @@ const siteSettingsSchema = new mongoose.Schema(
       networkHeroImageUrl: { type: String, default: '' },
       servicesHeroImageUrl: { type: String, default: '' },
       industriesHeroImageUrl: { type: String, default: '' },
-      lifeAtKrodaImageUrl: { type: String, default: '' },
+      lifeAtAbhiImageUrl: { type: String, default: '' },
       technologyHeroImageUrl: { type: String, default: '' },
       technologyImageUrl: { type: String, default: '' },
       divisionHeroImages: {

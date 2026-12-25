@@ -2,21 +2,21 @@
 
 @layer base {
   :root {
-    --kroda-navy: #0b2545;
-    --kroda-blue: #1b75bc;
-    --kroda-orange: #f7941d;
-    --kroda-mist: #f2f5f9;
-    --kroda-tint: #c9d8ea;
-    --kroda-border: #cbd5e1;
-    --kroda-ink: #222222;
-    --kroda-dark-bg: #07111e;
-    --kroda-dark-surface: #0d1c30;
-    --kroda-dark-border: #1e334d;
+    --abhi-navy: #0b2545;
+    --abhi-blue: #1b75bc;
+    --abhi-orange: #f7941d;
+    --abhi-mist: #f2f5f9;
+    --abhi-tint: #c9d8ea;
+    --abhi-border: #cbd5e1;
+    --abhi-ink: #222222;
+    --abhi-dark-bg: #07111e;
+    --abhi-dark-surface: #0d1c30;
+    --abhi-dark-border: #1e334d;
   }
 
   body {
     font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    color: var(--kroda-ink);
+    color: var(--abhi-ink);
     background-color: #ffffff;
     overflow-x: clip;
   }
@@ -26,7 +26,7 @@
   }
 }
 
-.kroda-container {
+.abhi-container {
   max-width: 1440px;
   margin-left: auto;
   margin-right: auto;
@@ -35,14 +35,14 @@
 }
 
 @media (min-width: 640px) {
-  .kroda-container {
+  .abhi-container {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
 }
 
 @media (min-width: 1024px) {
-  .kroda-container {
+  .abhi-container {
     padding-left: 4rem;
     padding-right: 4rem;
   }
@@ -94,17 +94,17 @@
 }
 
 /* Subtle premium hover lift for interactive cards without changing colors */
-.kroda-card-lift {
+.abhi-card-lift {
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
-.kroda-card-lift:hover {
+.abhi-card-lift:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 24px -10px rgba(11, 37, 69, 0.16);
 }
 
 /* Scroll reveal states (horizontal slide-in with subtle opacity + stagger) */
-@keyframes krodaSlideFromLeft {
+@keyframes abhiSlideFromLeft {
   from {
     opacity: 0;
     transform: translate3d(-24px, 0, 0);
@@ -115,7 +115,7 @@
   }
 }
 
-@keyframes krodaSlideFromRight {
+@keyframes abhiSlideFromRight {
   from {
     opacity: 0;
     transform: translate3d(24px, 0, 0);
@@ -126,8 +126,8 @@
   }
 }
 
-.kroda-reveal,
-.kroda-reveal-left {
+.abhi-reveal,
+.abhi-reveal-left {
   opacity: 0;
   transform: translate3d(-26px, 0, 0);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
@@ -135,7 +135,7 @@
   will-change: opacity, transform;
 }
 
-.kroda-reveal-right {
+.abhi-reveal-right {
   opacity: 0;
   transform: translate3d(26px, 0, 0);
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
@@ -143,7 +143,7 @@
   will-change: opacity, transform;
 }
 
-.kroda-reveal-up {
+.abhi-reveal-up {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
@@ -151,45 +151,45 @@
   will-change: opacity, transform;
 }
 
-.kroda-reveal.is-visible,
-.kroda-reveal-left.is-visible,
-.kroda-reveal-right.is-visible,
-.kroda-reveal-up.is-visible {
+.abhi-reveal.is-visible,
+.abhi-reveal-left.is-visible,
+.abhi-reveal-right.is-visible,
+.abhi-reveal-up.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
 /* Staggered horizontal entrance for headings, paragraphs and images inside revealed sections */
-.kroda-reveal.is-visible h1,
-.kroda-reveal.is-visible h2,
-.kroda-reveal.is-visible h3,
-.kroda-reveal-left.is-visible h1,
-.kroda-reveal-left.is-visible h2,
-.kroda-reveal-left.is-visible h3,
-.kroda-reveal-right.is-visible h1,
-.kroda-reveal-right.is-visible h2,
-.kroda-reveal-right.is-visible h3 {
-  animation: krodaSlideFromLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+.abhi-reveal.is-visible h1,
+.abhi-reveal.is-visible h2,
+.abhi-reveal.is-visible h3,
+.abhi-reveal-left.is-visible h1,
+.abhi-reveal-left.is-visible h2,
+.abhi-reveal-left.is-visible h3,
+.abhi-reveal-right.is-visible h1,
+.abhi-reveal-right.is-visible h2,
+.abhi-reveal-right.is-visible h3 {
+  animation: abhiSlideFromLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.kroda-reveal.is-visible p,
-.kroda-reveal-left.is-visible p,
-.kroda-reveal-right.is-visible p {
-  animation: krodaSlideFromLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+.abhi-reveal.is-visible p,
+.abhi-reveal-left.is-visible p,
+.abhi-reveal-right.is-visible p {
+  animation: abhiSlideFromLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
 }
 
-.kroda-reveal.is-visible img:not([data-no-slide] img),
-.kroda-reveal-left.is-visible img:not([data-no-slide] img),
-.kroda-reveal-right.is-visible img:not([data-no-slide] img) {
-  animation: krodaSlideFromRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+.abhi-reveal.is-visible img:not([data-no-slide] img),
+.abhi-reveal-left.is-visible img:not([data-no-slide] img),
+.abhi-reveal-right.is-visible img:not([data-no-slide] img) {
+  animation: abhiSlideFromRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
 }
 
 @media (max-width: 639px) {
-  .kroda-reveal,
-  .kroda-reveal-left {
+  .abhi-reveal,
+  .abhi-reveal-left {
     transform: translate3d(-14px, 0, 0);
   }
-  .kroda-reveal-right {
+  .abhi-reveal-right {
     transform: translate3d(14px, 0, 0);
   }
 }
@@ -198,32 +198,32 @@
   .animate-slide-up,
   .animate-fade-in,
   .animate-page-enter,
-  .kroda-reveal.is-visible h1,
-  .kroda-reveal.is-visible h2,
-  .kroda-reveal.is-visible h3,
-  .kroda-reveal.is-visible p,
-  .kroda-reveal.is-visible img,
-  .kroda-reveal-left.is-visible h1,
-  .kroda-reveal-left.is-visible h2,
-  .kroda-reveal-left.is-visible h3,
-  .kroda-reveal-left.is-visible p,
-  .kroda-reveal-left.is-visible img,
-  .kroda-reveal-right.is-visible h1,
-  .kroda-reveal-right.is-visible h2,
-  .kroda-reveal-right.is-visible h3,
-  .kroda-reveal-right.is-visible p,
-  .kroda-reveal-right.is-visible img {
+  .abhi-reveal.is-visible h1,
+  .abhi-reveal.is-visible h2,
+  .abhi-reveal.is-visible h3,
+  .abhi-reveal.is-visible p,
+  .abhi-reveal.is-visible img,
+  .abhi-reveal-left.is-visible h1,
+  .abhi-reveal-left.is-visible h2,
+  .abhi-reveal-left.is-visible h3,
+  .abhi-reveal-left.is-visible p,
+  .abhi-reveal-left.is-visible img,
+  .abhi-reveal-right.is-visible h1,
+  .abhi-reveal-right.is-visible h2,
+  .abhi-reveal-right.is-visible h3,
+  .abhi-reveal-right.is-visible p,
+  .abhi-reveal-right.is-visible img {
     animation: none !important;
   }
-  .kroda-reveal,
-  .kroda-reveal-left,
-  .kroda-reveal-right,
-  .kroda-reveal-up {
+  .abhi-reveal,
+  .abhi-reveal-left,
+  .abhi-reveal-right,
+  .abhi-reveal-up {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
-  .kroda-card-lift:hover {
+  .abhi-card-lift:hover {
     transform: none !important;
   }
 }
@@ -234,12 +234,12 @@ html.dark {
 }
 
 html.dark body {
-  background-color: var(--kroda-dark-bg);
+  background-color: var(--abhi-dark-bg);
   color: #e2e8f0;
 }
 
 html.dark .bg-white {
-  background-color: var(--kroda-dark-bg) !important;
+  background-color: var(--abhi-dark-bg) !important;
 }
 
 html.dark .bg-white\/90,
@@ -250,13 +250,13 @@ html.dark .bg-white\/95 {
 }
 
 html.dark .bg-\[\#f2f5f9\],
-html.dark .bg-\[var\(--kroda-mist\)\],
+html.dark .bg-\[var\(--abhi-mist\)\],
 html.dark .bg-\[\#f8fafc\] {
-  background-color: var(--kroda-dark-surface) !important;
+  background-color: var(--abhi-dark-surface) !important;
 }
 
 html.dark .bg-\[\#c9d8ea\] {
-  background-color: var(--kroda-dark-surface) !important;
+  background-color: var(--abhi-dark-surface) !important;
 }
 
 html.dark .text-\[\#222\],
@@ -287,7 +287,7 @@ html.dark .divide-\[\#cbd5e1\] > :not(:last-child) {
 html.dark input,
 html.dark select,
 html.dark textarea {
-  background-color: var(--kroda-dark-surface) !important;
+  background-color: var(--abhi-dark-surface) !important;
   color: #f1f5f9 !important;
   border-color: #2b4466 !important;
 }
@@ -325,9 +325,9 @@ html.dark .bg-red-50 {
 
 /* Keep high-contrast dark text only on bright orange accent buttons/bars */
 html.dark .bg-\[\#f7941d\],
-html.dark .bg-\[var\(--kroda-orange\)\],
+html.dark .bg-\[var\(--abhi-orange\)\],
 html.dark .bg-\[\#f7941d\] *,
-html.dark .bg-\[var\(--kroda-orange\)\] * {
+html.dark .bg-\[var\(--abhi-orange\)\] * {
   color: #0b2545 !important;
 }
 
@@ -337,46 +337,46 @@ html.dark .bg-white.logo-badge {
 }
 
 /* Custom horizontal scrollbar for marquee / scrollable strips */
-.kroda-scrollbar {
+.abhi-scrollbar {
   scrollbar-width: thin;
   scrollbar-color: #1b75bc #cbd5e1;
 }
 
-.kroda-scrollbar::-webkit-scrollbar {
+.abhi-scrollbar::-webkit-scrollbar {
   height: 8px;
 }
 
-.kroda-scrollbar::-webkit-scrollbar-track {
+.abhi-scrollbar::-webkit-scrollbar-track {
   background: #e2e8f0;
   border-radius: 9999px;
 }
 
-.kroda-scrollbar::-webkit-scrollbar-thumb {
+.abhi-scrollbar::-webkit-scrollbar-thumb {
   background: #1b75bc;
   border-radius: 9999px;
 }
 
-.kroda-scrollbar::-webkit-scrollbar-thumb:hover {
+.abhi-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #0b2545;
 }
 
-html.dark .kroda-scrollbar {
+html.dark .abhi-scrollbar {
   scrollbar-color: #60a5fa #1e334d;
 }
 
-html.dark .kroda-scrollbar::-webkit-scrollbar-track {
+html.dark .abhi-scrollbar::-webkit-scrollbar-track {
   background: #0d1c30;
 }
 
-html.dark .kroda-scrollbar::-webkit-scrollbar-thumb {
+html.dark .abhi-scrollbar::-webkit-scrollbar-thumb {
   background: #60a5fa;
 }
 
-.kroda-scrollbar-hidden {
+.abhi-scrollbar-hidden {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-.kroda-scrollbar-hidden::-webkit-scrollbar {
+.abhi-scrollbar-hidden::-webkit-scrollbar {
   display: none;
 }

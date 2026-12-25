@@ -6,10 +6,10 @@ export default function Reveal({ children, className = '', delay = 0, direction 
 
   const dirClass =
     direction === 'right'
-      ? 'kroda-reveal-right'
+      ? 'abhi-reveal-right'
       : direction === 'up'
-        ? 'kroda-reveal-up'
-        : 'kroda-reveal-left';
+        ? 'abhi-reveal-up'
+        : 'abhi-reveal-left';
 
   useEffect(() => {
     const el = ref.current;

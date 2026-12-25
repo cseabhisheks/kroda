@@ -3,7 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Building2, Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
-import { SERVICE_DIVISIONS } from '../data/krodaData';
+import { SERVICE_DIVISIONS } from '../data/abhiData';
 import { useSite } from '../context/SiteContext';
 import { apiUrl } from '../config/api';
 
@@ -57,12 +57,12 @@ export function ContactUsPage() {
     <div>
       <PageBanner
         breadcrumbs={[{ label: 'Contact Us' }]}
-        title="Contact Us"
-        subtitle="Reach our Gurgaon Registered & Administration offices, or send us a direct message."
+        title="Contact DevMagnets"
+        subtitle="Connect with Abhishek Kumar Singh in Noida, Sector-49 (+91 9311450431 • singhabhishek.engineer@gmail.com)."
       />
 
       <section className="bg-white">
-        <Reveal className="kroda-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <Reveal className="abhi-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Contact Form Left */}
           <div className="lg:col-span-7">
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545] mb-4">
@@ -181,15 +181,15 @@ export function ContactUsPage() {
               <div className="flex items-start gap-3">
                 <Building2 className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
                 <div className="text-[15px]">
-                  <p className="font-semibold text-[#0b2545]">Administration Office</p>
+                  <p className="font-semibold text-[#0b2545]">Studio &amp; Base</p>
                   <p className="text-[#222]">{contact.adminOffice}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
                 <div className="text-[15px]">
-                  <p className="font-semibold text-[#0b2545]">Registered Office</p>
-                  <p className="text-[#222]">{contact.registeredOffice}</p>
+                  <p className="font-semibold text-[#0b2545]">Developer Profiles</p>
+                  <p className="text-[#222]">github.com/cseabhisheks • linkedin.com/in/cseabhisheks</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -202,9 +202,9 @@ export function ContactUsPage() {
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
                 <div className="text-[15px]">
-                  <p className="font-semibold text-[#0b2545]">Email &amp; CIN</p>
+                  <p className="font-semibold text-[#0b2545]">Email &amp; Website</p>
                   <p className="text-[#222]">{contact.email}</p>
-                  <p className="text-[#64748b] text-[13px] mt-0.5">CIN: {contact.cin}</p>
+                  <p className="text-[#64748b] text-[13px] mt-0.5">Website: {contact.cin}</p>
                 </div>
               </div>
             </div>
@@ -212,11 +212,11 @@ export function ContactUsPage() {
             {/* Location Map Embed */}
             <div className="border border-[#cbd5e1] overflow-hidden">
               <div className="bg-[#0b2545] text-white px-4 py-2.5 text-[14px] font-medium">
-                Location Map — Sector 18, Gurgaon (Electronic City)
+                Location Map — Sector-49, Noida, Uttar Pradesh
               </div>
               <iframe
-                title="Kroda Infotech Gurgaon Location Map"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=77.055%2C28.475%2C77.085%2C28.498&layer=mapnik"
+                title="DevMagnets Noida Sector 49 Location Map"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=77.360%2C28.545%2C77.390%2C28.570&layer=mapnik"
                 className="w-full h-64 border-0"
                 loading="lazy"
               />
@@ -299,7 +299,7 @@ export function RequestQuotePage() {
         subtitle="Business Enquiry Form — Share your operational scope, target geography, and volume."
       />
       <section className="bg-white">
-        <Reveal direction="right" className="kroda-container py-12 max-w-4xl">
+        <Reveal direction="right" className="abhi-container py-12 max-w-4xl">
           <form onSubmit={handleSubmit} className="border border-[#cbd5e1] p-6 sm:p-8 flex flex-col gap-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -416,7 +416,7 @@ export function RequestQuotePage() {
                 className="mt-1"
               />
               <span>
-                I authorize Kroda Infotech Services Pvt. Ltd. to contact me regarding this business enquiry.
+                I authorize Abhi (DevMagnets) to contact me regarding this business enquiry.
               </span>
             </label>
 
