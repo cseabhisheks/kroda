@@ -4,7 +4,6 @@ import { Building2, Pencil, CheckCircle2, ShieldCheck, BarChart3, ArrowRight } f
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
 import AnimatedCounter from '../components/AnimatedCounter';
-import CardIcon from '../components/CardIcon';
 import { CLIENTS } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
 
@@ -82,34 +81,47 @@ export default function ClientsPage() {
           </div>
 
           <Reveal className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {visibleClients.map((client) => (
-              <div key={client.id || client.name} className="border border-[#cbd5e1] p-5 flex flex-col gap-3 kroda-card-lift">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex items-center gap-3">
-                    <CardIcon
-                      icon={Building2}
-                      imageUrl={client.imageUrl || settings.images.clientImages?.[client.name]}
-                      alt={client.name}
-                    />
-                    <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
-                      {client.name}
-                    </h2>
-                  </div>
-                  {isAdmin && (
-                    <Link
-                      to="/admin/manage?tab=images"
-                      className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-0.5 rounded-[4px] shrink-0"
+            {visibleClients.map((client) => {
+              const imgUrl = client.imageUrl || settings.images.clientImages?.[client.name];
+              return (
+                <div key={client.id || client.name} className="border border-[#cbd5e1] p-5 flex flex-col gap-3 kroda-card-lift">
+                  <div className="grid grid-cols-2 gap-3 items-center">
+                    <div
+                      className={`w-full h-24 border border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
+                        imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
+                      }`}
                     >
-                      <Pencil className="w-3 h-3" /> Edit
-                    </Link>
-                  )}
+                      {imgUrl ? (
+                        <img
+                          src={imgUrl}
+                          alt={client.name}
+                          className="max-w-full max-h-full w-auto h-auto object-contain"
+                        />
+                      ) : (
+                        <Building2 className="w-7 h-7 text-[#0b2545]/40" />
+                      )}
+                    </div>
+                    <div className="flex flex-col items-start gap-2 min-w-0">
+                      <h2 className="font-heading text-[19px] font-medium text-[#0b2545] leading-snug">
+                        {client.name}
+                      </h2>
+                      {isAdmin && (
+                        <Link
+                          to="/admin/manage?tab=images"
+                          className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-0.5 rounded-[4px] shrink-0"
+                        >
+                          <Pencil className="w-3 h-3" /> Edit
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                  <span className="text-[12px] bg-[#f2f5f9] border border-[#cbd5e1] px-2.5 py-0.5 text-[#1b75bc] w-fit">
+                    {client.category}
+                  </span>
+                  <p className="text-[15px] text-[#222] leading-relaxed">{client.work}</p>
                 </div>
-                <span className="text-[12px] bg-[#f2f5f9] border border-[#cbd5e1] px-2.5 py-0.5 text-[#1b75bc] w-fit">
-                  {client.category}
-                </span>
-                <p className="text-[15px] text-[#222] leading-relaxed">{client.work}</p>
-              </div>
-            ))}
+              );
+            })}
           </Reveal>
         </div>
       </section>
