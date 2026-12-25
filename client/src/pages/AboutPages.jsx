@@ -23,6 +23,7 @@ import {
   Globe,
 } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import HeroBannerWithImage from '../components/HeroBannerWithImage';
 import AnimatedCounter from '../components/AnimatedCounter';
 import Reveal from '../components/Reveal';
 import CardIcon from '../components/CardIcon';
@@ -39,15 +40,81 @@ import {
 
 export function AboutOverviewPage() {
   const { settings, isAdmin } = useSite();
+  const aboutHeroImageUrl = settings.images.aboutHeroImageUrl;
   const aboutImageUrl = settings.images.aboutImageUrl;
 
   return (
     <div>
-      <PageBanner
-        breadcrumbs={[{ label: 'About Us' }]}
-        title="About Kroda"
-        subtitle="Company Overview — Outsourcing, BPO, KPO, Verification and 3PL Logistics across India."
-      />
+      {/* Hero Section with About Background Image */}
+      <section className="bg-[var(--kroda-navy)] text-white relative overflow-hidden">
+        {aboutHeroImageUrl && (
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `linear-gradient(rgba(11,37,69,0.78), rgba(11,37,69,0.88)), url(${aboutHeroImageUrl})`,
+            }}
+          />
+        )}
+        <div className="kroda-container relative z-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 flex flex-col items-start gap-4 animate-slide-up">
+            <nav aria-label="Breadcrumb" className="text-[12px] sm:text-[14px] text-slate-300 flex items-center gap-2">
+              <Link to="/" className="hover:text-[#f7941d]">
+                Home
+              </Link>
+              <span>/</span>
+              <span className="text-white">About Us</span>
+            </nav>
+            <h1 className="font-heading text-[30px] sm:text-[48px] font-medium leading-tight">
+              About Kroda
+            </h1>
+            <p className="text-[15px] sm:text-[17px] text-slate-200 max-w-2xl leading-relaxed">
+              Company Overview — Outsourcing, BPO, KPO, Verification, and 3PL Logistics across
+              India, backed by 5,500+ professionals and in-house technology.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                to="/our-services"
+                className="bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[14px] px-5 py-3 rounded-[4px]"
+              >
+                Explore Our Services →
+              </Link>
+              <Link
+                to="/request-a-quote"
+                className="border border-white/40 hover:border-white hover:bg-white/10 text-white text-[14px] font-medium px-5 py-3 rounded-[4px]"
+              >
+                Partner With Us
+              </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin/manage?tab=images&section=brand"
+                  className="inline-flex items-center gap-1.5 bg-white text-[#0b2545] text-[13px] font-medium px-3.5 py-2.5 rounded-[4px]"
+                >
+                  <Pencil className="w-3.5 h-3.5" /> Edit Hero Image
+                </Link>
+              )}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="bg-[#0d1c30]/70 border border-white/20 h-56 sm:h-72 relative overflow-hidden flex items-center justify-center">
+              {aboutHeroImageUrl ? (
+                <img
+                  src={aboutHeroImageUrl}
+                  alt="About Kroda Infotech"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="flex flex-col items-center gap-2 text-slate-300 px-4 text-center">
+                  <Building2 className="w-10 h-10 text-[#f7941d]" />
+                  <span className="text-[13px]">
+                    Upload an About Hero Image in Admin &rarr; Images &amp; Hero Slides
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="bg-white">
         <Reveal className="kroda-container py-12">
@@ -66,7 +133,7 @@ export function AboutOverviewPage() {
                 </span>
                 {isAdmin && (
                   <Link
-                    to="/admin?tab=images"
+                    to="/admin/manage?tab=images&section=brand"
                     className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[12px] font-medium px-2.5 py-1 rounded-[4px]"
                   >
                     <Pencil className="w-3 h-3" /> Edit Image
@@ -130,10 +197,10 @@ export function AboutOverviewPage() {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { title: '03 – Our Mission & Vision', to: '/our-mission', icon: Target },
-              { title: '04 – Our Values', to: '/our-values', icon: Award },
-              { title: '07 – Why Choose Us', to: '/why-choose-us', icon: Sliders },
-              { title: '08 – Our Approach', to: '/our-approach', icon: Compass },
+              { title: 'Our Mission & Vision', to: '/our-mission', icon: Target },
+              { title: 'Our Values', to: '/our-values', icon: Award },
+              { title: 'Why Choose Us', to: '/why-choose-us', icon: Sliders },
+              { title: 'Our Approach', to: '/our-approach', icon: Compass },
               { title: 'Leadership Team', to: '/about/leadership', icon: Users },
               { title: 'Pan-India Network', to: '/about/network', icon: Map },
             ].map((item) => (
@@ -156,10 +223,12 @@ export function AboutOverviewPage() {
 export function MissionPage() {
   return (
     <div>
-      <PageBanner
+      <HeroBannerWithImage
         breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Our Mission' }]}
         title="Our Mission & Vision"
         subtitle="Building trusted, technology-led operational partnerships across India."
+        imageKey="missionHeroImageUrl"
+        icon={Target}
       />
       <section className="bg-white">
         <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -233,10 +302,12 @@ export function MissionPage() {
 export function ValuesPage() {
   return (
     <div>
-      <PageBanner
+      <HeroBannerWithImage
         breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Our Values' }]}
         title="Our Core Values"
         subtitle="The principles that guide every field visit, call, audit, and delivery."
+        imageKey="valuesHeroImageUrl"
+        icon={Award}
       />
       <section className="bg-white">
         <Reveal className="kroda-container py-12">
@@ -295,10 +366,12 @@ export function ValuesPage() {
 export function WhyChooseUsPage() {
   return (
     <div>
-      <PageBanner
+      <HeroBannerWithImage
         breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Why Choose Us' }]}
         title="Why Choose Us"
         subtitle="Our strengths across people, process, technology, and national reach."
+        imageKey="whyChooseUsHeroImageUrl"
+        icon={Sliders}
       />
       <section className="bg-white">
         <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -356,10 +429,12 @@ export function WhyChooseUsPage() {
 export function ApproachPage() {
   return (
     <div>
-      <PageBanner
+      <HeroBannerWithImage
         breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Our Approach' }]}
         title="Our Approach"
         subtitle="A structured four-stage working process from consultation to continuous optimization."
+        imageKey="approachHeroImageUrl"
+        icon={Compass}
       />
       <section className="bg-white">
         <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -432,10 +507,12 @@ export function LeadershipPage() {
 
   return (
     <div>
-      <PageBanner
+      <HeroBannerWithImage
         breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Leadership' }]}
         title="Leadership Team"
         subtitle="Experienced leadership driving Kroda Infotech’s operations, finance, people, and technology."
+        imageKey="leadershipHeroImageUrl"
+        icon={Users}
       />
       <section className="bg-white">
         <div className="kroda-container py-12 flex flex-col gap-6">
@@ -456,9 +533,8 @@ export function LeadershipPage() {
                 <div key={person.id || person.name} className="border border-[#cbd5e1] p-4 sm:p-6 flex flex-col gap-3 kroda-card-lift">
                   <div className="grid grid-cols-2 gap-3 sm:gap-4 items-center">
                     <div
-                      className={`w-full h-28 sm:h-36 border border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
-                        photoUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
-                      }`}
+                      className={`w-full h-28 sm:h-36 border border-[#cbd5e1] flex items-center justify-center overflow-hidden ${photoUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
+                        }`}
                     >
                       {photoUrl ? (
                         <img
@@ -501,10 +577,12 @@ export function LeadershipPage() {
 export function NetworkPage() {
   return (
     <div>
-      <PageBanner
+      <HeroBannerWithImage
         breadcrumbs={[{ label: 'About Us', to: '/about' }, { label: 'Pan-India Network' }]}
         title="Pan-India Network"
         subtitle="29 states of operation, 13 warehousing states, 8,000+ pin codes, and 300+ contact centre seats."
+        imageKey="networkHeroImageUrl"
+        icon={Map}
       />
       <section className="bg-[#0b2545] text-white">
         <div className="kroda-container py-12 grid grid-cols-1 md:grid-cols-3 gap-4">

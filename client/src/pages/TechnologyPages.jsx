@@ -40,6 +40,7 @@ const ANTI_FRAUD_FEATURES = [
 
 export function TechnologyPage() {
   const { settings, isAdmin } = useSite();
+  const techHeroImage = settings.images.technologyHeroImageUrl;
   const techImage = settings.images.technologyImageUrl;
   const hiddenTechs = new Set(settings.customContent?.hiddenBuiltins?.technologies || []);
   const visibleBuiltinTechs = BUILTIN_TECHNOLOGIES.filter((t) => !hiddenTechs.has(t.id));
@@ -52,11 +53,77 @@ export function TechnologyPage() {
 
   return (
     <div>
-      <PageBanner
-        breadcrumbs={[{ label: 'Technology' }]}
-        title="Technology & Platforms"
-        subtitle="In-house Android verification apps, client visibility portals, and customizable CRM systems."
-      />
+      {/* Hero Section with Technology Background Image */}
+      <section className="bg-[var(--kroda-navy)] text-white relative overflow-hidden">
+        {techHeroImage && (
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{
+              backgroundImage: `linear-gradient(rgba(11,37,69,0.78), rgba(11,37,69,0.88)), url(${techHeroImage})`,
+            }}
+          />
+        )}
+        <div className="kroda-container relative z-10 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 flex flex-col items-start gap-4 animate-slide-up">
+            <nav aria-label="Breadcrumb" className="text-[12px] sm:text-[14px] text-slate-300 flex items-center gap-2">
+              <Link to="/" className="hover:text-[#f7941d]">
+                Home
+              </Link>
+              <span>/</span>
+              <span className="text-white">Technology &amp; Platforms</span>
+            </nav>
+            <h1 className="font-heading text-[30px] sm:text-[48px] font-medium leading-tight">
+              Technology &amp; Platforms
+            </h1>
+            <p className="text-[15px] sm:text-[17px] text-slate-200 max-w-2xl leading-relaxed">
+              In-house Android verification apps, real-time client visibility portals, and
+              customizable CRM systems engineered for transparent, anti-fraud field and contact
+              centre execution.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                to="/technology/verification-platform"
+                className="bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-medium text-[14px] px-5 py-3 rounded-[4px]"
+              >
+                Explore Verification Workflow →
+              </Link>
+              <Link
+                to="/request-a-quote"
+                className="border border-white/40 hover:border-white hover:bg-white/10 text-white text-[14px] font-medium px-5 py-3 rounded-[4px]"
+              >
+                Request Platform Demo
+              </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin/manage?tab=images&section=brand"
+                  className="inline-flex items-center gap-1.5 bg-white text-[#0b2545] text-[13px] font-medium px-3.5 py-2.5 rounded-[4px]"
+                >
+                  <Pencil className="w-3.5 h-3.5" /> Edit Hero Image
+                </Link>
+              )}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="bg-[#0d1c30]/70 border border-white/20 h-56 sm:h-72 relative overflow-hidden flex items-center justify-center">
+              {techHeroImage ? (
+                <img
+                  src={techHeroImage}
+                  alt="Technology & Platforms"
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="flex flex-col items-center gap-2 text-slate-300 px-4 text-center">
+                  <Smartphone className="w-10 h-10 text-[#f7941d]" />
+                  <span className="text-[13px]">
+                    Upload a Technology Hero Image in Admin &rarr; Images &amp; Hero Slides
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
       <section className="bg-white">
         <Reveal className="kroda-container pt-12 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-64 relative overflow-hidden flex items-end p-3">
@@ -69,7 +136,7 @@ export function TechnologyPage() {
               </span>
               {isAdmin && (
                 <Link
-                  to="/admin?tab=images"
+                  to="/admin/manage?tab=images&section=brand"
                   className="inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-1 rounded-[4px]"
                 >
                   <Pencil className="w-3 h-3" /> Edit Image
@@ -89,46 +156,93 @@ export function TechnologyPage() {
           </div>
         </Reveal>
         <Reveal direction="right" className="kroda-container pb-12 pt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {visibleBuiltinTechs.map((tech) => (
-            <div key={tech.id} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
-              <div className="flex items-center gap-3">
-                <CardIcon
-                  icon={techIcons[tech.id] || Globe}
-                  imageUrl={settings.images.technologyImages?.[tech.id]}
-                  alt={tech.title}
-                />
-                <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">
-                  {tech.title}
-                </h2>
-              </div>
-              <p className="text-[15px] text-[#222] leading-relaxed">{tech.description}</p>
-              <Link
-                to={tech.linkTo}
-                className="text-[#1b75bc] font-medium text-[15px] hover:underline mt-auto"
-              >
-                {tech.linkLabel} →
-              </Link>
-            </div>
-          ))}
-          {customTechs.map((tech) => (
-            <div key={tech.id || tech.title} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
-              <div className="flex items-center gap-3">
-                <CardIcon icon={Globe} imageUrl={tech.imageUrl} alt={tech.title} />
-                <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">
-                  {tech.title}
-                </h2>
-              </div>
-              <p className="text-[15px] text-[#222] leading-relaxed">{tech.description}</p>
-              {tech.linkTo && (
-                <Link
-                  to={tech.linkTo}
-                  className="text-[#1b75bc] font-medium text-[15px] hover:underline mt-auto"
+          {visibleBuiltinTechs.map((tech) => {
+            const IconComp = techIcons[tech.id] || Globe;
+            const imgUrl = settings.images.technologyImages?.[tech.id];
+            return (
+              <div key={tech.id} className="border border-[#cbd5e1] flex flex-col overflow-hidden kroda-card-lift bg-white">
+                <div
+                  className={`w-full h-48 sm:h-56 border-b border-[#cbd5e1] relative flex items-center justify-center overflow-hidden ${
+                    imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
+                  }`}
                 >
-                  {tech.linkLabel || 'Learn more'} →
-                </Link>
-              )}
-            </div>
-          ))}
+                  {imgUrl ? (
+                    <img
+                      src={imgUrl}
+                      alt={tech.title}
+                      className="max-w-full max-h-full w-auto h-auto object-contain"
+                    />
+                  ) : (
+                    <IconComp className="w-12 h-12 text-[#0b2545]/40" />
+                  )}
+                  {isAdmin && (
+                    <Link
+                      to="/admin/manage?tab=cards&section=technology"
+                      className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-0.5 rounded-[4px]"
+                    >
+                      <Pencil className="w-3 h-3" /> Edit
+                    </Link>
+                  )}
+                </div>
+                <div className="p-5 sm:p-6 flex flex-col gap-3 flex-1">
+                  <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">
+                    {tech.title}
+                  </h2>
+                  <p className="text-[15px] text-[#222] leading-relaxed">{tech.description}</p>
+                  <Link
+                    to={tech.linkTo}
+                    className="text-[#1b75bc] font-medium text-[15px] hover:underline mt-auto"
+                  >
+                    {tech.linkLabel} →
+                  </Link>
+                </div>
+              </div>
+            );
+          })}
+          {customTechs.map((tech) => {
+            const imgUrl = tech.imageUrl;
+            return (
+              <div key={tech.id || tech.title} className="border border-[#cbd5e1] flex flex-col overflow-hidden kroda-card-lift bg-white">
+                <div
+                  className={`w-full h-48 sm:h-56 border-b border-[#cbd5e1] relative flex items-center justify-center overflow-hidden ${
+                    imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
+                  }`}
+                >
+                  {imgUrl ? (
+                    <img
+                      src={imgUrl}
+                      alt={tech.title}
+                      className="max-w-full max-h-full w-auto h-auto object-contain"
+                    />
+                  ) : (
+                    <Globe className="w-12 h-12 text-[#0b2545]/40" />
+                  )}
+                  {isAdmin && (
+                    <Link
+                      to="/admin/manage?tab=cards&section=technology"
+                      className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 bg-[#f7941d] text-[#0b2545] text-[11px] font-medium px-2 py-0.5 rounded-[4px]"
+                    >
+                      <Pencil className="w-3 h-3" /> Edit
+                    </Link>
+                  )}
+                </div>
+                <div className="p-5 sm:p-6 flex flex-col gap-3 flex-1">
+                  <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">
+                    {tech.title}
+                  </h2>
+                  <p className="text-[15px] text-[#222] leading-relaxed">{tech.description}</p>
+                  {tech.linkTo && (
+                    <Link
+                      to={tech.linkTo}
+                      className="text-[#1b75bc] font-medium text-[15px] hover:underline mt-auto"
+                    >
+                      {tech.linkLabel || 'Learn more'} →
+                    </Link>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </Reveal>
         {isAdmin && (
           <div className="kroda-container pb-10">

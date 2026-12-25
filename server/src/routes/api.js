@@ -119,9 +119,20 @@ const DEFAULT_SETTINGS = {
     logoUrl: '/kroda-logo.png',
     heroBannerUrl: '',
     heroBannerUrls: [],
+    aboutHeroImageUrl: '',
     aboutImageUrl: '',
+    missionHeroImageUrl: '',
+    valuesHeroImageUrl: '',
+    whyChooseUsHeroImageUrl: '',
+    approachHeroImageUrl: '',
+    leadershipHeroImageUrl: '',
+    networkHeroImageUrl: '',
+    servicesHeroImageUrl: '',
+    industriesHeroImageUrl: '',
     lifeAtKrodaImageUrl: '',
+    technologyHeroImageUrl: '',
     technologyImageUrl: '',
+    divisionHeroImages: {},
     divisionImages: {},
     industryImages: {},
     clientImages: {},
@@ -176,6 +187,10 @@ function requireAdmin(req, res, next) {
 function normalizeSettings(doc) {
   if (!doc) return structuredClone(DEFAULT_SETTINGS);
   const plain = typeof doc.toObject === 'function' ? doc.toObject() : doc;
+  const divisionHeroImages =
+    plain.images?.divisionHeroImages instanceof Map
+      ? Object.fromEntries(plain.images.divisionHeroImages)
+      : plain.images?.divisionHeroImages || {};
   const divisionImages =
     plain.images?.divisionImages instanceof Map
       ? Object.fromEntries(plain.images.divisionImages)
@@ -209,6 +224,10 @@ function normalizeSettings(doc) {
     images: {
       ...DEFAULT_SETTINGS.images,
       ...(plain.images || {}),
+      divisionHeroImages: {
+        ...DEFAULT_SETTINGS.images.divisionHeroImages,
+        ...divisionHeroImages,
+      },
       divisionImages: {
         ...DEFAULT_SETTINGS.images.divisionImages,
         ...divisionImages,
@@ -340,6 +359,10 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
         };
       }
       if (images) {
+        const currentDivHeroImages =
+          doc.images?.divisionHeroImages instanceof Map
+            ? Object.fromEntries(doc.images.divisionHeroImages)
+            : doc.images?.divisionHeroImages || {};
         const currentDivImages =
           doc.images?.divisionImages instanceof Map
             ? Object.fromEntries(doc.images.divisionImages)
@@ -363,6 +386,10 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
         doc.images = {
           ...doc.images.toObject(),
           ...images,
+          divisionHeroImages: {
+            ...currentDivHeroImages,
+            ...(images.divisionHeroImages || {}),
+          },
           divisionImages: {
             ...currentDivImages,
             ...(images.divisionImages || {}),
@@ -456,6 +483,10 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
       memoryStore.siteSettings.images = {
         ...memoryStore.siteSettings.images,
         ...images,
+        divisionHeroImages: {
+          ...memoryStore.siteSettings.images.divisionHeroImages,
+          ...(images.divisionHeroImages || {}),
+        },
         divisionImages: {
           ...memoryStore.siteSettings.images.divisionImages,
           ...(images.divisionImages || {}),

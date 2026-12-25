@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Pencil, CheckCircle2, ShieldCheck, Layers, ArrowRight } from 'lucide-react';
-import PageBanner from '../components/PageBanner';
+import HeroBannerWithImage from '../components/HeroBannerWithImage';
 import Reveal from '../components/Reveal';
 import AnimatedCounter from '../components/AnimatedCounter';
 import { INDUSTRIES, SERVICE_DIVISIONS } from '../data/krodaData';
@@ -16,10 +16,12 @@ export default function IndustriesPage() {
 
   return (
     <div>
-      <PageBanner
+      <HeroBannerWithImage
         breadcrumbs={[{ label: 'Industries We Serve' }]}
         title="Industries We Serve"
         subtitle="Domain-aligned outsourcing, verification, and logistics for core enterprise sectors."
+        imageKey="industriesHeroImageUrl"
+        icon={Layers}
       />
       <section className="bg-[#f2f5f9] border-b border-[#cbd5e1]">
         <div className="kroda-container py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">

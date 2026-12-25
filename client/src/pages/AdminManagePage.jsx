@@ -53,7 +53,9 @@ export default function AdminManagePage() {
   )
     ? sectionParam
     : 'industries';
-  const activeImageSection = ['hero', 'brand', 'divisions'].includes(sectionParam)
+  const activeImageSection = ['hero', 'brand', 'about', 'divisions', 'industries-tech'].includes(
+    sectionParam
+  )
     ? sectionParam
     : 'hero';
 
@@ -88,6 +90,8 @@ export default function AdminManagePage() {
   const [saveMessage, setSaveMessage] = useState({ type: '', text: '' });
   const [saving, setSaving] = useState(false);
   const [uploadingKey, setUploadingKey] = useState('');
+  const [activeBrandGroup, setActiveBrandGroup] = useState('home-brand');
+  const [openDivisionSlug, setOpenDivisionSlug] = useState('');
 
   const [customContent, setCustomContent] = useState({
     hiddenBuiltins: { industries: [], technologies: [], clients: [], leadership: [] },
@@ -161,9 +165,20 @@ export default function AdminManagePage() {
       heroBannerUrls: Array.isArray(settings.images.heroBannerUrls)
         ? settings.images.heroBannerUrls
         : [],
+      aboutHeroImageUrl: settings.images.aboutHeroImageUrl || '',
       aboutImageUrl: settings.images.aboutImageUrl || '',
+      missionHeroImageUrl: settings.images.missionHeroImageUrl || '',
+      valuesHeroImageUrl: settings.images.valuesHeroImageUrl || '',
+      whyChooseUsHeroImageUrl: settings.images.whyChooseUsHeroImageUrl || '',
+      approachHeroImageUrl: settings.images.approachHeroImageUrl || '',
+      leadershipHeroImageUrl: settings.images.leadershipHeroImageUrl || '',
+      networkHeroImageUrl: settings.images.networkHeroImageUrl || '',
+      servicesHeroImageUrl: settings.images.servicesHeroImageUrl || '',
+      industriesHeroImageUrl: settings.images.industriesHeroImageUrl || '',
       lifeAtKrodaImageUrl: settings.images.lifeAtKrodaImageUrl || '',
+      technologyHeroImageUrl: settings.images.technologyHeroImageUrl || '',
       technologyImageUrl: settings.images.technologyImageUrl || '',
+      divisionHeroImages: settings.images.divisionHeroImages || {},
       divisionImages: settings.images.divisionImages || {},
       industryImages: settings.images.industryImages || {},
       clientImages: settings.images.clientImages || {},
@@ -312,12 +327,17 @@ export default function AdminManagePage() {
 
   async function handleFileUpload(file, fieldKey, group = 'root') {
     if (!file) return;
-    setUploadingKey(fieldKey);
+    setUploadingKey(group === 'divisionHero' ? `div-hero-${fieldKey}` : fieldKey);
     setSaveMessage({ type: '', text: '' });
     try {
       const url = await uploadImageFile(file);
       let nextImages = { ...imageForm };
-      if (group === 'division') {
+      if (group === 'divisionHero') {
+        nextImages = {
+          ...imageForm,
+          divisionHeroImages: { ...(imageForm.divisionHeroImages || {}), [fieldKey]: url },
+        };
+      } else if (group === 'division') {
         nextImages = {
           ...imageForm,
           divisionImages: { ...imageForm.divisionImages, [fieldKey]: url },
@@ -403,7 +423,12 @@ export default function AdminManagePage() {
     setSaveMessage({ type: '', text: '' });
     try {
       let nextImages = { ...imageForm };
-      if (group === 'division') {
+      if (group === 'divisionHero') {
+        nextImages = {
+          ...imageForm,
+          divisionHeroImages: { ...(imageForm.divisionHeroImages || {}), [fieldKey]: '' },
+        };
+      } else if (group === 'division') {
         nextImages = {
           ...imageForm,
           divisionImages: { ...imageForm.divisionImages, [fieldKey]: '' },
@@ -1323,8 +1348,10 @@ export default function AdminManagePage() {
                 <div className="flex flex-wrap gap-2">
                   {[
                     { id: 'hero', label: `Hero Banner Slides (${(imageForm.heroBannerUrls || []).length})` },
-                    { id: 'brand', label: 'Brand & Core Pages' },
-                    { id: 'divisions', label: 'Service Divisions ' },
+                    { id: 'brand', label: 'Home & Brand' },
+                    { id: 'about', label: 'About Us' },
+                    { id: 'divisions', label: 'Services' },
+                    { id: 'industries-tech', label: 'Industries & Technology' },
                   ].map((sec) => {
                     const selected = activeImageSection === sec.id;
                     return (
@@ -1437,18 +1464,16 @@ export default function AdminManagePage() {
                 </form>
               )}
 
-              {/* Core Brand & Page Slots */}
+              {/* Home & Brand Slots */}
               {activeImageSection === 'brand' && (
                 <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
                   <h2 className="font-heading text-[19px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
-                    Brand &amp; Core Page Images — Upload &amp; Remove
+                    Home &amp; Brand Images — Upload &amp; Remove
                   </h2>
                   <div className="divide-y divide-[#cbd5e1]">
                     {[
                       { key: 'logoUrl', label: 'Website Logo (Header & Footer)' },
-                      { key: 'aboutImageUrl', label: 'About Us — Company Overview Photo' },
                       { key: 'lifeAtKrodaImageUrl', label: 'Home — Life at Kroda Team Photo' },
-                      { key: 'technologyImageUrl', label: 'Technology & Verification Platform Photo' },
                     ].map((slot) => (
                       <div
                         key={slot.key}
@@ -1496,57 +1521,258 @@ export default function AdminManagePage() {
                 </div>
               )}
 
-              {/* Service Divisions 13.1 - 13.8 */}
+              {/* About Us Section (All About pages rendered directly) */}
+              {activeImageSection === 'about' && (
+                <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
+                  <h2 className="font-heading text-[19px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
+                    About Us Pages — Hero &amp; Section Images
+                  </h2>
+                  <div className="divide-y divide-[#cbd5e1]">
+                    {[
+                      { key: 'aboutHeroImageUrl', label: 'About Us — Hero Banner Image' },
+                      { key: 'aboutImageUrl', label: 'About Us — Company Overview Photo' },
+                      { key: 'missionHeroImageUrl', label: 'Our Mission & Vision — Hero Banner Image' },
+                      { key: 'valuesHeroImageUrl', label: 'Our Values — Hero Banner Image' },
+                      { key: 'whyChooseUsHeroImageUrl', label: 'Why Choose Us — Hero Banner Image' },
+                      { key: 'approachHeroImageUrl', label: 'Our Approach — Hero Banner Image' },
+                      { key: 'leadershipHeroImageUrl', label: 'Leadership Team — Hero Banner Image' },
+                      { key: 'networkHeroImageUrl', label: 'Pan-India Network — Hero Banner Image' },
+                    ].map((slot) => (
+                      <div
+                        key={slot.key}
+                        className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          {imageForm[slot.key] && (
+                            <img
+                              src={imageForm[slot.key]}
+                              alt={slot.label}
+                              className="w-10 h-10 object-cover border border-[#cbd5e1] shrink-0 bg-white"
+                            />
+                          )}
+                          <div className="min-w-0">
+                            <p className="font-medium text-[14px] text-[#0b2545]">{slot.label}</p>
+                            <p className="text-[12px] text-[#64748b] truncate max-w-xs">
+                              {imageForm[slot.key] || 'No image uploaded'}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2.5 py-1 rounded-[4px] cursor-pointer">
+                            <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
+                            <span>{uploadingKey === slot.key ? 'Uploading...' : 'Image'}</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => handleFileUpload(e.target.files?.[0], slot.key, 'root')}
+                            />
+                          </label>
+                          {imageForm[slot.key] && (
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveSlotImage(slot.key, 'root')}
+                              className="text-[12px] border border-red-300 text-red-700 px-2.5 py-1 rounded-[4px] cursor-pointer"
+                            >
+                              Remove Image
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Industries & Technology Section (All slots rendered directly) */}
+              {activeImageSection === 'industries-tech' && (
+                <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
+                  <h2 className="font-heading text-[19px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
+                    Industries &amp; Technology — Hero &amp; Section Images
+                  </h2>
+                  <div className="divide-y divide-[#cbd5e1]">
+                    {[
+                      { key: 'industriesHeroImageUrl', label: 'Industries We Serve — Hero Banner Image' },
+                      { key: 'technologyHeroImageUrl', label: 'Technology & Platforms — Hero Banner Image' },
+                      { key: 'technologyImageUrl', label: 'Technology — Built In-House Section Photo' },
+                    ].map((slot) => (
+                      <div
+                        key={slot.key}
+                        className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          {imageForm[slot.key] && (
+                            <img
+                              src={imageForm[slot.key]}
+                              alt={slot.label}
+                              className="w-10 h-10 object-cover border border-[#cbd5e1] shrink-0 bg-white"
+                            />
+                          )}
+                          <div className="min-w-0">
+                            <p className="font-medium text-[14px] text-[#0b2545]">{slot.label}</p>
+                            <p className="text-[12px] text-[#64748b] truncate max-w-xs">
+                              {imageForm[slot.key] || 'No image uploaded'}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2.5 py-1 rounded-[4px] cursor-pointer">
+                            <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
+                            <span>{uploadingKey === slot.key ? 'Uploading...' : 'Image'}</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) => handleFileUpload(e.target.files?.[0], slot.key, 'root')}
+                            />
+                          </label>
+                          {imageForm[slot.key] && (
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveSlotImage(slot.key, 'root')}
+                              className="text-[12px] border border-red-300 text-red-700 px-2.5 py-1 rounded-[4px] cursor-pointer"
+                            >
+                              Remove Image
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Service Divisions 13.1 - 13.8 + Our Services Overview Hero */}
               {activeImageSection === 'divisions' && (
                 <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4 animate-page-enter">
                   <h2 className="font-heading text-[19px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
-                    Service Division Showcase Images — Upload &amp; Remove
+                    Services Section — Our Services Hero &amp; Divisions
                   </h2>
                   <div className="divide-y divide-[#cbd5e1]">
+                    <div className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        {imageForm.servicesHeroImageUrl && (
+                          <img
+                            src={imageForm.servicesHeroImageUrl}
+                            alt="Our Services Hero"
+                            className="w-10 h-10 object-cover border border-[#cbd5e1] shrink-0"
+                          />
+                        )}
+                        <div className="min-w-0">
+                          <p className="font-medium text-[14px] text-[#0b2545]">
+                            Our Services (All Services Overview Hero)
+                          </p>
+                          <p className="text-[12px] text-[#64748b] truncate max-w-xs">
+                            {imageForm.servicesHeroImageUrl || 'No hero image uploaded'}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
+                        <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2.5 py-1 rounded-[4px] cursor-pointer">
+                          <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
+                          <span>
+                            {uploadingKey === 'servicesHeroImageUrl' ? 'Uploading...' : 'Hero Image'}
+                          </span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            className="hidden"
+                            onChange={(e) =>
+                              handleFileUpload(e.target.files?.[0], 'servicesHeroImageUrl', 'root')
+                            }
+                          />
+                        </label>
+                        {imageForm.servicesHeroImageUrl && (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveSlotImage('servicesHeroImageUrl', 'root')}
+                            className="text-[12px] border border-red-300 text-red-700 px-2.5 py-1 rounded-[4px] cursor-pointer"
+                          >
+                            Remove Hero
+                          </button>
+                        )}
+                      </div>
+                    </div>
                     {SERVICE_DIVISIONS.map((div) => {
                       const currentUrl = imageForm.divisionImages?.[div.slug] || '';
+                      const currentHeroUrl = imageForm.divisionHeroImages?.[div.slug] || '';
                       return (
-                        <div
-                          key={div.slug}
-                          className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-                        >
-                          <div className="flex items-center gap-3 min-w-0">
-                            {currentUrl && (
-                              <img
-                                src={currentUrl}
-                                alt={div.title}
-                                className="w-10 h-10 object-cover border border-[#cbd5e1] shrink-0"
-                              />
-                            )}
-                            <div className="min-w-0">
-                              <p className="font-medium text-[14px] text-[#0b2545]">
-                                {div.code} – {div.title}
-                              </p>
+                        <div key={div.slug} className="py-3 flex flex-col gap-2.5">
+                          <p className="font-medium text-[14px] text-[#0b2545]">
+                            {div.code} – {div.title}
+                          </p>
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#f2f5f9] border border-[#cbd5e1] p-2.5">
+                            <div className="flex items-center gap-3 min-w-0">
+                              {currentHeroUrl && (
+                                <img
+                                  src={currentHeroUrl}
+                                  alt={`${div.title} Hero`}
+                                  className="w-9 h-9 object-cover border border-[#cbd5e1] shrink-0"
+                                />
+                              )}
                               <p className="text-[12px] text-[#64748b] truncate max-w-xs">
-                                {currentUrl || 'No image uploaded'}
+                                Hero Banner: {currentHeroUrl || 'No hero image'}
                               </p>
                             </div>
+                            <div className="flex flex-wrap items-center gap-2 shrink-0">
+                              <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-white px-2.5 py-1 rounded-[4px] cursor-pointer">
+                                <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
+                                <span>
+                                  {uploadingKey === `div-hero-${div.slug}` ? 'Uploading...' : 'Hero Image'}
+                                </span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  className="hidden"
+                                  onChange={(e) => handleFileUpload(e.target.files?.[0], div.slug, 'divisionHero')}
+                                />
+                              </label>
+                              {currentHeroUrl && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveSlotImage(div.slug, 'divisionHero')}
+                                  className="text-[12px] border border-red-300 text-red-700 bg-white px-2.5 py-1 rounded-[4px] cursor-pointer"
+                                >
+                                  Remove Hero
+                                </button>
+                              )}
+                            </div>
                           </div>
-                          <div className="flex flex-wrap items-center gap-2 shrink-0">
-                            <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2.5 py-1 rounded-[4px] cursor-pointer">
-                              <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
-                              <span>{uploadingKey === div.slug ? 'Uploading...' : 'Image'}</span>
-                              <input
-                                type="file"
-                                accept="image/*"
-                                className="hidden"
-                                onChange={(e) => handleFileUpload(e.target.files?.[0], div.slug, 'division')}
-                              />
-                            </label>
-                            {currentUrl && (
-                              <button
-                                type="button"
-                                onClick={() => handleRemoveSlotImage(div.slug, 'division')}
-                                className="text-[12px] border border-red-300 text-red-700 px-2.5 py-1 rounded-[4px] cursor-pointer"
-                              >
-                                Remove Image
-                              </button>
-                            )}
+
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#f2f5f9] border border-[#cbd5e1] p-2.5">
+                            <div className="flex items-center gap-3 min-w-0">
+                              {currentUrl && (
+                                <img
+                                  src={currentUrl}
+                                  alt={div.title}
+                                  className="w-9 h-9 object-cover border border-[#cbd5e1] shrink-0"
+                                />
+                              )}
+                              <p className="text-[12px] text-[#64748b] truncate max-w-xs">
+                                Overview Card: {currentUrl || 'No showcase image'}
+                              </p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2 shrink-0">
+                              <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-white px-2.5 py-1 rounded-[4px] cursor-pointer">
+                                <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
+                                <span>{uploadingKey === div.slug ? 'Uploading...' : 'Showcase Image'}</span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  className="hidden"
+                                  onChange={(e) => handleFileUpload(e.target.files?.[0], div.slug, 'division')}
+                                />
+                              </label>
+                              {currentUrl && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleRemoveSlotImage(div.slug, 'division')}
+                                  className="text-[12px] border border-red-300 text-red-700 bg-white px-2.5 py-1 rounded-[4px] cursor-pointer"
+                                >
+                                  Remove Showcase
+                                </button>
+                              )}
+                            </div>
                           </div>
                         </div>
                       );
@@ -1685,174 +1911,174 @@ export default function AdminManagePage() {
                       const servicesList = getIndustryServicesList(ind);
                       const svcDraft = newIndustryServices[ind.id] || { title: '', imageUrl: '' };
                       return (
-                      <div key={ind.id} className="py-4 flex flex-col gap-3">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div className="flex items-center gap-3">
-                            {ind.img && (
-                              <img
-                                src={ind.img}
-                                alt={ind.title}
-                                className="w-10 h-10 object-cover border border-[#cbd5e1] shrink-0"
-                              />
-                            )}
-                            <div>
-                              <p className="font-medium text-[14px] text-[#0b2545]">{ind.title}</p>
-                              <p className="text-[12px] text-[#64748b]">{ind.summary}</p>
+                        <div key={ind.id} className="py-4 flex flex-col gap-3">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="flex items-center gap-3">
+                              {ind.img && (
+                                <img
+                                  src={ind.img}
+                                  alt={ind.title}
+                                  className="w-10 h-10 object-cover border border-[#cbd5e1] shrink-0"
+                                />
+                              )}
+                              <div>
+                                <p className="font-medium text-[14px] text-[#0b2545]">{ind.title}</p>
+                                <p className="text-[12px] text-[#64748b]">{ind.summary}</p>
+                              </div>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2 shrink-0">
+                              <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2.5 py-1 rounded-[4px] cursor-pointer">
+                                <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
+                                <span>
+                                  {uploadingKey === `card-industries-${ind.id}` ? 'Uploading...' : 'Image'}
+                                </span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  className="hidden"
+                                  onChange={(e) =>
+                                    handleCardImageChange('industries', ind.id, ind.isBuiltin, e.target.files?.[0])
+                                  }
+                                />
+                              </label>
+                              {ind.img && (
+                                <button
+                                  type="button"
+                                  onClick={() => handleCardImageChange('industries', ind.id, ind.isBuiltin, '')}
+                                  className="text-[12px] border border-red-300 text-red-700 px-2.5 py-1 rounded-[4px] cursor-pointer"
+                                >
+                                  Remove Image
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteIndustry(ind.id, ind.isBuiltin)}
+                                className="text-[12px] text-red-600 hover:underline inline-flex items-center gap-1 px-2 py-1 cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" /> Delete Card
+                              </button>
                             </div>
                           </div>
-                          <div className="flex flex-wrap items-center gap-2 shrink-0">
-                            <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2.5 py-1 rounded-[4px] cursor-pointer">
-                              <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
-                              <span>
-                                {uploadingKey === `card-industries-${ind.id}` ? 'Uploading...' : 'Image'}
-                              </span>
-                              <input
-                                type="file"
-                                accept="image/*"
-                                className="hidden"
-                                onChange={(e) =>
-                                  handleCardImageChange('industries', ind.id, ind.isBuiltin, e.target.files?.[0])
-                                }
-                              />
-                            </label>
-                            {ind.img && (
-                              <button
-                                type="button"
-                                onClick={() => handleCardImageChange('industries', ind.id, ind.isBuiltin, '')}
-                                className="text-[12px] border border-red-300 text-red-700 px-2.5 py-1 rounded-[4px] cursor-pointer"
-                              >
-                                Remove Image
-                              </button>
-                            )}
-                            <button
-                              type="button"
-                              onClick={() => handleDeleteIndustry(ind.id, ind.isBuiltin)}
-                              className="text-[12px] text-red-600 hover:underline inline-flex items-center gap-1 px-2 py-1 cursor-pointer"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" /> Delete Card
-                            </button>
-                          </div>
-                        </div>
 
-                        {/* Services inside this Industry */}
-                        <div className="bg-[#f2f5f9] border border-[#cbd5e1] p-3 flex flex-col gap-2.5">
-                          <p className="text-[12px] font-medium text-[#0b2545]">
-                            Services inside {ind.title} ({servicesList.length})
-                          </p>
-                          <div className="flex flex-col gap-2">
-                            {servicesList.map((svc) => {
-                              const svcKey = svc.id || svc.title;
-                              return (
-                                <div
-                                  key={svcKey}
-                                  className="bg-white border border-[#cbd5e1] px-3 py-2 flex flex-wrap items-center justify-between gap-2"
-                                >
-                                  <div className="flex items-center gap-2.5 min-w-0">
-                                    {svc.imageUrl && (
-                                      <img
-                                        src={svc.imageUrl}
-                                        alt={svc.title}
-                                        className="w-7 h-7 object-contain border border-[#cbd5e1] bg-white shrink-0"
-                                      />
-                                    )}
-                                    <span className="text-[13px] text-[#0b2545] font-medium truncate">
-                                      {svc.title}
-                                    </span>
-                                  </div>
-                                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                                    <label className="inline-flex items-center gap-1 text-[11px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2 py-1 rounded-[4px] cursor-pointer">
-                                      <Upload className="w-3 h-3 text-[#1b75bc]" />
-                                      <span>
-                                        {uploadingKey === `ind-svc-${ind.id}-${svcKey}`
-                                          ? 'Uploading...'
-                                          : 'Image'}
+                          {/* Services inside this Industry */}
+                          <div className="bg-[#f2f5f9] border border-[#cbd5e1] p-3 flex flex-col gap-2.5">
+                            <p className="text-[12px] font-medium text-[#0b2545]">
+                              Services inside {ind.title} ({servicesList.length})
+                            </p>
+                            <div className="flex flex-col gap-2">
+                              {servicesList.map((svc) => {
+                                const svcKey = svc.id || svc.title;
+                                return (
+                                  <div
+                                    key={svcKey}
+                                    className="bg-white border border-[#cbd5e1] px-3 py-2 flex flex-wrap items-center justify-between gap-2"
+                                  >
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                      {svc.imageUrl && (
+                                        <img
+                                          src={svc.imageUrl}
+                                          alt={svc.title}
+                                          className="w-7 h-7 object-contain border border-[#cbd5e1] bg-white shrink-0"
+                                        />
+                                      )}
+                                      <span className="text-[13px] text-[#0b2545] font-medium truncate">
+                                        {svc.title}
                                       </span>
-                                      <input
-                                        type="file"
-                                        accept="image/*"
-                                        className="hidden"
-                                        onChange={(e) =>
-                                          handleIndustryServiceImageChange(ind, svcKey, e.target.files?.[0])
-                                        }
-                                      />
-                                    </label>
-                                    {svc.imageUrl && (
+                                    </div>
+                                    <div className="flex flex-wrap items-center gap-2 shrink-0">
+                                      <label className="inline-flex items-center gap-1 text-[11px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2 py-1 rounded-[4px] cursor-pointer">
+                                        <Upload className="w-3 h-3 text-[#1b75bc]" />
+                                        <span>
+                                          {uploadingKey === `ind-svc-${ind.id}-${svcKey}`
+                                            ? 'Uploading...'
+                                            : 'Image'}
+                                        </span>
+                                        <input
+                                          type="file"
+                                          accept="image/*"
+                                          className="hidden"
+                                          onChange={(e) =>
+                                            handleIndustryServiceImageChange(ind, svcKey, e.target.files?.[0])
+                                          }
+                                        />
+                                      </label>
+                                      {svc.imageUrl && (
+                                        <button
+                                          type="button"
+                                          onClick={() => handleIndustryServiceImageChange(ind, svcKey, '')}
+                                          className="text-[11px] border border-red-300 text-red-700 px-2 py-1 rounded-[4px] cursor-pointer"
+                                        >
+                                          Remove Image
+                                        </button>
+                                      )}
                                       <button
                                         type="button"
-                                        onClick={() => handleIndustryServiceImageChange(ind, svcKey, '')}
-                                        className="text-[11px] border border-red-300 text-red-700 px-2 py-1 rounded-[4px] cursor-pointer"
+                                        onClick={() => handleRemoveIndustryService(ind, svcKey)}
+                                        className="text-[11px] text-red-600 hover:underline inline-flex items-center gap-1 px-1.5 py-1 cursor-pointer"
                                       >
-                                        Remove Image
+                                        <Trash2 className="w-3 h-3" /> Remove
                                       </button>
-                                    )}
-                                    <button
-                                      type="button"
-                                      onClick={() => handleRemoveIndustryService(ind, svcKey)}
-                                      className="text-[11px] text-red-600 hover:underline inline-flex items-center gap-1 px-1.5 py-1 cursor-pointer"
-                                    >
-                                      <Trash2 className="w-3 h-3" /> Remove
-                                    </button>
+                                    </div>
                                   </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                          <div className="flex flex-wrap items-center gap-2 pt-1">
-                            <input
-                              type="text"
-                              value={svcDraft.title}
-                              onChange={(e) =>
-                                setNewIndustryServices((prev) => ({
-                                  ...prev,
-                                  [ind.id]: { ...svcDraft, title: e.target.value },
-                                }))
-                              }
-                              placeholder={`Add service to ${ind.title}...`}
-                              className="flex-1 min-w-[160px] bg-white border border-[#cbd5e1] rounded-[4px] px-3 py-1.5 text-[13px]"
-                            />
-                            <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-white px-2.5 py-1.5 rounded-[4px] cursor-pointer">
-                              <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
-                              <span>
-                                {uploadingKey === `new-ind-svc-${ind.id}`
-                                  ? 'Uploading...'
-                                  : svcDraft.imageUrl
-                                    ? 'Image Ready'
-                                    : 'Upload Image'}
-                              </span>
+                                );
+                              })}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2 pt-1">
                               <input
-                                type="file"
-                                accept="image/*"
-                                className="hidden"
+                                type="text"
+                                value={svcDraft.title}
                                 onChange={(e) =>
-                                  handleNewIndustryServiceImageUpload(ind.id, e.target.files?.[0])
-                                }
-                              />
-                            </label>
-                            {svcDraft.imageUrl && (
-                              <button
-                                type="button"
-                                onClick={() =>
                                   setNewIndustryServices((prev) => ({
                                     ...prev,
-                                    [ind.id]: { ...svcDraft, imageUrl: '' },
+                                    [ind.id]: { ...svcDraft, title: e.target.value },
                                   }))
                                 }
-                                className="text-[12px] border border-red-300 text-red-700 bg-white px-2 py-1.5 rounded-[4px] cursor-pointer"
+                                placeholder={`Add service to ${ind.title}...`}
+                                className="flex-1 min-w-[160px] bg-white border border-[#cbd5e1] rounded-[4px] px-3 py-1.5 text-[13px]"
+                              />
+                              <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-white px-2.5 py-1.5 rounded-[4px] cursor-pointer">
+                                <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
+                                <span>
+                                  {uploadingKey === `new-ind-svc-${ind.id}`
+                                    ? 'Uploading...'
+                                    : svcDraft.imageUrl
+                                      ? 'Image Ready'
+                                      : 'Upload Image'}
+                                </span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  className="hidden"
+                                  onChange={(e) =>
+                                    handleNewIndustryServiceImageUpload(ind.id, e.target.files?.[0])
+                                  }
+                                />
+                              </label>
+                              {svcDraft.imageUrl && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setNewIndustryServices((prev) => ({
+                                      ...prev,
+                                      [ind.id]: { ...svcDraft, imageUrl: '' },
+                                    }))
+                                  }
+                                  className="text-[12px] border border-red-300 text-red-700 bg-white px-2 py-1.5 rounded-[4px] cursor-pointer"
+                                >
+                                  Clear
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                disabled={saving || !svcDraft.title.trim()}
+                                onClick={() => handleAddIndustryService(ind)}
+                                className="inline-flex items-center gap-1 bg-[var(--kroda-blue)] disabled:opacity-50 text-white px-3 py-1.5 rounded-[4px] text-[12px] cursor-pointer"
                               >
-                                Clear
+                                <Plus className="w-3.5 h-3.5" /> Add Service
                               </button>
-                            )}
-                            <button
-                              type="button"
-                              disabled={saving || !svcDraft.title.trim()}
-                              onClick={() => handleAddIndustryService(ind)}
-                              className="inline-flex items-center gap-1 bg-[var(--kroda-blue)] disabled:opacity-50 text-white px-3 py-1.5 rounded-[4px] text-[12px] cursor-pointer"
-                            >
-                              <Plus className="w-3.5 h-3.5" /> Add Service
-                            </button>
+                            </div>
                           </div>
                         </div>
-                      </div>
                       );
                     })}
                   </div>

@@ -9,7 +9,7 @@ import {
   Settings,
   TrendingUp,
 } from 'lucide-react';
-import PageBanner from '../components/PageBanner';
+import HeroBannerWithImage from '../components/HeroBannerWithImage';
 import Reveal from '../components/Reveal';
 import CardIcon from '../components/CardIcon';
 import { SERVICE_DIVISIONS, APPROACH_STEPS } from '../data/krodaData';
@@ -20,10 +20,12 @@ export function AllServicesPage() {
 
   return (
     <div>
-      <PageBanner
+      <HeroBannerWithImage
         breadcrumbs={[{ label: 'Our Services' }]}
         title="Our Services"
         subtitle="Eight specialized outsourcing, verification, logistics, HR, data, IT, and financial divisions."
+        imageKey="servicesHeroImageUrl"
+        icon={Layers}
       />
       <section className="bg-white">
         <div className="kroda-container py-12 flex flex-col gap-8">
@@ -140,13 +142,16 @@ export function ServiceDivisionPage() {
 
   return (
     <div>
-      <PageBanner
+      <HeroBannerWithImage
         breadcrumbs={[
           { label: 'Our Services', to: '/our-services' },
           { label: division.title },
         ]}
         title={division.title}
         subtitle={`${division.code} — ${division.summary}`}
+        imageUrl={settings.images.divisionHeroImages?.[division.slug]}
+        editTo="/admin/manage?tab=images&section=divisions"
+        icon={Layers}
       />
 
       {/* Overview */}
@@ -258,6 +263,7 @@ export function ServiceDivisionPage() {
 
 export function SubServiceDetailPage() {
   const { divisionSlug, subServiceSlug } = useParams();
+  const { settings } = useSite();
   const division = SERVICE_DIVISIONS.find((d) => d.slug === divisionSlug);
   const subService = division?.subServices.find((s) => s.slug === subServiceSlug);
 
@@ -274,7 +280,7 @@ export function SubServiceDetailPage() {
 
   return (
     <div>
-      <PageBanner
+      <HeroBannerWithImage
         breadcrumbs={[
           { label: 'Our Services', to: '/our-services' },
           { label: division.title, to: `/services/${division.slug}` },
@@ -282,6 +288,9 @@ export function SubServiceDetailPage() {
         ]}
         title={subService.title}
         subtitle={subService.summary}
+        imageUrl={settings.images.divisionHeroImages?.[division.slug]}
+        editTo="/admin/manage?tab=images&section=divisions"
+        icon={Layers}
       />
 
       <section className="bg-white">
