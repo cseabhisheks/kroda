@@ -123,7 +123,10 @@ export default function AdminShell({ title, subtitle, breadcrumbLabel, children 
       />
 
       {/* Top Admin Navigation Bar between Dashboard & Manage */}
-      <div className="bg-[#f2f5f9] border-b border-[#cbd5e1]">
+      <div
+        className="sticky z-40 bg-[#f2f5f9] border-b border-[#cbd5e1] shadow-sm"
+        style={{ top: 'var(--kroda-header-h, 0px)' }}
+      >
         <div className="kroda-container py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <Link

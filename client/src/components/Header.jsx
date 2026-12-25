@@ -40,6 +40,22 @@ export default function Header() {
     };
   }, []);
 
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const updateHeight = () => {
+      document.documentElement.style.setProperty('--kroda-header-h', `${el.offsetHeight}px`);
+    };
+    updateHeight();
+    const ro = new ResizeObserver(updateHeight);
+    ro.observe(el);
+    window.addEventListener('resize', updateHeight);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', updateHeight);
+    };
+  }, [isAdmin]);
+
   const isActive = (prefix) =>
     prefix === '/' ? location.pathname === '/' : location.pathname.startsWith(prefix);
 
