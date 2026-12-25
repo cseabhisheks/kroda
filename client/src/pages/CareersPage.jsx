@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Briefcase } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import Reveal from '../components/Reveal';
 import CardIcon from '../components/CardIcon';
 import { COMPANY_INFO } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
@@ -88,7 +89,7 @@ export default function CareersPage() {
 
       {/* Job Openings */}
       <section className="bg-white">
-        <div className="kroda-container py-12">
+        <Reveal className="kroda-container py-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
             <div>
               <h2 className="font-heading text-[28px] font-medium text-[#0b2545]">Job Openings</h2>
@@ -141,12 +142,12 @@ export default function CareersPage() {
               ))}
             </div>
           )}
-        </div>
+        </Reveal>
       </section>
 
       {/* Employee Benefits & Hiring Process */}
       <section className="bg-white border-t border-[#cbd5e1]">
-        <div className="kroda-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <Reveal direction="right" className="kroda-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-6 flex flex-col gap-4">
             <h2 className="font-heading text-[24px] font-medium text-[#0b2545]">
               Why Build Your Career at Kroda
@@ -210,12 +211,12 @@ export default function CareersPage() {
               ))}
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Apply Now Form */}
       <section id="apply-now-form" className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <div className="kroda-container py-12 max-w-4xl">
+        <Reveal className="kroda-container py-12 max-w-4xl">
           <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-2">Apply Now</h2>
           <p className="text-[15px] text-[#222] mb-6">
             {selectedRole
@@ -333,7 +334,7 @@ export default function CareersPage() {
               </button>
             </div>
           </form>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

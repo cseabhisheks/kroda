@@ -499,6 +499,7 @@ export default function HomePage() {
           </div>
           <div
             ref={clientMarqueeRef}
+            data-no-slide
             onMouseEnter={() => {
               marqueePausedRef.current = true;
             }}

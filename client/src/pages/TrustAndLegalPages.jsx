@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import PageBanner from '../components/PageBanner';
+import Reveal from '../components/Reveal';
 import { COMPANY_INFO } from '../data/krodaData';
 import { apiUrl } from '../config/api';
 
@@ -49,7 +50,7 @@ export function ReportFraudPage() {
         subtitle="If someone visited your residence or business claiming to represent Kroda Infotech, verify or report concerns here."
       />
       <section className="bg-white">
-        <div className="kroda-container py-12 max-w-3xl">
+        <Reveal className="kroda-container py-12 max-w-3xl">
           <form onSubmit={handleSubmit} className="border border-[#cbd5e1] p-6 sm:p-8 flex flex-col gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -111,7 +112,7 @@ export function ReportFraudPage() {
               Submit Fraud Report
             </button>
           </form>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
@@ -154,7 +155,7 @@ export function GrievancesPage() {
         subtitle={`Escalate operational, privacy, or service concerns to ${COMPANY_INFO.grievanceEmail}.`}
       />
       <section className="bg-white">
-        <div className="kroda-container py-12 max-w-3xl">
+        <Reveal direction="right" className="kroda-container py-12 max-w-3xl">
           <form onSubmit={handleSubmit} className="border border-[#cbd5e1] p-6 sm:p-8 flex flex-col gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -220,7 +221,7 @@ export function GrievancesPage() {
               Register Grievance
             </button>
           </form>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
@@ -231,14 +232,14 @@ export function LegalPage({ title, summary, points }) {
     <div>
       <PageBanner breadcrumbs={[{ label: title }]} title={title} subtitle={summary} />
       <section className="bg-white">
-        <div className="kroda-container py-12 max-w-4xl flex flex-col gap-4">
+        <Reveal className="kroda-container py-12 max-w-4xl flex flex-col gap-4">
           {points.map((pt) => (
             <div key={pt.heading} className="border-b border-[#cbd5e1] pb-4">
               <h2 className="font-heading text-[20px] font-medium text-[#0b2545] mb-1">{pt.heading}</h2>
               <p className="text-[15px] text-[#222] leading-relaxed">{pt.body}</p>
             </div>
           ))}
-        </div>
+        </Reveal>
       </section>
     </div>
   );

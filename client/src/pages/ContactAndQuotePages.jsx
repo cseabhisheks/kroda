@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Building2, Pencil } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import Reveal from '../components/Reveal';
 import { SERVICE_DIVISIONS } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
 import { apiUrl } from '../config/api';
@@ -61,7 +62,7 @@ export function ContactUsPage() {
       />
 
       <section className="bg-white">
-        <div className="kroda-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <Reveal className="kroda-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Contact Form Left */}
           <div className="lg:col-span-7">
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545] mb-4">
@@ -221,7 +222,7 @@ export function ContactUsPage() {
               />
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
@@ -298,7 +299,7 @@ export function RequestQuotePage() {
         subtitle="Business Enquiry Form — Share your operational scope, target geography, and volume."
       />
       <section className="bg-white">
-        <div className="kroda-container py-12 max-w-4xl">
+        <Reveal direction="right" className="kroda-container py-12 max-w-4xl">
           <form onSubmit={handleSubmit} className="border border-[#cbd5e1] p-6 sm:p-8 flex flex-col gap-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -441,7 +442,7 @@ export function RequestQuotePage() {
               </button>
             </div>
           </form>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

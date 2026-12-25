@@ -12,6 +12,7 @@ import {
   Headphones,
 } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
+import Reveal from '../components/Reveal';
 import CardIcon from '../components/CardIcon';
 import { useSite } from '../context/SiteContext';
 import { BUILTIN_TECHNOLOGIES } from '../data/krodaData';
@@ -57,7 +58,7 @@ export function TechnologyPage() {
         subtitle="In-house Android verification apps, client visibility portals, and customizable CRM systems."
       />
       <section className="bg-white">
-        <div className="kroda-container pt-12 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <Reveal className="kroda-container pt-12 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-64 relative overflow-hidden flex items-end p-3">
             {techImage && (
               <img src={techImage} alt="Kroda Verification App & Technology" className="absolute inset-0 w-full h-full object-cover" />
@@ -86,8 +87,8 @@ export function TechnologyPage() {
               GPS, timestamp, and anti-spoofing controls.
             </p>
           </div>
-        </div>
-        <div className="kroda-container pb-12 pt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
+        </Reveal>
+        <Reveal direction="right" className="kroda-container pb-12 pt-4 grid grid-cols-1 md:grid-cols-3 gap-6">
           {visibleBuiltinTechs.map((tech) => (
             <div key={tech.id} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
               <div className="flex items-center gap-3">
@@ -128,7 +129,7 @@ export function TechnologyPage() {
               )}
             </div>
           ))}
-        </div>
+        </Reveal>
         {isAdmin && (
           <div className="kroda-container pb-10">
             <Link
@@ -142,7 +143,7 @@ export function TechnologyPage() {
       </section>
 
       <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
-        <div className="kroda-container py-12 flex flex-col gap-8">
+        <Reveal className="kroda-container py-12 flex flex-col gap-8">
           <div className="max-w-3xl">
             <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
               Enterprise Security, API Integrations &amp; Data Governance
@@ -176,7 +177,7 @@ export function TechnologyPage() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
@@ -194,7 +195,7 @@ export function VerificationPlatformPage() {
         subtitle="End-to-end digital audit trail from client portal entry to final QC-approved report."
       />
       <section className="bg-white">
-        <div className="kroda-container py-12">
+        <Reveal className="kroda-container py-12">
           <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-6">
             10-Step Verification Workflow
           </h2>
@@ -208,11 +209,11 @@ export function VerificationPlatformPage() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       <section className="bg-[#f2f5f9]">
-        <div className="kroda-container py-12">
+        <Reveal direction="right" className="kroda-container py-12">
           <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-6">
             Built-in Anti-Fraud Controls
           </h2>
@@ -239,7 +240,7 @@ export function VerificationPlatformPage() {
               </Link>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </div>
   );

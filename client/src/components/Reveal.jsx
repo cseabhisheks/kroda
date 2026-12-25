@@ -1,8 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function Reveal({ children, className = '', delay = 0 }) {
+export default function Reveal({ children, className = '', delay = 0, direction = 'left' }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
+
+  const dirClass =
+    direction === 'right'
+      ? 'kroda-reveal-right'
+      : direction === 'up'
+        ? 'kroda-reveal-up'
+        : 'kroda-reveal-left';
 
   useEffect(() => {
     const el = ref.current;
@@ -35,7 +42,7 @@ export default function Reveal({ children, className = '', delay = 0 }) {
     <div
       ref={ref}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={`kroda-reveal ${visible ? 'is-visible' : ''} ${className}`}
+      className={`${dirClass} ${visible ? 'is-visible' : ''} ${className}`}
     >
       {children}
     </div>

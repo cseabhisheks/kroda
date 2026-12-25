@@ -18,6 +18,7 @@
     font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     color: var(--kroda-ink);
     background-color: #ffffff;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-heading {
@@ -95,27 +96,112 @@
   box-shadow: 0 10px 24px -10px rgba(11, 37, 69, 0.16);
 }
 
-/* Scroll reveal states */
-.kroda-reveal {
+/* Scroll reveal states (horizontal slide-in with subtle opacity + stagger) */
+@keyframes krodaSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes krodaSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.kroda-reveal,
+.kroda-reveal-left {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translate3d(-26px, 0, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.kroda-reveal-right {
+  opacity: 0;
+  transform: translate3d(26px, 0, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.kroda-reveal-up {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
   transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
-.kroda-reveal.is-visible {
+.kroda-reveal.is-visible,
+.kroda-reveal-left.is-visible,
+.kroda-reveal-right.is-visible,
+.kroda-reveal-up.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Staggered horizontal entrance for headings, paragraphs and images inside revealed sections */
+.kroda-reveal.is-visible h1,
+.kroda-reveal.is-visible h2,
+.kroda-reveal.is-visible h3,
+.kroda-reveal-left.is-visible h1,
+.kroda-reveal-left.is-visible h2,
+.kroda-reveal-left.is-visible h3,
+.kroda-reveal-right.is-visible h1,
+.kroda-reveal-right.is-visible h2,
+.kroda-reveal-right.is-visible h3 {
+  animation: krodaSlideFromLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kroda-reveal.is-visible p,
+.kroda-reveal-left.is-visible p,
+.kroda-reveal-right.is-visible p {
+  animation: krodaSlideFromLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.kroda-reveal.is-visible img:not([data-no-slide] img),
+.kroda-reveal-left.is-visible img:not([data-no-slide] img),
+.kroda-reveal-right.is-visible img:not([data-no-slide] img) {
+  animation: krodaSlideFromRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-slide-up,
   .animate-fade-in,
-  .animate-page-enter {
+  .animate-page-enter,
+  .kroda-reveal.is-visible h1,
+  .kroda-reveal.is-visible h2,
+  .kroda-reveal.is-visible h3,
+  .kroda-reveal.is-visible p,
+  .kroda-reveal.is-visible img,
+  .kroda-reveal-left.is-visible h1,
+  .kroda-reveal-left.is-visible h2,
+  .kroda-reveal-left.is-visible h3,
+  .kroda-reveal-left.is-visible p,
+  .kroda-reveal-left.is-visible img,
+  .kroda-reveal-right.is-visible h1,
+  .kroda-reveal-right.is-visible h2,
+  .kroda-reveal-right.is-visible h3,
+  .kroda-reveal-right.is-visible p,
+  .kroda-reveal-right.is-visible img {
     animation: none !important;
   }
-  .kroda-reveal {
+  .kroda-reveal,
+  .kroda-reveal-left,
+  .kroda-reveal-right,
+  .kroda-reveal-up {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
