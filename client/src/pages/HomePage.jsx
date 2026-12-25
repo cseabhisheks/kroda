@@ -59,7 +59,7 @@ export default function HomePage() {
   const heroSlidesImages = [
     ...(Array.isArray(settings.images.heroBannerUrls) ? settings.images.heroBannerUrls : []),
     ...(settings.images.heroBannerUrl &&
-    !(settings.images.heroBannerUrls || []).includes(settings.images.heroBannerUrl)
+      !(settings.images.heroBannerUrls || []).includes(settings.images.heroBannerUrl)
       ? [settings.images.heroBannerUrl]
       : []),
   ].filter(Boolean);
@@ -128,7 +128,7 @@ export default function HomePage() {
       {/* Intro Video Section (from public folder, header overlays on top until scroll) */}
       <section className="relative w-full h-screen min-h-[500px] sm:min-h-[540px] overflow-hidden bg-[var(--abhi-navy)] flex items-center">
         <video
-          src="/WhatsApp%20Video%202026-12-25%20at%203.07.53%20PM.mp4"
+          src="/hv.mp4"
           autoPlay
           muted
           loop
@@ -177,9 +177,8 @@ export default function HomePage() {
           return (
             <div
               key={`${imgUrl}-${idx}`}
-              className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
-                isCurrent ? 'opacity-100' : 'opacity-0'
-              }`}
+              className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${isCurrent ? 'opacity-100' : 'opacity-0'
+                }`}
               style={{
                 backgroundImage: `linear-gradient(rgba(11,37,69,0.72), rgba(11,37,69,0.82)), url(${imgUrl})`,
               }}
@@ -224,9 +223,8 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setHeroIndex(idx)}
                 aria-label={`Hero slide ${idx + 1}`}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  idx === heroIndex ? 'w-8 bg-[var(--abhi-orange)]' : 'w-2.5 bg-white/40 hover:bg-white/70'
-                }`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${idx === heroIndex ? 'w-8 bg-[var(--abhi-orange)]' : 'w-2.5 bg-white/40 hover:bg-white/70'
+                  }`}
               />
             ))}
           </div>
@@ -290,11 +288,10 @@ export default function HomePage() {
                     key={div.slug}
                     type="button"
                     onClick={() => setSelectedSlug(div.slug)}
-                    className={`text-left font-heading text-[16px] py-2 px-3 border-l-2 transition-colors cursor-pointer ${
-                      active
+                    className={`text-left font-heading text-[16px] py-2 px-3 border-l-2 transition-colors cursor-pointer ${active
                         ? 'border-[#f7941d] text-[#1b75bc] font-medium bg-[#f2f5f9]'
                         : 'border-transparent text-[#0b2545] hover:text-[#1b75bc]'
-                    }`}
+                      }`}
                   >
                     {div.title}
                   </button>
@@ -524,9 +521,8 @@ export default function HomePage() {
                     className="w-[165px] sm:w-[210px] shrink-0 bg-white border border-[#cbd5e1] flex flex-col overflow-hidden abhi-card-lift"
                   >
                     <div
-                      className={`w-full h-20 sm:h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
-                        imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
-                      }`}
+                      className={`w-full h-20 sm:h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
+                        }`}
                     >
                       {imgUrl ? (
                         <img
