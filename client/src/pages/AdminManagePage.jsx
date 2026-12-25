@@ -303,13 +303,61 @@ export default function AdminManagePage() {
     }
   }
 
-  async function handleSaveImages(e) {
-    e.preventDefault();
+  async function handleFileUpload(file, fieldKey, group = 'root') {
+    if (!file) return;
+    setUploadingKey(fieldKey);
+    setSaveMessage({ type: '', text: '' });
+    try {
+      const url = await uploadImageFile(file);
+      let nextImages = { ...imageForm };
+      if (group === 'division') {
+        nextImages = {
+          ...imageForm,
+          divisionImages: { ...imageForm.divisionImages, [fieldKey]: url },
+        };
+      } else {
+        nextImages = { ...imageForm, [fieldKey]: url };
+      }
+      await updateSiteSettings({ images: nextImages });
+      setImageForm(nextImages);
+      setSaveMessage({ type: 'success', text: 'Image updated.' });
+    } catch (err) {
+      setSaveMessage({ type: 'error', text: err.message });
+    } finally {
+      setUploadingKey('');
+    }
+  }
+
+  async function handleHeroFileUpload(file) {
+    if (!file) return;
+    setUploadingKey('heroBannerUrls');
+    setSaveMessage({ type: '', text: '' });
+    try {
+      const url = await uploadImageFile(file);
+      setNewHeroUrl(url);
+      setSaveMessage({ type: 'success', text: 'Image uploaded. Click "Add Slide" to publish.' });
+    } catch (err) {
+      setSaveMessage({ type: 'error', text: err.message });
+    } finally {
+      setUploadingKey('');
+    }
+  }
+
+  async function handleAddHeroUrl(e) {
+    if (e) e.preventDefault();
+    const trimmed = newHeroUrl.trim();
+    if (!trimmed) return;
     setSaving(true);
     setSaveMessage({ type: '', text: '' });
     try {
-      const res = await updateSiteSettings({ images: imageForm });
-      setSaveMessage({ type: 'success', text: res.message || 'Images saved.' });
+      const nextImages = {
+        ...imageForm,
+        heroBannerUrls: [...(imageForm.heroBannerUrls || []), trimmed],
+      };
+      await updateSiteSettings({ images: nextImages });
+      setImageForm(nextImages);
+      setNewHeroUrl('');
+      setSaveMessage({ type: 'success', text: 'Hero slide added.' });
     } catch (err) {
       setSaveMessage({ type: 'error', text: err.message });
     } finally {
@@ -317,125 +365,51 @@ export default function AdminManagePage() {
     }
   }
 
-  async function handleFileUpload(file, fieldKey, group = 'root') {
-    if (!file) return;
-    setUploadingKey(fieldKey);
+  async function handleRemoveHeroSlide(indexToRemove) {
     setSaveMessage({ type: '', text: '' });
     try {
-      const url = await uploadImageFile(file);
+      const nextImages = {
+        ...imageForm,
+        heroBannerUrls: (imageForm.heroBannerUrls || []).filter((_, i) => i !== indexToRemove),
+      };
+      await updateSiteSettings({ images: nextImages });
+      setImageForm(nextImages);
+      setSaveMessage({ type: 'success', text: 'Hero slide removed.' });
+    } catch (err) {
+      setSaveMessage({ type: 'error', text: err.message });
+    }
+  }
+
+  async function handleClearAllHeroSlides() {
+    setSaveMessage({ type: '', text: '' });
+    try {
+      const nextImages = { ...imageForm, heroBannerUrls: [] };
+      await updateSiteSettings({ images: nextImages });
+      setImageForm(nextImages);
+      setSaveMessage({ type: 'success', text: 'All hero slides removed.' });
+    } catch (err) {
+      setSaveMessage({ type: 'error', text: err.message });
+    }
+  }
+
+  async function handleRemoveSlotImage(fieldKey, group = 'root') {
+    setSaveMessage({ type: '', text: '' });
+    try {
+      let nextImages = { ...imageForm };
       if (group === 'division') {
-        setImageForm((prev) => ({
-          ...prev,
-          divisionImages: { ...prev.divisionImages, [fieldKey]: url },
-        }));
-      } else if (group === 'industry') {
-        setImageForm((prev) => ({
-          ...prev,
-          industryImages: { ...prev.industryImages, [fieldKey]: url },
-        }));
-      } else if (group === 'client') {
-        setImageForm((prev) => ({
-          ...prev,
-          clientImages: { ...prev.clientImages, [fieldKey]: url },
-        }));
-      } else if (group === 'leadership') {
-        setImageForm((prev) => ({
-          ...prev,
-          leadershipImages: { ...prev.leadershipImages, [fieldKey]: url },
-        }));
+        nextImages = {
+          ...imageForm,
+          divisionImages: { ...imageForm.divisionImages, [fieldKey]: '' },
+        };
       } else {
-        setImageForm((prev) => ({ ...prev, [fieldKey]: url }));
+        nextImages = { ...imageForm, [fieldKey]: '' };
       }
-      setSaveMessage({
-        type: 'success',
-        text: 'Image uploaded. Click "Save All Images" to publish it across the website.',
-      });
+      await updateSiteSettings({ images: nextImages });
+      setImageForm(nextImages);
+      setSaveMessage({ type: 'success', text: 'Image removed.' });
     } catch (err) {
       setSaveMessage({ type: 'error', text: err.message });
-    } finally {
-      setUploadingKey('');
     }
-  }
-
-  async function handleMultiHeroUpload(fileList) {
-    const files = Array.from(fileList || []);
-    if (files.length === 0) return;
-    setUploadingKey('heroBannerUrls');
-    setSaveMessage({ type: '', text: '' });
-    try {
-      const uploadedUrls = [];
-      for (const file of files) {
-        const url = await uploadImageFile(file);
-        uploadedUrls.push(url);
-      }
-      setImageForm((prev) => ({
-        ...prev,
-        heroBannerUrls: [...(prev.heroBannerUrls || []), ...uploadedUrls],
-      }));
-      setSaveMessage({
-        type: 'success',
-        text: `${uploadedUrls.length} hero slide(s) uploaded. Click "Save All Images" to publish.`,
-      });
-    } catch (err) {
-      setSaveMessage({ type: 'error', text: err.message });
-    } finally {
-      setUploadingKey('');
-    }
-  }
-
-  function handleAddHeroUrl() {
-    const trimmed = newHeroUrl.trim();
-    if (!trimmed) return;
-    setImageForm((prev) => ({
-      ...prev,
-      heroBannerUrls: [...(prev.heroBannerUrls || []), trimmed],
-    }));
-    setNewHeroUrl('');
-  }
-
-  function handleRemoveHeroSlide(indexToRemove) {
-    setImageForm((prev) => ({
-      ...prev,
-      heroBannerUrls: (prev.heroBannerUrls || []).filter((_, i) => i !== indexToRemove),
-    }));
-  }
-
-  function handleClearAllHeroSlides() {
-    setImageForm((prev) => ({ ...prev, heroBannerUrls: [] }));
-    setSaveMessage({
-      type: 'success',
-      text: 'All hero slides cleared. Click "Save All Images" to publish.',
-    });
-  }
-
-  function handleRemoveSlotImage(fieldKey, group = 'root') {
-    if (group === 'division') {
-      setImageForm((prev) => ({
-        ...prev,
-        divisionImages: { ...prev.divisionImages, [fieldKey]: '' },
-      }));
-    } else if (group === 'industry') {
-      setImageForm((prev) => ({
-        ...prev,
-        industryImages: { ...prev.industryImages, [fieldKey]: '' },
-      }));
-    } else if (group === 'client') {
-      setImageForm((prev) => ({
-        ...prev,
-        clientImages: { ...prev.clientImages, [fieldKey]: '' },
-      }));
-    } else if (group === 'leadership') {
-      setImageForm((prev) => ({
-        ...prev,
-        leadershipImages: { ...prev.leadershipImages, [fieldKey]: '' },
-      }));
-    } else {
-      setImageForm((prev) => ({ ...prev, [fieldKey]: '' }));
-    }
-    setSaveMessage({
-      type: 'success',
-      text: 'Image removed from preview. Click "Save All Images" to publish.',
-    });
   }
 
   async function saveCustomSection(nextCustomContent, successMsg) {
@@ -1240,25 +1214,7 @@ export default function AdminManagePage() {
 
           {/* TAB 2: Images & Hero Slides */}
           {activeTab === 'images' && (
-            <form onSubmit={handleSaveImages} className="flex flex-col gap-6">
-              <div className="bg-white border border-[#cbd5e1] p-5 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <h2 className="font-heading text-[22px] font-medium text-[#0b2545]">
-                    Media &amp; Image Manager
-                  </h2>
-                  <p className="text-[14px] text-[#64748b]">
-                    Upload images directly (stored in MongoDB) or paste URLs, then click Save All Images.
-                  </p>
-                </div>
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="inline-flex items-center gap-2 bg-[var(--kroda-blue)] hover:opacity-95 disabled:opacity-60 text-white px-5 py-2.5 rounded-[4px] text-[14px] font-medium cursor-pointer"
-                >
-                  <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save All Images'}
-                </button>
-              </div>
-
+            <div className="flex flex-col gap-6">
               {/* Sub-page Switcher for Images & Hero Slides */}
               <div className="bg-[#f2f5f9] border border-[#cbd5e1] p-4 flex flex-col gap-3">
                 <p className="font-heading text-[14px] font-medium text-[#0b2545]">
@@ -1268,7 +1224,7 @@ export default function AdminManagePage() {
                   {[
                     { id: 'hero', label: `Hero Banner Slides (${(imageForm.heroBannerUrls || []).length})` },
                     { id: 'brand', label: 'Brand & Core Pages' },
-                    { id: 'divisions', label: 'Service Divisions (13.1–13.8)' },
+                    { id: 'divisions', label: 'Service Divisions ' },
                   ].map((sec) => {
                     const selected = activeImageSection === sec.id;
                     return (
@@ -1293,62 +1249,61 @@ export default function AdminManagePage() {
 
               {/* Multi-Image Hero Slider Card */}
               {activeImageSection === 'hero' && (
-                <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#cbd5e1] pb-4">
-                    <div>
-                      <p className="font-heading text-[18px] font-medium text-[#0b2545]">
-                        Home Hero Banner Slides ({(imageForm.heroBannerUrls || []).length})
-                      </p>
-                      <p className="text-[13px] text-[#64748b]">
-                        Upload multiple pictures to automatically slide in the Home Hero section.
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <label className="inline-flex items-center gap-2 text-[13px] font-medium bg-[var(--kroda-navy)] hover:opacity-95 text-white px-4 py-2.5 rounded-[4px] cursor-pointer">
-                        <Upload className="w-4 h-4 text-[var(--kroda-orange)]" />
-                        <span>
-                          {uploadingKey === 'heroBannerUrls' ? 'Uploading...' : 'Upload Hero Pictures'}
-                        </span>
-                        <input
-                          type="file"
-                          accept="image/*"
-                          multiple
-                          className="hidden"
-                          onChange={(e) => handleMultiHeroUpload(e.target.files)}
-                        />
-                      </label>
-                      {(imageForm.heroBannerUrls || []).length > 0 && (
-                        <button
-                          type="button"
-                          onClick={handleClearAllHeroSlides}
-                          className="inline-flex items-center gap-1.5 text-[13px] font-medium border border-red-300 bg-red-50 hover:bg-red-100 text-red-700 px-3.5 py-2.5 rounded-[4px] cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" /> Clear All Slides
-                        </button>
-                      )}
-                    </div>
+                <form onSubmit={handleAddHeroUrl} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cbd5e1] pb-3">
+                    <h2 className="font-heading text-[19px] font-medium text-[#0b2545]">
+                      Home Hero Banner Slides — Add &amp; Remove ({(imageForm.heroBannerUrls || []).length})
+                    </h2>
+                    {(imageForm.heroBannerUrls || []).length > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleClearAllHeroSlides}
+                        className="text-[12px] text-red-600 hover:underline cursor-pointer"
+                      >
+                        Clear all slides
+                      </button>
+                    )}
                   </div>
 
-                  {/* <div className="flex flex-col sm:flex-row gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <input
                       type="text"
                       value={newHeroUrl}
                       onChange={(e) => setNewHeroUrl(e.target.value)}
-                      placeholder="Or paste an image URL (https://... or /api/media/...)"
-                      className="flex-1 border border-[#cbd5e1] rounded-[4px] bg-white px-3.5 py-2.5 text-[14px]"
+                      placeholder="Image URL or upload"
+                      className="flex-1 min-w-[180px] border border-[#cbd5e1] rounded-[4px] px-3.5 py-2 text-[14px]"
                     />
+                    <label className="inline-flex items-center gap-1.5 text-[13px] font-medium bg-[#f2f5f9] border border-[#cbd5e1] hover:border-[#1b75bc] px-3 py-2 rounded-[4px] cursor-pointer">
+                      <Upload className="w-4 h-4 text-[#1b75bc]" />
+                      <span>{uploadingKey === 'heroBannerUrls' ? 'Uploading...' : 'Upload Image'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => handleHeroFileUpload(e.target.files?.[0])}
+                      />
+                    </label>
+                    {newHeroUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setNewHeroUrl('')}
+                        className="inline-flex items-center gap-1 text-[13px] border border-red-300 text-red-700 px-3 py-2 rounded-[4px] cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" /> Remove Image
+                      </button>
+                    )}
                     <button
-                      type="button"
-                      onClick={handleAddHeroUrl}
-                      className="inline-flex items-center justify-center gap-1.5 bg-[#f2f5f9] border border-[#cbd5e1] hover:border-[#1b75bc] text-[#0b2545] font-medium px-4 py-2.5 text-[14px] rounded-[4px] cursor-pointer"
+                      type="submit"
+                      disabled={saving || !newHeroUrl.trim()}
+                      className="inline-flex items-center gap-1.5 bg-[var(--kroda-blue)] disabled:opacity-60 text-white px-4 py-2 rounded-[4px] text-[14px] cursor-pointer"
                     >
                       <Plus className="w-4 h-4" /> Add Slide
                     </button>
-                  </div> */}
+                  </div>
 
                   {(imageForm.heroBannerUrls || []).length === 0 ? (
                     <div className="border border-dashed border-[#cbd5e1] p-4 text-center text-[13px] text-[#64748b]">
-                      No hero slides added yet. Upload one or more pictures above to enable the auto-sliding hero banner.
+                      No hero slides added yet. Upload or paste an image above and click Add Slide.
                     </div>
                   ) : (
                     <div className="divide-y divide-[#cbd5e1] border-t border-[#cbd5e1] pt-2">
@@ -1379,15 +1334,15 @@ export default function AdminManagePage() {
                       ))}
                     </div>
                   )}
-                </div>
+                </form>
               )}
 
               {/* Core Brand & Page Slots */}
               {activeImageSection === 'brand' && (
                 <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
-                  <h3 className="font-heading text-[18px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
-                    Brand &amp; Core Page Images
-                  </h3>
+                  <h2 className="font-heading text-[19px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
+                    Brand &amp; Core Page Images — Upload &amp; Remove
+                  </h2>
                   <div className="divide-y divide-[#cbd5e1]">
                     {[
                       { key: 'logoUrl', label: 'Website Logo (Header & Footer)' },
@@ -1397,38 +1352,27 @@ export default function AdminManagePage() {
                     ].map((slot) => (
                       <div
                         key={slot.key}
-                        className="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3"
+                        className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          {imageForm[slot.key] ? (
+                          {imageForm[slot.key] && (
                             <img
                               src={imageForm[slot.key]}
                               alt={slot.label}
-                              className="w-12 h-10 object-contain bg-white border border-[#cbd5e1] p-0.5 shrink-0"
+                              className="w-10 h-10 object-cover border border-[#cbd5e1] shrink-0 bg-white"
                             />
-                          ) : (
-                            <div className="w-12 h-10 bg-[#f2f5f9] border border-dashed border-[#cbd5e1] flex items-center justify-center text-[10px] text-[#64748b] shrink-0">
-                              None
-                            </div>
                           )}
                           <div className="min-w-0">
                             <p className="font-medium text-[14px] text-[#0b2545]">{slot.label}</p>
                             <p className="text-[12px] text-[#64748b] truncate max-w-xs">
-                              {imageForm[slot.key] || 'No image uploaded yet'}
+                              {imageForm[slot.key] || 'No image uploaded'}
                             </p>
                           </div>
                         </div>
                         <div className="flex flex-wrap items-center gap-2 shrink-0">
-                          {/* <input
-                            type="text"
-                            value={imageForm[slot.key] || ''}
-                            onChange={(e) => setImageForm({ ...imageForm, [slot.key]: e.target.value })}
-                            placeholder="Image URL"
-                            className="w-44 border border-[#cbd5e1] rounded-[4px] bg-white px-2.5 py-1 text-[12px]"
-                          /> */}
                           <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2.5 py-1 rounded-[4px] cursor-pointer">
                             <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
-                            <span>{uploadingKey === slot.key ? 'Uploading...' : 'Upload'}</span>
+                            <span>{uploadingKey === slot.key ? 'Uploading...' : 'Image'}</span>
                             <input
                               type="file"
                               accept="image/*"
@@ -1442,7 +1386,7 @@ export default function AdminManagePage() {
                               onClick={() => handleRemoveSlotImage(slot.key, 'root')}
                               className="text-[12px] border border-red-300 text-red-700 px-2.5 py-1 rounded-[4px] cursor-pointer"
                             >
-                              Remove
+                              Remove Image
                             </button>
                           )}
                         </div>
@@ -1455,54 +1399,38 @@ export default function AdminManagePage() {
               {/* Service Divisions 13.1 - 13.8 */}
               {activeImageSection === 'divisions' && (
                 <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
-                  <h3 className="font-heading text-[18px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
-                    Service Division Showcase Images (13.1 – 13.8)
-                  </h3>
+                  <h2 className="font-heading text-[19px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
+                    Service Division Showcase Images — Upload &amp; Remove
+                  </h2>
                   <div className="divide-y divide-[#cbd5e1]">
                     {SERVICE_DIVISIONS.map((div) => {
                       const currentUrl = imageForm.divisionImages?.[div.slug] || '';
                       return (
                         <div
                           key={div.slug}
-                          className="py-3 flex flex-col md:flex-row md:items-center justify-between gap-3"
+                          className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            {currentUrl ? (
+                            {currentUrl && (
                               <img
                                 src={currentUrl}
                                 alt={div.title}
-                                className="w-12 h-10 object-cover border border-[#cbd5e1] shrink-0"
+                                className="w-10 h-10 object-cover border border-[#cbd5e1] shrink-0"
                               />
-                            ) : (
-                              <div className="w-12 h-10 bg-[#f2f5f9] border border-dashed border-[#cbd5e1] flex items-center justify-center text-[10px] text-[#64748b] shrink-0">
-                                {div.code}
-                              </div>
                             )}
                             <div className="min-w-0">
                               <p className="font-medium text-[14px] text-[#0b2545]">
                                 {div.code} – {div.title}
                               </p>
                               <p className="text-[12px] text-[#64748b] truncate max-w-xs">
-                                {currentUrl || 'No image uploaded yet'}
+                                {currentUrl || 'No image uploaded'}
                               </p>
                             </div>
                           </div>
                           <div className="flex flex-wrap items-center gap-2 shrink-0">
-                            <input
-                              type="text"
-                              value={currentUrl}
-                              onChange={(e) =>
-                                setImageForm((prev) => ({
-                                  ...prev,
-                                  divisionImages: { ...prev.divisionImages, [div.slug]: e.target.value },
-                                }))
-                              }
-                              placeholder="Image URL"
-                              className="w-44 border border-[#cbd5e1] rounded-[4px] bg-white px-2.5 py-1 text-[12px]"
-                            />
                             <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2.5 py-1 rounded-[4px] cursor-pointer">
                               <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
-                              <span>{uploadingKey === div.slug ? 'Uploading...' : 'Upload'}</span>
+                              <span>{uploadingKey === div.slug ? 'Uploading...' : 'Image'}</span>
                               <input
                                 type="file"
                                 accept="image/*"
@@ -1516,7 +1444,7 @@ export default function AdminManagePage() {
                                 onClick={() => handleRemoveSlotImage(div.slug, 'division')}
                                 className="text-[12px] border border-red-300 text-red-700 px-2.5 py-1 rounded-[4px] cursor-pointer"
                               >
-                                Remove
+                                Remove Image
                               </button>
                             )}
                           </div>
@@ -1526,7 +1454,7 @@ export default function AdminManagePage() {
                   </div>
                 </div>
               )}
-            </form>
+            </div>
           )}
 
           {/* TAB 3: Add Cards & Jobs (Industries, Technology, Clients, Leadership, Careers) */}

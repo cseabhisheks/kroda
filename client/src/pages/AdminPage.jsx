@@ -995,7 +995,7 @@ export default function AdminPage() {
               {/* Service Divisions 13.1 - 13.8 */}
               <div className="bg-white border border-[#cbd5e1]  p-6 flex flex-col gap-4">
                 <h3 className="font-heading text-[18px] font-medium text-[#0b2545] border-b border-[#cbd5e1] pb-3">
-                  Service Division Showcase Images (13.1 – 13.8)
+                  Service Division Showcase Images
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {SERVICE_DIVISIONS.map((div) => {
