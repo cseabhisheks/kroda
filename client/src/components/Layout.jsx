@@ -6,14 +6,16 @@ import ThemePopup from './ThemePopup';
 
 export default function Layout({ children }) {
   const { pathname } = useLocation();
+  const isHome = pathname === '/';
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#222222]">
       <Header />
-      <TextSlider />
+      {!isHome && <TextSlider />}
       <main key={pathname} className="flex-1 animate-page-enter">
         {children}
       </main>
+      {isHome && <TextSlider />}
       <Footer />
       <ThemePopup />
     </div>

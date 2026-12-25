@@ -10,10 +10,21 @@ export default function Header() {
   const [openMenu, setOpenMenu] = useState(null); // 'services' | 'about' | null
   const [activeDivisionSlug, setActiveDivisionSlug] = useState(SERVICE_DIVISIONS[0].slug);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
+
+  const isHome = location.pathname === '/';
+  const isOverlayHeader = isHome && !scrolled && !openMenu && !mobileOpen;
 
   const activeDivision =
     SERVICE_DIVISIONS.find((d) => d.slug === activeDivisionSlug) || SERVICE_DIVISIONS[0];
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [location.pathname]);
 
   useEffect(() => {
     setOpenMenu(null);
@@ -60,7 +71,16 @@ export default function Header() {
     prefix === '/' ? location.pathname === '/' : location.pathname.startsWith(prefix);
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 bg-white border-b border-[#cbd5e1]">
+    <header
+      ref={headerRef}
+      className={`${
+        isHome ? 'fixed top-0 left-0 right-0' : 'sticky top-0'
+      } z-50 transition-all duration-300 ${
+        isOverlayHeader
+          ? 'bg-gradient-to-b from-[#0b2545]/85 via-[#0b2545]/50 to-transparent border-0 shadow-none'
+          : 'bg-white border-b border-[#cbd5e1] shadow-sm'
+      }`}
+    >
       {/* Admin Mode Quick Bar */}
       {isAdmin && (
         <div className="bg-[#f7941d] text-[#0b2545] text-[13px] font-medium">
@@ -89,7 +109,13 @@ export default function Header() {
       )}
 
       {/* Utility Bar */}
-      <div className="bg-[var(--kroda-navy)] text-white text-[13px] transition-colors">
+      <div
+        className={`text-[13px] transition-colors ${
+          isOverlayHeader
+            ? 'bg-transparent text-white/90 border-0'
+            : 'bg-[var(--kroda-navy)] text-white'
+        }`}
+      >
         <div className="kroda-container flex items-center justify-end gap-8 py-2.5">
           <Link to="/technology/verification-platform" className="hover:text-[#f7941d] transition-colors">
             Client login
@@ -116,17 +142,21 @@ export default function Header() {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="bg-white">
+      <div className={isOverlayHeader ? 'bg-transparent' : 'bg-white'}>
         <div className="kroda-container flex items-center justify-between gap-6 py-3.5">
           <Link
             to="/"
-            className={`flex items-center shrink-0 ${isDark ? 'bg-white px-2.5 py-1 rounded-[4px]' : ''}`}
+            className={`flex items-center shrink-0 ${
+              isDark || isOverlayHeader ? 'bg-white logo-badge px-2.5 py-1 rounded-[4px]' : ''
+            }`}
             aria-label="Kroda Infotech Home"
           >
             <img
               src={settings.images.logoUrl || '/kroda-logo.png'}
               alt="Kroda Infotech – Grow Together"
-              className={`h-10 sm:h-11 w-auto object-contain ${isDark ? '' : 'mix-blend-multiply'}`}
+              className={`h-10 sm:h-11 w-auto object-contain ${
+                isDark || isOverlayHeader ? '' : 'mix-blend-multiply'
+              }`}
             />
           </Link>
 
@@ -142,7 +172,9 @@ export default function Header() {
                   isActive('/why-choose-us') ||
                   isActive('/our-approach')
                   ? 'text-[#f7941d]'
-                  : 'text-[#0b2545] hover:text-[#1b75bc]'
+                  : isOverlayHeader
+                    ? 'text-white hover:text-[#f7941d]'
+                    : 'text-[#0b2545] hover:text-[#1b75bc]'
                   }`}
               >
                 About Us <ChevronDown className="w-4 h-4" />
@@ -182,7 +214,9 @@ export default function Header() {
               onClick={() => setOpenMenu(openMenu === 'services' ? null : 'services')}
               className={`font-heading text-[15px] font-medium flex items-center gap-1 transition-colors cursor-pointer ${isActive('/services') || isActive('/our-services') || isActive('/businesses')
                 ? 'text-[#f7941d]'
-                : 'text-[#0b2545] hover:text-[#1b75bc]'
+                : isOverlayHeader
+                  ? 'text-white hover:text-[#f7941d]'
+                  : 'text-[#0b2545] hover:text-[#1b75bc]'
                 }`}
             >
               Services <ChevronDown className="w-4 h-4" />
@@ -190,7 +224,11 @@ export default function Header() {
 
             <Link
               to="/industries"
-              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/industries') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/industries')
+                ? 'text-[#f7941d]'
+                : isOverlayHeader
+                  ? 'text-white hover:text-[#f7941d]'
+                  : 'text-[#0b2545] hover:text-[#1b75bc]'
                 }`}
             >
               Industries
@@ -198,7 +236,11 @@ export default function Header() {
 
             <Link
               to="/technology"
-              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/technology') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/technology')
+                ? 'text-[#f7941d]'
+                : isOverlayHeader
+                  ? 'text-white hover:text-[#f7941d]'
+                  : 'text-[#0b2545] hover:text-[#1b75bc]'
                 }`}
             >
               Technology
@@ -206,7 +248,11 @@ export default function Header() {
 
             <Link
               to="/clients"
-              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/clients') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/clients')
+                ? 'text-[#f7941d]'
+                : isOverlayHeader
+                  ? 'text-white hover:text-[#f7941d]'
+                  : 'text-[#0b2545] hover:text-[#1b75bc]'
                 }`}
             >
               Our Clients
@@ -214,7 +260,11 @@ export default function Header() {
 
             <Link
               to="/careers"
-              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/careers') ? 'text-[#f7941d]' : 'text-[#0b2545] hover:text-[#1b75bc]'
+              className={`font-heading text-[15px] font-medium transition-colors ${isActive('/careers')
+                ? 'text-[#f7941d]'
+                : isOverlayHeader
+                  ? 'text-white hover:text-[#f7941d]'
+                  : 'text-[#0b2545] hover:text-[#1b75bc]'
                 }`}
             >
               Careers
@@ -233,7 +283,11 @@ export default function Header() {
             type="button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation menu"
-            className="lg:hidden p-2 text-[#0b2545] border border-[#cbd5e1] rounded-[4px]"
+            className={`lg:hidden p-2 rounded-[4px] border ${
+              isOverlayHeader
+                ? 'text-white border-white/40 bg-[#0b2545]/40'
+                : 'text-[#0b2545] border-[#cbd5e1]'
+            }`}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

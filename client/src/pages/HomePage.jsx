@@ -125,6 +125,51 @@ export default function HomePage() {
 
   return (
     <div>
+      {/* Intro Video Section (from public folder, header overlays on top until scroll) */}
+      <section className="relative w-full h-screen min-h-[540px] overflow-hidden bg-[var(--kroda-navy)] flex items-center">
+        <video
+          src="/WhatsApp%20Video%202026-12-25%20at%203.07.53%20PM.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0b2545]/90 via-[#0b2545]/65 to-[#0b2545]/45 pointer-events-none" />
+        <div className="w-full kroda-container relative z-10 pt-24 pb-12 flex flex-col items-start text-left gap-5 animate-slide-up">
+          <div className="flex items-center gap-3 text-[12px] sm:text-[13px] tracking-[0.18em] uppercase text-slate-200 font-medium">
+            <span className="w-8 h-[2px] bg-[var(--kroda-orange)] shrink-0" />
+            <span>Kroda Infotech Services Pvt. Ltd. &bull; Pan-India BPO, KPO &amp; 3PL</span>
+          </div>
+
+          <h1 className="font-heading text-[44px] sm:text-[64px] lg:text-[74px] font-bold leading-[1.02] tracking-tight uppercase">
+            <span className="block text-slate-200">OPERATIONS,</span>
+            <span className="block text-[var(--kroda-orange)]">DELIVERED.</span>
+          </h1>
+
+          <p className="text-[16px] sm:text-[18px] text-slate-100 max-w-2xl leading-relaxed">
+            We are a Tech + Services partner. From Contact Centres, Field Verification &amp; Risk
+            Control to 3PL Warehousing, HRMS and IT — Kroda runs the operations that keep
+            India&rsquo;s enterprises moving.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <Link
+              to="/our-services"
+              className="bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-semibold text-[13px] sm:text-[14px] tracking-wider uppercase px-6 py-3.5 rounded-[4px] inline-flex items-center gap-2 transition-opacity"
+            >
+              Explore Our Services <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/request-a-quote"
+              className="border border-white/40 hover:border-white hover:bg-white/10 text-white font-semibold text-[13px] sm:text-[14px] tracking-wider uppercase px-6 py-3.5 rounded-[4px] transition-colors"
+            >
+              Request a Quote
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 01 - Main Banner with Auto-Sliding Images & Text */}
       <section className="bg-[var(--kroda-navy)] text-white relative overflow-hidden transition-colors">
         {heroSlidesImages.map((imgUrl, idx) => {
