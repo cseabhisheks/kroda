@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -82,6 +82,46 @@ export default function HomePage() {
 
   const divisionImageUrl = settings.images.divisionImages?.[selectedDivision.slug];
   const lifeImageUrl = settings.images.lifeAtKrodaImageUrl;
+
+  const clientMarqueeRef = useRef(null);
+  const marqueePausedRef = useRef(false);
+
+  const allHomeClients = [
+    ...CLIENTS.filter(
+      (c) => !(settings.customContent?.hiddenBuiltins?.clients || []).includes(c.name)
+    ),
+    ...(settings.customContent?.clients || []),
+  ];
+
+  useEffect(() => {
+    const el = clientMarqueeRef.current;
+    if (!el || allHomeClients.length === 0) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let rafId;
+    const speedPxPerFrame = 0.7;
+
+    const step = () => {
+      if (!marqueePausedRef.current && el) {
+        const halfWidth = el.scrollWidth / 2;
+        if (halfWidth > 0) {
+          el.scrollLeft += speedPxPerFrame;
+          if (el.scrollLeft >= halfWidth) {
+            el.scrollLeft -= halfWidth;
+          }
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [allHomeClients.length]);
 
   return (
     <div>
@@ -412,22 +452,35 @@ export default function HomePage() {
               See all clients →
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {[
-              ...CLIENTS.filter(
-                (c) => !(settings.customContent?.hiddenBuiltins?.clients || []).includes(c.name)
-              ),
-              ...(settings.customContent?.clients || []),
-            ]
-              .slice(0, 12)
-              .map((client) => {
+          <div
+            ref={clientMarqueeRef}
+            onMouseEnter={() => {
+              marqueePausedRef.current = true;
+            }}
+            onMouseLeave={() => {
+              marqueePausedRef.current = false;
+            }}
+            onTouchStart={() => {
+              marqueePausedRef.current = true;
+            }}
+            onTouchEnd={() => {
+              marqueePausedRef.current = false;
+            }}
+            className="overflow-x-auto kroda-scrollbar-hidden pb-1"
+          >
+            <div className="flex gap-4 w-max">
+              {[...allHomeClients, ...allHomeClients].map((client, idx) => {
                 const imgUrl = client.imageUrl || settings.images.clientImages?.[client.name];
                 return (
                   <div
-                    key={client.id || client.name}
-                    className="bg-white border border-[#cbd5e1] flex flex-col overflow-hidden kroda-card-lift"
+                    key={`${client.id || client.name}-${idx}`}
+                    className="w-[190px] sm:w-[210px] shrink-0 bg-white border border-[#cbd5e1] flex flex-col overflow-hidden kroda-card-lift"
                   >
-                    <div className={`w-full h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'}`}>
+                    <div
+                      className={`w-full h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
+                        imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
+                      }`}
+                    >
                       {imgUrl ? (
                         <img
                           src={imgUrl}
@@ -439,12 +492,13 @@ export default function HomePage() {
                       )}
                     </div>
                     <div className="p-4">
-                      <p className="text-[16px] font-medium text-[#222]">{client.name}</p>
-                      <p className="text-[13px] text-[#64748b] mt-0.5">{client.category}</p>
+                      <p className="text-[16px] font-medium text-[#222] truncate">{client.name}</p>
+                      <p className="text-[13px] text-[#64748b] mt-0.5 truncate">{client.category}</p>
                     </div>
                   </div>
                 );
               })}
+            </div>
           </div>
         </Reveal>
       </section>

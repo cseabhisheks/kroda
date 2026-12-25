@@ -126,6 +126,10 @@
 }
 
 /* Automatic Dark Theme derived from active theme colors */
+html.dark {
+  color-scheme: dark;
+}
+
 html.dark body {
   background-color: var(--kroda-dark-bg);
   color: #e2e8f0;
@@ -133,6 +137,13 @@ html.dark body {
 
 html.dark .bg-white {
   background-color: var(--kroda-dark-bg) !important;
+}
+
+html.dark .bg-white\/90,
+html.dark .bg-white\/85,
+html.dark .bg-white\/95 {
+  background-color: rgba(13, 28, 48, 0.92) !important;
+  color: #f1f5f9 !important;
 }
 
 html.dark .bg-\[\#f2f5f9\],
@@ -147,16 +158,27 @@ html.dark .bg-\[\#c9d8ea\] {
 
 html.dark .text-\[\#222\],
 html.dark .text-\[\#222222\],
-html.dark .text-\[\#0b2545\] {
+html.dark .text-\[\#0b2545\],
+html.dark .text-slate-800 {
   color: #f1f5f9 !important;
 }
 
-html.dark .text-\[\#64748b\] {
-  color: #94a3b8 !important;
+html.dark .text-\[\#64748b\],
+html.dark .text-slate-600,
+html.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-\[\#1b75bc\] {
+  color: #60a5fa !important;
 }
 
 html.dark .border-\[\#cbd5e1\] {
-  border-color: var(--kroda-dark-border) !important;
+  border-color: #2b4466 !important;
+}
+
+html.dark .divide-\[\#cbd5e1\] > :not(:last-child) {
+  border-color: #2b4466 !important;
 }
 
 html.dark input,
@@ -164,10 +186,41 @@ html.dark select,
 html.dark textarea {
   background-color: var(--kroda-dark-surface) !important;
   color: #f1f5f9 !important;
-  border-color: var(--kroda-dark-border) !important;
+  border-color: #2b4466 !important;
 }
 
-/* Keep high-contrast dark text on bright accent/orange surfaces */
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Dark-mode tinted status badges & alerts with light readable text */
+html.dark .bg-slate-100 {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.16) !important;
+  color: #fde68a !important;
+}
+
+html.dark .bg-sky-50 {
+  background-color: rgba(14, 165, 233, 0.16) !important;
+  color: #bae6fd !important;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.16) !important;
+  color: #a7f3d0 !important;
+}
+
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.16) !important;
+  color: #fecaca !important;
+}
+
+/* Keep high-contrast dark text only on bright orange accent buttons/bars */
 html.dark .bg-\[\#f7941d\],
 html.dark .bg-\[var\(--kroda-orange\)\],
 html.dark .bg-\[\#f7941d\] *,
@@ -175,6 +228,52 @@ html.dark .bg-\[var\(--kroda-orange\)\] * {
   color: #0b2545 !important;
 }
 
+/* Keep white background for brand logo badge */
 html.dark .bg-white.logo-badge {
   background-color: #ffffff !important;
+}
+
+/* Custom horizontal scrollbar for marquee / scrollable strips */
+.kroda-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #1b75bc #cbd5e1;
+}
+
+.kroda-scrollbar::-webkit-scrollbar {
+  height: 8px;
+}
+
+.kroda-scrollbar::-webkit-scrollbar-track {
+  background: #e2e8f0;
+  border-radius: 9999px;
+}
+
+.kroda-scrollbar::-webkit-scrollbar-thumb {
+  background: #1b75bc;
+  border-radius: 9999px;
+}
+
+.kroda-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #0b2545;
+}
+
+html.dark .kroda-scrollbar {
+  scrollbar-color: #60a5fa #1e334d;
+}
+
+html.dark .kroda-scrollbar::-webkit-scrollbar-track {
+  background: #0d1c30;
+}
+
+html.dark .kroda-scrollbar::-webkit-scrollbar-thumb {
+  background: #60a5fa;
+}
+
+.kroda-scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.kroda-scrollbar-hidden::-webkit-scrollbar {
+  display: none;
 }
