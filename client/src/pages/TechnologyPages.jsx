@@ -140,6 +140,44 @@ export function TechnologyPage() {
           </div>
         )}
       </section>
+
+      <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
+        <div className="kroda-container py-12 flex flex-col gap-8">
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
+              Enterprise Security, API Integrations &amp; Data Governance
+            </h2>
+            <p className="text-[15px] text-[#64748b] mt-1">
+              Designed for regulated BFSI, telecom, and enterprise environments with end-to-end auditability.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: Lock,
+                title: 'Encrypted Transit & Storage',
+                desc: 'All customer KYC records, visit photographs, and voice logs are transmitted over TLS and stored with strict role-based access control.',
+              },
+              {
+                icon: RefreshCw,
+                title: 'LOS, LMS & ERP API Sync',
+                desc: 'Seamless REST API, webhook, and SFTP integrations allow real-time case push and automated report pull directly into your core systems.',
+              },
+              {
+                icon: ShieldAlert,
+                title: 'Maker-Checker Audit Trails',
+                desc: 'Every edit, revisit, and quality-check approval is timestamped with user identity logs for complete regulatory readiness.',
+              },
+            ].map(({ icon: Icon, title, desc }) => (
+              <div key={title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+                <Icon className="w-6 h-6 text-[#1b75bc]" />
+                <h3 className="font-heading text-[19px] font-medium text-[#0b2545]">{title}</h3>
+                <p className="text-[14px] text-[#222] leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

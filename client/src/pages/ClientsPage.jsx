@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, Pencil } from 'lucide-react';
+import { Building2, Pencil, CheckCircle2, ShieldCheck, BarChart3, ArrowRight } from 'lucide-react';
 import PageBanner from '../components/PageBanner';
 import Reveal from '../components/Reveal';
+import AnimatedCounter from '../components/AnimatedCounter';
 import CardIcon from '../components/CardIcon';
 import { CLIENTS } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
@@ -34,6 +35,23 @@ export default function ClientsPage() {
         title="Clients & Partnerships"
         subtitle="Trusted by leading banks, NBFCs, fintechs, telecom providers, and enterprise partners."
       />
+      <section className="bg-[#f2f5f9] border-b border-[#cbd5e1]">
+        <div className="kroda-container py-8 grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { value: '5,500+', label: 'Active Workforce' },
+            { value: '45+', label: 'Enterprise & BFSI Mandates' },
+            { value: '24–48 hr', label: 'Standard Field TAT' },
+            { value: '99.2%', label: 'Audit & SLA Compliance' },
+          ].map((stat) => (
+            <div key={stat.label} className="bg-white border border-[#cbd5e1] p-4 kroda-card-lift">
+              <p className="font-heading text-[24px] font-medium text-[#0b2545]">
+                <AnimatedCounter value={stat.value} />
+              </p>
+              <p className="text-[13px] text-[#64748b] mt-0.5">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
       <section className="bg-white">
         <div className="kroda-container py-12 flex flex-col gap-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -94,6 +112,67 @@ export default function ClientsPage() {
             ))}
           </Reveal>
         </div>
+      </section>
+
+      <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
+        <Reveal className="kroda-container py-12 flex flex-col gap-8">
+          <div>
+            <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
+              Enterprise Governance &amp; Case Outcomes
+            </h2>
+            <p className="text-[15px] text-[#64748b] mt-1">
+              Structured account governance, real-time MIS visibility, and measurable SLA improvements across mandates.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                icon: ShieldCheck,
+                tag: 'BFSI & NBFC Verification',
+                title: '42% Faster Loan Onboarding TAT',
+                desc: 'Deployed GPS-locked Android field verification and maker-checker RCU audits across 1,400+ pin codes, cutting residence/office FI turnaround from 72 hours to under 36 hours.',
+              },
+              {
+                icon: BarChart3,
+                tag: 'Contact Centre & Retention',
+                title: '94% First-Contact Resolution & EMI Recovery',
+                desc: 'Built multilingual inbound/outbound voice pods with integrated CRM dialers, improving early-bucket EMI cure rates and customer retention scores.',
+              },
+              {
+                icon: CheckCircle2,
+                tag: '3PL & Last-Mile Operations',
+                title: '99.6% Inventory & POD Accuracy',
+                desc: 'Consolidated regional warehousing, barcode indexing, and last-mile dispatch with live hub-level tracking and zero-gap reconciliation.',
+              },
+            ].map(({ icon: Icon, tag, title, desc }) => (
+              <div key={title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+                <div className="flex items-center justify-between">
+                  <span className="text-[12px] font-medium text-[#1b75bc] bg-[#f2f5f9] border border-[#cbd5e1] px-2.5 py-0.5">
+                    {tag}
+                  </span>
+                  <Icon className="w-5 h-5 text-[#f7941d]" />
+                </div>
+                <h3 className="font-heading text-[19px] font-medium text-[#0b2545]">{title}</h3>
+                <p className="text-[14px] text-[#222] leading-relaxed">{desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-[#0b2545] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="font-heading text-[22px] font-medium">Partner with Kroda Infotech</h3>
+              <p className="text-[14px] text-slate-200 mt-1">
+                Schedule an operational discovery call with our enterprise delivery team.
+              </p>
+            </div>
+            <Link
+              to="/request-a-quote"
+              className="inline-flex items-center gap-2 bg-[#f7941d] hover:opacity-95 text-[#0b2545] font-medium text-[14px] px-5 py-3 rounded-[4px] shrink-0"
+            >
+              Request a Proposal <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

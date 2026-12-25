@@ -197,6 +197,35 @@ export function MissionPage() {
           </div>
         </div>
       </section>
+
+      <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
+        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+          <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
+            Strategic Pillars Driving Our Mission
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                title: 'Pan-India Execution Depth',
+                desc: 'Maintaining active operational coverage across 29 states and 8,000+ pin codes so enterprise clients never face regional blind spots.',
+              },
+              {
+                title: 'Proprietary Anti-Fraud Technology',
+                desc: 'Equipping field and contact centre teams with in-house Android apps, GPS/camera locks, and real-time client visibility portals.',
+              },
+              {
+                title: 'Outcome-Linked Accountability',
+                desc: 'Aligning every engagement to measurable SLA, turnaround time, and quality benchmarks with dedicated maker-checker oversight.',
+              },
+            ].map((pillar) => (
+              <div key={pillar.title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-2 kroda-card-lift">
+                <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">{pillar.title}</h3>
+                <p className="text-[14px] text-[#222] leading-relaxed">{pillar.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
     </div>
   );
 }
@@ -230,6 +259,35 @@ export function ValuesPage() {
           </div>
         </Reveal>
       </section>
+
+      <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
+        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+          <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
+            How Our Values Operate in Practice
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                title: 'Field Integrity Protocol',
+                desc: 'Mandatory live GPS-stamped photography, gallery lock, and zero-tolerance disciplinary action against data fabrication.',
+              },
+              {
+                title: 'Strict KYC & Data Privacy',
+                desc: 'Role-based portal access, encrypted media capture, and NDA-bound staff handling sensitive customer financial records.',
+              },
+              {
+                title: 'People-First Culture',
+                desc: 'Structured onboarding, domain certification, statutory compliance, and recognition programs across our 5,500+ workforce.',
+              },
+            ].map((item) => (
+              <div key={item.title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-2 kroda-card-lift">
+                <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">{item.title}</h3>
+                <p className="text-[14px] text-[#222] leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
     </div>
   );
 }
@@ -257,6 +315,39 @@ export function WhyChooseUsPage() {
             );
           })}
         </div>
+      </section>
+
+      <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
+        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+          <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
+            Service Level Commitments &amp; Operational Readiness
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                metric: '7–14 Days',
+                title: 'Rapid Process Go-Live',
+                desc: 'Fast-track SOP mapping, agent/field training, and portal configuration for new enterprise mandates.',
+              },
+              {
+                metric: '2-Tier QC',
+                title: 'Maker-Checker Validation',
+                desc: 'Every field verification, RCU audit, and data entry batch passes dual quality checks before client submission.',
+              },
+              {
+                metric: 'Single SLA',
+                title: 'Unified Multi-Service Governance',
+                desc: 'Combine BPO, field verification, payroll, and 3PL warehousing under one dedicated account leadership team.',
+              },
+            ].map((card) => (
+              <div key={card.title} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-2 kroda-card-lift">
+                <span className="font-heading text-[22px] font-medium text-[#1b75bc]">{card.metric}</span>
+                <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">{card.title}</h3>
+                <p className="text-[14px] text-[#222] leading-relaxed">{card.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </section>
     </div>
   );
@@ -286,6 +377,46 @@ export function ApproachPage() {
             );
           })}
         </div>
+      </section>
+
+      <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
+        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+          <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
+            Stage-by-Stage Deliverables &amp; Governance
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[
+              {
+                phase: 'Phase 01–02: Discovery & Blueprint',
+                items: [
+                  'Volume & pin-code feasibility mapping across target regions',
+                  'Custom SOP documentation, TAT matrix, and escalation tree',
+                  'API / Portal / CRM integration and UAT sign-off',
+                ],
+              },
+              {
+                phase: 'Phase 03–04: Rollout & Continuous Optimization',
+                items: [
+                  'Certified workforce onboarding and mock-audit calibration',
+                  'Live daily MIS, GPS-locked evidence tracking, and QA sampling',
+                  'Weekly operational reviews and Monthly QBR performance decks',
+                ],
+              },
+            ].map((block) => (
+              <div key={block.phase} className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
+                <h3 className="font-heading text-[19px] font-medium text-[#0b2545]">{block.phase}</h3>
+                <ul className="flex flex-col gap-2 text-[14px] text-[#222]">
+                  {block.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span className="text-[#f7941d] font-bold">•</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </section>
     </div>
   );

@@ -80,6 +80,44 @@ export function AllServicesPage() {
           })}
         </div>
       </section>
+
+      <section className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
+        <Reveal className="kroda-container py-12 flex flex-col gap-6">
+          <div className="max-w-3xl">
+            <h2 className="font-heading text-[26px] font-medium text-[#0b2545]">
+              Integrated Multi-Division Execution
+            </h2>
+            <p className="text-[15px] text-[#64748b] mt-1">
+              Many enterprise clients combine multiple Kroda divisions under a single SLA—for example, pairing Tele-Verification with Field Investigation, Document Management, and EMI Collection.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {APPROACH_STEPS.map((step) => (
+              <div key={step.step} className="bg-white border border-[#cbd5e1] p-5 flex flex-col gap-2 kroda-card-lift">
+                <span className="font-heading text-[22px] font-medium text-[#f7941d]">{step.step}</span>
+                <h3 className="font-heading text-[17px] font-medium text-[#0b2545]">{step.title}</h3>
+                <p className="text-[13px] text-[#222] leading-relaxed">{step.description}</p>
+              </div>
+            ))}
+          </div>
+          <div className="bg-[#0b2545] text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="font-heading text-[22px] font-medium">
+                Ready to bundle services for your operations?
+              </h3>
+              <p className="text-[14px] text-slate-200 mt-1">
+                Tell us your required divisions, target geography, and monthly volumes.
+              </p>
+            </div>
+            <Link
+              to="/request-a-quote"
+              className="inline-flex items-center gap-2 bg-[#f7941d] hover:opacity-95 text-[#0b2545] font-medium text-[14px] px-5 py-3 rounded-[4px] shrink-0"
+            >
+              Request a Custom Quote <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </Reveal>
+      </section>
     </div>
   );
 }

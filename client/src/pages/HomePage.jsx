@@ -334,18 +334,28 @@ export default function HomePage() {
                 technology: Cpu,
                 manufacturing: Factory,
               };
+              const IconComp = indIcons[ind.id] || Building2;
+              const imgUrl = ind.imageUrl || settings.images.industryImages?.[ind.id];
               return (
                 <Link
                   key={ind.id}
                   to="/industries"
-                  className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-4 flex flex-col gap-3 transition-colors kroda-card-lift"
+                  className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] flex flex-col overflow-hidden transition-colors kroda-card-lift"
                 >
-                  <CardIcon
-                    icon={indIcons[ind.id] || Building2}
-                    imageUrl={ind.imageUrl || settings.images.industryImages?.[ind.id]}
-                    alt={ind.title}
-                  />
-                  <p className="text-[16px] text-[#222] font-medium">{ind.title}</p>
+                  <div className={`w-full h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'}`}>
+                    {imgUrl ? (
+                      <img
+                        src={imgUrl}
+                        alt={ind.title}
+                        className="max-w-full max-h-full w-auto h-auto object-contain"
+                      />
+                    ) : (
+                      <IconComp className="w-7 h-7 text-[#0b2545]/40" />
+                    )}
+                  </div>
+                  <div className="p-4">
+                    <p className="text-[16px] text-[#222] font-medium">{ind.title}</p>
+                  </div>
                 </Link>
               );
             })}
@@ -410,19 +420,31 @@ export default function HomePage() {
               ...(settings.customContent?.clients || []),
             ]
               .slice(0, 12)
-              .map((client) => (
-              <div key={client.id || client.name} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-2.5 kroda-card-lift">
-                <CardIcon
-                  icon={Briefcase}
-                  imageUrl={client.imageUrl || settings.images.clientImages?.[client.name]}
-                  alt={client.name}
-                />
-                <div>
-                  <p className="text-[16px] font-medium text-[#222]">{client.name}</p>
-                  <p className="text-[13px] text-[#64748b] mt-0.5">{client.category}</p>
-                </div>
-              </div>
-            ))}
+              .map((client) => {
+                const imgUrl = client.imageUrl || settings.images.clientImages?.[client.name];
+                return (
+                  <div
+                    key={client.id || client.name}
+                    className="bg-white border border-[#cbd5e1] flex flex-col overflow-hidden kroda-card-lift"
+                  >
+                    <div className={`w-full h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'}`}>
+                      {imgUrl ? (
+                        <img
+                          src={imgUrl}
+                          alt={client.name}
+                          className="max-w-full max-h-full w-auto h-auto object-contain"
+                        />
+                      ) : (
+                        <Briefcase className="w-7 h-7 text-[#0b2545]/40" />
+                      )}
+                    </div>
+                    <div className="p-4">
+                      <p className="text-[16px] font-medium text-[#222]">{client.name}</p>
+                      <p className="text-[13px] text-[#64748b] mt-0.5">{client.category}</p>
+                    </div>
+                  </div>
+                );
+              })}
           </div>
         </Reveal>
       </section>

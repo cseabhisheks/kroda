@@ -144,8 +144,77 @@ export default function CareersPage() {
         </div>
       </section>
 
+      {/* Employee Benefits & Hiring Process */}
+      <section className="bg-white border-t border-[#cbd5e1]">
+        <div className="kroda-container py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="lg:col-span-6 flex flex-col gap-4">
+            <h2 className="font-heading text-[24px] font-medium text-[#0b2545]">
+              Why Build Your Career at Kroda
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {[
+                {
+                  title: 'Statutory & Social Security',
+                  desc: 'Timely payroll with PF, ESIC, and compliant onboarding across all hubs.',
+                },
+                {
+                  title: 'Fast-Track Promotions',
+                  desc: 'Clear progression from Executive / Agent to Team Lead, QA Auditor, and Hub Manager.',
+                },
+                {
+                  title: 'Structured Training',
+                  desc: 'Domain induction on BFSI KYC, CRM tools, and Android verification workflows.',
+                },
+                {
+                  title: 'Pan-India Mobility',
+                  desc: 'Transfer and leadership opportunities across 29 states and regional centres.',
+                },
+              ].map((b) => (
+                <div key={b.title} className="border border-[#cbd5e1] p-4 bg-[#f2f5f9] kroda-card-lift">
+                  <h3 className="font-heading text-[16px] font-medium text-[#0b2545]">{b.title}</h3>
+                  <p className="text-[13px] text-[#222] mt-1 leading-relaxed">{b.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 flex flex-col gap-4">
+            <h2 className="font-heading text-[24px] font-medium text-[#0b2545]">
+              3-Step Hiring Process
+            </h2>
+            <div className="flex flex-col gap-3">
+              {[
+                {
+                  step: '01',
+                  title: 'Application & Screening',
+                  desc: 'Submit your profile below; our HR desk reviews location fit and experience within 48 hours.',
+                },
+                {
+                  step: '02',
+                  title: 'Role & Domain Assessment',
+                  desc: 'Short interview with the Operations / Hub Lead covering communication, process aptitude, or field readiness.',
+                },
+                {
+                  step: '03',
+                  title: 'KYC Verification & Onboarding',
+                  desc: 'Digital background verification, offer letter issuance, and classroom/app induction.',
+                },
+              ].map((s) => (
+                <div key={s.step} className="border border-[#cbd5e1] p-4 flex items-start gap-3 kroda-card-lift">
+                  <span className="font-heading text-[20px] font-medium text-[#f7941d] shrink-0">{s.step}</span>
+                  <div>
+                    <h3 className="font-heading text-[16px] font-medium text-[#0b2545]">{s.title}</h3>
+                    <p className="text-[13px] text-[#222] mt-0.5 leading-relaxed">{s.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Apply Now Form */}
-      <section id="apply-now-form" className="bg-[#f2f5f9]">
+      <section id="apply-now-form" className="bg-[#f2f5f9] border-t border-[#cbd5e1]">
         <div className="kroda-container py-12 max-w-4xl">
           <h2 className="font-heading text-[28px] font-medium text-[#0b2545] mb-2">Apply Now</h2>
           <p className="text-[15px] text-[#222] mb-6">
