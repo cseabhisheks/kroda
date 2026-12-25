@@ -52,7 +52,7 @@ export function AboutOverviewPage() {
       <section className="bg-white">
         <Reveal className="kroda-container py-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[290px] p-6 flex flex-col justify-between relative overflow-hidden">
+            <div className="lg:col-span-5 bg-[#c9d8ea] border border-[#cbd5e1] h-[220px] sm:h-[290px] p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
               {aboutImageUrl && (
                 <img
                   src={aboutImageUrl}
@@ -453,10 +453,10 @@ export function LeadershipPage() {
             {allLeadership.map((person) => {
               const photoUrl = person.imageUrl || settings.images.leadershipImages?.[person.name];
               return (
-                <div key={person.id || person.name} className="border border-[#cbd5e1] p-6 flex flex-col gap-3 kroda-card-lift">
-                  <div className="grid grid-cols-2 gap-4 items-center">
+                <div key={person.id || person.name} className="border border-[#cbd5e1] p-4 sm:p-6 flex flex-col gap-3 kroda-card-lift">
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4 items-center">
                     <div
-                      className={`w-full h-36 border border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
+                      className={`w-full h-28 sm:h-36 border border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
                         photoUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
                       }`}
                     >
@@ -467,14 +467,14 @@ export function LeadershipPage() {
                           className="max-w-full max-h-full w-auto h-auto object-contain"
                         />
                       ) : (
-                        <UserCircle2 className="w-12 h-12 text-[#0b2545]/35" />
+                        <UserCircle2 className="w-10 h-10 sm:w-12 sm:h-12 text-[#0b2545]/35" />
                       )}
                     </div>
-                    <div className="flex flex-col items-start gap-2 min-w-0">
-                      <h2 className="font-heading text-[20px] font-medium text-[#0b2545] leading-snug">
+                    <div className="flex flex-col items-start gap-1.5 sm:gap-2 min-w-0">
+                      <h2 className="font-heading text-[17px] sm:text-[20px] font-medium text-[#0b2545] leading-snug">
                         {person.name}
                       </h2>
-                      <p className="text-[13px] text-[#1b75bc] font-medium leading-snug">
+                      <p className="text-[12px] sm:text-[13px] text-[#1b75bc] font-medium leading-snug">
                         {person.role}
                       </p>
                       {isAdmin && (

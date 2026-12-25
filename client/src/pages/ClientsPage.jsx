@@ -60,7 +60,7 @@ export default function ClientsPage() {
                   key={cat}
                   type="button"
                   onClick={() => setFilter(cat)}
-                  className={`px-4 py-2 text-[14px] rounded-[4px] border transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 sm:px-4 sm:py-2 text-[12px] sm:text-[14px] rounded-[4px] border transition-colors cursor-pointer ${
                     filter === cat
                       ? 'bg-[#0b2545] text-white border-[#0b2545]'
                       : 'bg-white text-[#222] border-[#cbd5e1] hover:border-[#1b75bc]'
@@ -84,10 +84,10 @@ export default function ClientsPage() {
             {visibleClients.map((client) => {
               const imgUrl = client.imageUrl || settings.images.clientImages?.[client.name];
               return (
-                <div key={client.id || client.name} className="border border-[#cbd5e1] p-5 flex flex-col gap-3 kroda-card-lift">
+                <div key={client.id || client.name} className="border border-[#cbd5e1] p-4 sm:p-5 flex flex-col gap-3 kroda-card-lift">
                   <div className="grid grid-cols-2 gap-3 items-center">
                     <div
-                      className={`w-full h-24 border border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
+                      className={`w-full h-20 sm:h-24 border border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
                         imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
                       }`}
                     >
@@ -98,11 +98,11 @@ export default function ClientsPage() {
                           className="max-w-full max-h-full w-auto h-auto object-contain"
                         />
                       ) : (
-                        <Building2 className="w-7 h-7 text-[#0b2545]/40" />
+                        <Building2 className="w-6 h-6 sm:w-7 sm:h-7 text-[#0b2545]/40" />
                       )}
                     </div>
                     <div className="flex flex-col items-start gap-2 min-w-0">
-                      <h2 className="font-heading text-[19px] font-medium text-[#0b2545] leading-snug">
+                      <h2 className="font-heading text-[16px] sm:text-[19px] font-medium text-[#0b2545] leading-snug">
                         {client.name}
                       </h2>
                       {isAdmin && (

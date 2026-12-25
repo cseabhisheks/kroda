@@ -126,7 +126,7 @@ export default function HomePage() {
   return (
     <div>
       {/* Intro Video Section (from public folder, header overlays on top until scroll) */}
-      <section className="relative w-full h-screen min-h-[540px] overflow-hidden bg-[var(--kroda-navy)] flex items-center">
+      <section className="relative w-full h-screen min-h-[500px] sm:min-h-[540px] overflow-hidden bg-[var(--kroda-navy)] flex items-center">
         <video
           src="/WhatsApp%20Video%202026-12-25%20at%203.07.53%20PM.mp4"
           autoPlay
@@ -136,33 +136,33 @@ export default function HomePage() {
           className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0b2545]/90 via-[#0b2545]/65 to-[#0b2545]/45 pointer-events-none" />
-        <div className="w-full kroda-container relative z-10 pt-24 pb-12 flex flex-col items-start text-left gap-5 animate-slide-up">
-          <div className="flex items-center gap-3 text-[12px] sm:text-[13px] tracking-[0.18em] uppercase text-slate-200 font-medium">
-            <span className="w-8 h-[2px] bg-[var(--kroda-orange)] shrink-0" />
+        <div className="w-full kroda-container relative z-10 pt-24 pb-10 sm:pb-12 flex flex-col items-start text-left gap-4 sm:gap-5 animate-slide-up">
+          <div className="flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-[13px] tracking-[0.12em] sm:tracking-[0.18em] uppercase text-slate-200 font-medium">
+            <span className="w-6 sm:w-8 h-[2px] bg-[var(--kroda-orange)] shrink-0" />
             <span>Kroda Infotech Services Pvt. Ltd. &bull; Pan-India BPO, KPO &amp; 3PL</span>
           </div>
 
-          <h1 className="font-heading text-[44px] sm:text-[64px] lg:text-[74px] font-bold leading-[1.02] tracking-tight uppercase">
+          <h1 className="font-heading text-[34px] sm:text-[64px] lg:text-[74px] font-bold leading-[1.04] tracking-tight uppercase">
             <span className="block text-slate-200">OPERATIONS,</span>
             <span className="block text-[var(--kroda-orange)]">DELIVERED.</span>
           </h1>
 
-          <p className="text-[16px] sm:text-[18px] text-slate-100 max-w-2xl leading-relaxed">
+          <p className="text-[15px] sm:text-[18px] text-slate-100 max-w-2xl leading-relaxed">
             We are a Tech + Services partner. From Contact Centres, Field Verification &amp; Risk
             Control to 3PL Warehousing, HRMS and IT — Kroda runs the operations that keep
             India&rsquo;s enterprises moving.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2 w-full sm:w-auto">
             <Link
               to="/our-services"
-              className="bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-semibold text-[13px] sm:text-[14px] tracking-wider uppercase px-6 py-3.5 rounded-[4px] inline-flex items-center gap-2 transition-opacity"
+              className="w-full sm:w-auto justify-center bg-[var(--kroda-orange)] hover:opacity-90 text-[#0b2545] font-semibold text-[13px] sm:text-[14px] tracking-wider uppercase px-5 sm:px-6 py-3 sm:py-3.5 rounded-[4px] inline-flex items-center gap-2 transition-opacity"
             >
               Explore Our Services <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/request-a-quote"
-              className="border border-white/40 hover:border-white hover:bg-white/10 text-white font-semibold text-[13px] sm:text-[14px] tracking-wider uppercase px-6 py-3.5 rounded-[4px] transition-colors"
+              className="w-full sm:w-auto justify-center text-center border border-white/40 hover:border-white hover:bg-white/10 text-white font-semibold text-[13px] sm:text-[14px] tracking-wider uppercase px-5 sm:px-6 py-3 sm:py-3.5 rounded-[4px] transition-colors"
             >
               Request a Quote
             </Link>
@@ -250,21 +250,21 @@ export default function HomePage() {
       {/* Stats Grid (Figma 1:73) */}
       <section className="bg-white">
         <Reveal className="kroda-container py-8 sm:py-12" delay={80}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {HOME_STATS.map((stat, idx) => {
               const statIcons = [Users, UserCheck, MapPin, Warehouse];
               const StatIcon = statIcons[idx % statIcons.length];
               return (
                 <div
                   key={stat.label}
-                  className="bg-white border border-[#cbd5e1] p-4 flex items-center gap-3.5 kroda-card-lift"
+                  className="bg-white border border-[#cbd5e1] p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3.5 kroda-card-lift"
                 >
                   <CardIcon icon={StatIcon} />
                   <div className="flex flex-col gap-0.5">
-                    <p className="font-heading text-[22px] font-medium text-[#0b2545]">
+                    <p className="font-heading text-[19px] sm:text-[22px] font-medium text-[#0b2545]">
                       <AnimatedCounter value={stat.value} />
                     </p>
-                    <p className="text-[15px] text-[#222]">{stat.label}</p>
+                    <p className="text-[13px] sm:text-[15px] text-[#222] leading-snug">{stat.label}</p>
                   </div>
                 </div>
               );
@@ -302,7 +302,7 @@ export default function HomePage() {
             </div>
 
             {/* Middle Visual Panel */}
-            <div className="lg:col-span-4 bg-[#c9d8ea] border border-[#cbd5e1] h-[300px] p-6 flex flex-col justify-between relative overflow-hidden">
+            <div className="lg:col-span-4 bg-[#c9d8ea] border border-[#cbd5e1] h-[230px] sm:h-[300px] p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden">
               {divisionImageUrl && (
                 <img
                   src={divisionImageUrl}
@@ -404,7 +404,7 @@ export default function HomePage() {
               All industries →
             </Link>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
             {[
               ...INDUSTRIES.filter(
                 (ind) => !(settings.customContent?.hiddenBuiltins?.industries || []).includes(ind.id)
@@ -427,7 +427,7 @@ export default function HomePage() {
                   to="/industries"
                   className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] flex flex-col overflow-hidden transition-colors kroda-card-lift"
                 >
-                  <div className={`w-full h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'}`}>
+                  <div className={`w-full h-20 sm:h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'}`}>
                     {imgUrl ? (
                       <img
                         src={imgUrl}
@@ -435,11 +435,11 @@ export default function HomePage() {
                         className="max-w-full max-h-full w-auto h-auto object-contain"
                       />
                     ) : (
-                      <IconComp className="w-7 h-7 text-[#0b2545]/40" />
+                      <IconComp className="w-6 h-6 sm:w-7 sm:h-7 text-[#0b2545]/40" />
                     )}
                   </div>
-                  <div className="p-4">
-                    <p className="text-[16px] text-[#222] font-medium">{ind.title}</p>
+                  <div className="p-3 sm:p-4">
+                    <p className="text-[14px] sm:text-[16px] text-[#222] font-medium leading-snug">{ind.title}</p>
                   </div>
                 </Link>
               );
@@ -520,10 +520,10 @@ export default function HomePage() {
                 return (
                   <div
                     key={`${client.id || client.name}-${idx}`}
-                    className="w-[190px] sm:w-[210px] shrink-0 bg-white border border-[#cbd5e1] flex flex-col overflow-hidden kroda-card-lift"
+                    className="w-[165px] sm:w-[210px] shrink-0 bg-white border border-[#cbd5e1] flex flex-col overflow-hidden kroda-card-lift"
                   >
                     <div
-                      className={`w-full h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
+                      className={`w-full h-20 sm:h-24 border-b border-[#cbd5e1] flex items-center justify-center overflow-hidden ${
                         imgUrl ? 'bg-white p-2' : 'bg-[#c9d8ea]'
                       }`}
                     >
@@ -534,12 +534,12 @@ export default function HomePage() {
                           className="max-w-full max-h-full w-auto h-auto object-contain"
                         />
                       ) : (
-                        <Briefcase className="w-7 h-7 text-[#0b2545]/40" />
+                        <Briefcase className="w-6 h-6 sm:w-7 sm:h-7 text-[#0b2545]/40" />
                       )}
                     </div>
-                    <div className="p-4">
-                      <p className="text-[16px] font-medium text-[#222] truncate">{client.name}</p>
-                      <p className="text-[13px] text-[#64748b] mt-0.5 truncate">{client.category}</p>
+                    <div className="p-3 sm:p-4">
+                      <p className="text-[14px] sm:text-[16px] font-medium text-[#222] truncate">{client.name}</p>
+                      <p className="text-[12px] sm:text-[13px] text-[#64748b] mt-0.5 truncate">{client.category}</p>
                     </div>
                   </div>
                 );

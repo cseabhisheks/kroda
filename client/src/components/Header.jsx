@@ -110,13 +110,13 @@ export default function Header() {
 
       {/* Utility Bar */}
       <div
-        className={`text-[13px] transition-colors ${
+        className={`text-[12px] sm:text-[13px] transition-colors ${
           isOverlayHeader
             ? 'bg-transparent text-white/90 border-0'
             : 'bg-[var(--kroda-navy)] text-white'
         }`}
       >
-        <div className="kroda-container flex items-center justify-end gap-8 py-2.5">
+        <div className="kroda-container flex flex-wrap items-center justify-between sm:justify-end gap-x-4 gap-y-1.5 sm:gap-8 py-2 sm:py-2.5">
           <Link to="/technology/verification-platform" className="hover:text-[#f7941d] transition-colors">
             Client login
           </Link>
@@ -154,7 +154,7 @@ export default function Header() {
             <img
               src={settings.images.logoUrl || '/kroda-logo.png'}
               alt="Kroda Infotech – Grow Together"
-              className={`h-10 sm:h-11 w-auto object-contain ${
+              className={`h-8 sm:h-11 w-auto object-contain ${
                 isDark || isOverlayHeader ? '' : 'mix-blend-multiply'
               }`}
             />
