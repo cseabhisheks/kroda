@@ -502,6 +502,36 @@ export const CLIENTS = [
   { name: 'Parishram', category: 'Verification & Risk', work: 'CPV and Background Verification field execution.' },
 ];
 
+export const BUILTIN_TECHNOLOGIES = [
+  {
+    id: 'android-verification',
+    title: 'Android Verification Platform',
+    homeLabel: 'In-house apps with anti-fraud features',
+    description:
+      'Purpose-built mobile app for our 2,500+ field executives with GPS watermarking, gallery lock, and anti-spoofing controls.',
+    linkLabel: 'View 10-step workflow',
+    linkTo: '/technology/verification-platform',
+  },
+  {
+    id: 'client-portals',
+    title: 'In-House Client Portals',
+    homeLabel: 'In-house portals with client visibility',
+    description:
+      'Real-time case allocation, live visit tracking, SLA/TAT dashboards, and instant PDF/Excel report downloads for banks and NBFCs.',
+    linkLabel: 'Request portal demo',
+    linkTo: '/request-a-quote',
+  },
+  {
+    id: 'contact-centre-crm',
+    title: 'Contact Centre IT & CRM',
+    homeLabel: 'Customizable CRM development',
+    description:
+      'Customizable CRM workflows, enterprise firewall/router architecture, and dialer integrations for 300+ contact centre seats.',
+    linkLabel: 'Explore Contact Centre',
+    linkTo: '/services/contact-centre-solutions',
+  },
+];
+
 export const LEADERSHIP = [
   { name: 'Rakhi Kumari', role: 'Founder & Director', focus: 'Corporate governance, strategic partnerships, and national expansion.' },
   { name: 'Ashish Gupta', role: 'Chief Executive Officer (CEO)', focus: 'Overall business strategy, enterprise client relationships, and service delivery.' },

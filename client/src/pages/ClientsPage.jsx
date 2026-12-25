@@ -13,7 +13,11 @@ export default function ClientsPage() {
   const { settings, isAdmin } = useSite();
   const [filter, setFilter] = useState('All');
 
-  const allClients = [...CLIENTS, ...(settings.customContent?.clients || [])];
+  const hiddenClients = new Set(settings.customContent?.hiddenBuiltins?.clients || []);
+  const allClients = [
+    ...CLIENTS.filter((c) => !hiddenClients.has(c.name)),
+    ...(settings.customContent?.clients || []),
+  ];
   const dynamicCategories = Array.from(
     new Set([...CATEGORIES, ...allClients.map((c) => c.category).filter(Boolean)])
   );
@@ -51,7 +55,7 @@ export default function ClientsPage() {
             </div>
             {isAdmin && (
               <Link
-                to="/admin/manage?tab=cards"
+                to="/admin/manage?tab=cards&section=clients"
                 className="inline-flex items-center gap-1.5 bg-[#f7941d] text-[#0b2545] text-[13px] font-medium px-4 py-2 rounded-[4px]"
               >
                 + Add Client Card

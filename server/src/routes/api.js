@@ -48,11 +48,19 @@ const DEFAULT_SETTINGS = {
     industryImages: {},
     clientImages: {},
     leadershipImages: {},
+    technologyImages: {},
   },
   customContent: {
+    hiddenBuiltins: {
+      industries: [],
+      technologies: [],
+      clients: [],
+      leadership: [],
+    },
     industries: [],
     technologies: [],
     clients: [],
+    leadership: [],
   },
   theme: {
     navy: '#0b2545',
@@ -107,6 +115,10 @@ function normalizeSettings(doc) {
     plain.images?.leadershipImages instanceof Map
       ? Object.fromEntries(plain.images.leadershipImages)
       : plain.images?.leadershipImages || {};
+  const technologyImages =
+    plain.images?.technologyImages instanceof Map
+      ? Object.fromEntries(plain.images.technologyImages)
+      : plain.images?.technologyImages || {};
 
   return {
     contact: {
@@ -136,8 +148,26 @@ function normalizeSettings(doc) {
         ...DEFAULT_SETTINGS.images.leadershipImages,
         ...leadershipImages,
       },
+      technologyImages: {
+        ...DEFAULT_SETTINGS.images.technologyImages,
+        ...technologyImages,
+      },
     },
     customContent: {
+      hiddenBuiltins: {
+        industries: Array.isArray(plain.customContent?.hiddenBuiltins?.industries)
+          ? plain.customContent.hiddenBuiltins.industries
+          : [],
+        technologies: Array.isArray(plain.customContent?.hiddenBuiltins?.technologies)
+          ? plain.customContent.hiddenBuiltins.technologies
+          : [],
+        clients: Array.isArray(plain.customContent?.hiddenBuiltins?.clients)
+          ? plain.customContent.hiddenBuiltins.clients
+          : [],
+        leadership: Array.isArray(plain.customContent?.hiddenBuiltins?.leadership)
+          ? plain.customContent.hiddenBuiltins.leadership
+          : [],
+      },
       industries: Array.isArray(plain.customContent?.industries)
         ? plain.customContent.industries
         : [],
@@ -146,6 +176,9 @@ function normalizeSettings(doc) {
         : [],
       clients: Array.isArray(plain.customContent?.clients)
         ? plain.customContent.clients
+        : [],
+      leadership: Array.isArray(plain.customContent?.leadership)
+        ? plain.customContent.leadership
         : [],
     },
     theme: {
@@ -243,6 +276,10 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
           doc.images?.leadershipImages instanceof Map
             ? Object.fromEntries(doc.images.leadershipImages)
             : doc.images?.leadershipImages || {};
+        const currentTechImages =
+          doc.images?.technologyImages instanceof Map
+            ? Object.fromEntries(doc.images.technologyImages)
+            : doc.images?.technologyImages || {};
         doc.images = {
           ...doc.images.toObject(),
           ...images,
@@ -262,10 +299,28 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
             ...currentLeadershipImages,
             ...(images.leadershipImages || {}),
           },
+          technologyImages: {
+            ...currentTechImages,
+            ...(images.technologyImages || {}),
+          },
         };
       }
       if (customContent) {
         doc.customContent = {
+          hiddenBuiltins: {
+            industries: Array.isArray(customContent.hiddenBuiltins?.industries)
+              ? customContent.hiddenBuiltins.industries
+              : doc.customContent?.hiddenBuiltins?.industries || [],
+            technologies: Array.isArray(customContent.hiddenBuiltins?.technologies)
+              ? customContent.hiddenBuiltins.technologies
+              : doc.customContent?.hiddenBuiltins?.technologies || [],
+            clients: Array.isArray(customContent.hiddenBuiltins?.clients)
+              ? customContent.hiddenBuiltins.clients
+              : doc.customContent?.hiddenBuiltins?.clients || [],
+            leadership: Array.isArray(customContent.hiddenBuiltins?.leadership)
+              ? customContent.hiddenBuiltins.leadership
+              : doc.customContent?.hiddenBuiltins?.leadership || [],
+          },
           industries: Array.isArray(customContent.industries)
             ? customContent.industries
             : doc.customContent?.industries || [],
@@ -275,6 +330,9 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
           clients: Array.isArray(customContent.clients)
             ? customContent.clients
             : doc.customContent?.clients || [],
+          leadership: Array.isArray(customContent.leadership)
+            ? customContent.leadership
+            : doc.customContent?.leadership || [],
         };
       }
       if (customContent) {
@@ -330,10 +388,28 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
           ...memoryStore.siteSettings.images.leadershipImages,
           ...(images.leadershipImages || {}),
         },
+        technologyImages: {
+          ...memoryStore.siteSettings.images.technologyImages,
+          ...(images.technologyImages || {}),
+        },
       };
     }
     if (customContent) {
       memoryStore.siteSettings.customContent = {
+        hiddenBuiltins: {
+          industries: Array.isArray(customContent.hiddenBuiltins?.industries)
+            ? customContent.hiddenBuiltins.industries
+            : memoryStore.siteSettings.customContent.hiddenBuiltins.industries,
+          technologies: Array.isArray(customContent.hiddenBuiltins?.technologies)
+            ? customContent.hiddenBuiltins.technologies
+            : memoryStore.siteSettings.customContent.hiddenBuiltins.technologies,
+          clients: Array.isArray(customContent.hiddenBuiltins?.clients)
+            ? customContent.hiddenBuiltins.clients
+            : memoryStore.siteSettings.customContent.hiddenBuiltins.clients,
+          leadership: Array.isArray(customContent.hiddenBuiltins?.leadership)
+            ? customContent.hiddenBuiltins.leadership
+            : memoryStore.siteSettings.customContent.hiddenBuiltins.leadership,
+        },
         industries: Array.isArray(customContent.industries)
           ? customContent.industries
           : memoryStore.siteSettings.customContent.industries,
@@ -343,6 +419,9 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
         clients: Array.isArray(customContent.clients)
           ? customContent.clients
           : memoryStore.siteSettings.customContent.clients,
+        leadership: Array.isArray(customContent.leadership)
+          ? customContent.leadership
+          : memoryStore.siteSettings.customContent.leadership,
       };
     }
     if (theme) {

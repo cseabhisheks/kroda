@@ -7,7 +7,11 @@ import { useSite } from '../context/SiteContext';
 
 export default function IndustriesPage() {
   const { settings, isAdmin } = useSite();
-  const allIndustries = [...INDUSTRIES, ...(settings.customContent?.industries || [])];
+  const hiddenIds = new Set(settings.customContent?.hiddenBuiltins?.industries || []);
+  const allIndustries = [
+    ...INDUSTRIES.filter((ind) => !hiddenIds.has(ind.id)),
+    ...(settings.customContent?.industries || []),
+  ];
 
   return (
     <div>
@@ -21,7 +25,7 @@ export default function IndustriesPage() {
           {isAdmin && (
             <div className="flex justify-end">
               <Link
-                to="/admin/manage?tab=cards"
+                to="/admin/manage?tab=cards&section=industries"
                 className="inline-flex items-center gap-1.5 bg-[#f7941d] text-[#0b2545] text-[13px] font-medium px-4 py-2 rounded-[4px]"
               >
                 + Add Industry Card

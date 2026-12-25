@@ -43,6 +43,7 @@ export default function App() {
           <Routes>
             <Route path="/admin" element={<AdminDashboardPage />} />
             <Route path="/admin/manage" element={<AdminManagePage />} />
+            <Route path="/manage" element={<AdminManagePage />} />
           {/* 01 - Home */}
           <Route path="/" element={<HomePage />} />
 

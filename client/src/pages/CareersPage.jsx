@@ -100,7 +100,7 @@ export default function CareersPage() {
               <span className="text-[14px] text-[#64748b]">HR Desk: {COMPANY_INFO.careersEmail}</span>
               {isAdmin && (
                 <Link
-                  to="/admin/manage?tab=cards"
+                  to="/admin/manage?tab=cards&section=careers"
                   className="inline-flex items-center gap-1.5 bg-[#f7941d] text-[#0b2545] text-[13px] font-medium px-3.5 py-1.5 rounded-[4px]"
                 >
                   + Add Job Opening

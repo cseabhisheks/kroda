@@ -107,7 +107,8 @@ export default function AdminShell({ title, subtitle, breadcrumbLabel, children 
     );
   }
 
-  const isManagePage = location.pathname.startsWith('/admin/manage');
+  const isManagePage =
+    location.pathname.startsWith('/admin/manage') || location.pathname.startsWith('/manage');
 
   return (
     <div className="bg-white min-h-[82vh]">
@@ -120,31 +121,29 @@ export default function AdminShell({ title, subtitle, breadcrumbLabel, children 
         subtitle={subtitle}
       />
 
-      {/* Top Admin Navigation Bar between Dashboard & Content/Settings */}
+      {/* Top Admin Navigation Bar between Dashboard & Manage */}
       <div className="bg-[#f2f5f9] border-b border-[#cbd5e1]">
         <div className="kroda-container py-3 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/admin"
-              className={`inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium rounded-[4px] border transition-colors ${
-                !isManagePage
-                  ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
-                  : 'bg-white text-[#0b2545] border-[#cbd5e1] hover:border-[#1b75bc]'
-              }`}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium rounded-[4px] border transition-colors ${!isManagePage
+                ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
+                : 'bg-white text-[#0b2545] border-[#cbd5e1] hover:border-[#1b75bc]'
+                }`}
             >
               <LayoutDashboard className="w-4 h-4" />
-              Dashboard &amp; Submissions
+              Dashboard
             </Link>
             <Link
-              to="/admin/manage"
-              className={`inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium rounded-[4px] border transition-colors ${
-                isManagePage
-                  ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
-                  : 'bg-white text-[#0b2545] border-[#cbd5e1] hover:border-[#1b75bc]'
-              }`}
+              to="/admin/manage?tab=submissions"
+              className={`inline-flex items-center gap-2 px-4 py-2 text-[14px] font-medium rounded-[4px] border transition-colors ${isManagePage
+                ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
+                : 'bg-white text-[#0b2545] border-[#cbd5e1] hover:border-[#1b75bc]'
+                }`}
             >
               <SlidersHorizontal className="w-4 h-4" />
-              Images &amp; Contact Settings
+              Manage Content
             </Link>
           </div>
 

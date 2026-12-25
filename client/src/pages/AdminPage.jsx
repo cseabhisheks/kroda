@@ -146,7 +146,7 @@ export default function AdminPage() {
           });
         }
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setRefreshingSubs(false));
   }
 
@@ -156,11 +156,11 @@ export default function AdminPage() {
       fetch(apiUrl('/api/health'))
         .then((res) => res.json())
         .then((data) => setHealthInfo(data))
-        .catch(() => {});
+        .catch(() => { });
       fetch(apiUrl('/api/careers/jobs'))
         .then((res) => res.json())
         .then((data) => setJobsList(data.jobs || []))
-        .catch(() => {});
+        .catch(() => { });
     }
   }, [isAdmin, activeTab, adminToken]);
 
@@ -580,17 +580,15 @@ export default function AdminPage() {
                   setSaveMessage({ type: '', text: '' });
                   setSearchParams({ tab: item.id });
                 }}
-                className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 border-l-2 text-left transition-colors cursor-pointer ${
-                  active
-                    ? 'border-[#f7941d] bg-white text-[#1b75bc]'
-                    : 'border-transparent text-[#0b2545] hover:bg-white/60'
-                }`}
+                className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 border-l-2 text-left transition-colors cursor-pointer ${active
+                  ? 'border-[#f7941d] bg-white text-[#1b75bc]'
+                  : 'border-transparent text-[#0b2545] hover:bg-white/60'
+                  }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <Icon
-                    className={`w-4 h-4 shrink-0 ${
-                      active ? 'text-[#1b75bc]' : 'text-[#0b2545]'
-                    }`}
+                    className={`w-4 h-4 shrink-0 ${active ? 'text-[#1b75bc]' : 'text-[#0b2545]'
+                      }`}
                   />
                   <div className="truncate">
                     <p className="font-heading text-[15px] font-medium truncate">{item.label}</p>
@@ -663,11 +661,10 @@ export default function AdminPage() {
 
           {saveMessage.text && (
             <div
-              className={`flex items-start gap-2.5 p-4 text-[14px] border ${
-                saveMessage.type === 'success'
-                  ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                  : 'bg-red-50 border-red-300 text-red-900'
-              }`}
+              className={`flex items-start gap-2.5 p-4 text-[14px] border ${saveMessage.type === 'success'
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                : 'bg-red-50 border-red-300 text-red-900'
+                }`}
             >
               {saveMessage.type === 'success' ? (
                 <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-600" />
@@ -902,7 +899,7 @@ export default function AdminPage() {
                     onClick={handleAddHeroUrl}
                     className="inline-flex items-center justify-center gap-1.5 bg-[#f8fafc] border border-[#cbd5e1] hover:border-[#1b75bc] text-[#0b2545] font-medium px-4 py-2.5 text-[14px] rounded-[4px] cursor-pointer"
                   >
-                    <Plus className="w-4 h-4" /> Add Slide
+                    <Plus className="w-4 h-4" /> Add Slides
                   </button>
                 </div>
 
@@ -1116,11 +1113,10 @@ export default function AdminPage() {
                       key={card.key}
                       type="button"
                       onClick={() => setSubCategory(active ? 'all' : card.key)}
-                      className={`text-left bg-white border  p-4 shadow-sm transition-all cursor-pointer ${
-                        active
-                          ? 'border-[#1b75bc] ring-2 ring-[#1b75bc]/20'
-                          : 'border-[#cbd5e1] hover:border-[#1b75bc]'
-                      }`}
+                      className={`text-left bg-white border  p-4 shadow-sm transition-all cursor-pointer ${active
+                        ? 'border-[#1b75bc] ring-2 ring-[#1b75bc]/20'
+                        : 'border-[#cbd5e1] hover:border-[#1b75bc]'
+                        }`}
                     >
                       <p className="font-heading text-[26px] font-medium text-[#0b2545]">
                         {card.count}
@@ -1199,11 +1195,10 @@ export default function AdminPage() {
                       key={tab.id}
                       type="button"
                       onClick={() => setSubCategory(tab.id)}
-                      className={`px-3 py-1.5 text-[12px] font-medium rounded-[4px] border cursor-pointer transition-colors ${
-                        subCategory === tab.id
-                          ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
-                          : 'bg-[#f8fafc] text-[#222] border-[#cbd5e1] hover:border-[#1b75bc]'
-                      }`}
+                      className={`px-3 py-1.5 text-[12px] font-medium rounded-[4px] border cursor-pointer transition-colors ${subCategory === tab.id
+                        ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
+                        : 'bg-[#f8fafc] text-[#222] border-[#cbd5e1] hover:border-[#1b75bc]'
+                        }`}
                     >
                       {tab.label}
                     </button>

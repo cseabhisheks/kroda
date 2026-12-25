@@ -9,12 +9,9 @@ import {
   Image as ImageIcon,
   Inbox,
   Layers,
-  RefreshCw,
-  Search,
-  AlertCircle,
 } from 'lucide-react';
 import AdminShell from '../components/AdminShell';
-import { useSite, parseApiResponse } from '../context/SiteContext';
+import { useSite } from '../context/SiteContext';
 import { apiUrl } from '../config/api';
 import {
   SERVICE_DIVISIONS,
@@ -23,19 +20,17 @@ import {
   LEADERSHIP,
 } from '../data/krodaData';
 
-const STATUS_STYLES = {
-  new: 'bg-slate-100 text-slate-800 border-slate-300',
-  pending: 'bg-amber-50 text-amber-800 border-amber-300',
-  working: 'bg-sky-50 text-sky-800 border-sky-300',
-  solved: 'bg-emerald-50 text-emerald-800 border-emerald-300',
-};
-
 export default function AdminDashboardPage() {
   const [searchParams] = useSearchParams();
   const legacyTab = searchParams.get('tab');
 
-  // Preserve compatibility for ?tab=contact or ?tab=images links
-  if (legacyTab === 'contact' || legacyTab === 'images') {
+  // Redirect ?tab=contact|images|cards|submissions to /admin/manage
+  if (
+    legacyTab === 'contact' ||
+    legacyTab === 'images' ||
+    legacyTab === 'cards' ||
+    legacyTab === 'submissions'
+  ) {
     return <Navigate to={`/admin/manage?tab=${legacyTab}`} replace />;
   }
 
@@ -47,39 +42,26 @@ export default function AdminDashboardPage() {
     fraudReports: [],
     grievances: [],
   });
-  const [subCategory, setSubCategory] = useState('all');
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [updatingStatusId, setUpdatingStatusId] = useState('');
   const [healthInfo, setHealthInfo] = useState(null);
   const [jobsList, setJobsList] = useState([]);
-  const [refreshingSubs, setRefreshingSubs] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
-
-  function fetchSubmissions() {
-    if (!isAdmin || !adminToken) return;
-    setRefreshingSubs(true);
-    fetch(apiUrl('/api/admin/submissions'), {
-      headers: { 'x-admin-token': adminToken },
-    })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success) {
-          setSubmissions({
-            enquiries: data.enquiries || [],
-            applications: data.applications || [],
-            fraudReports: data.fraudReports || [],
-            grievances: data.grievances || [],
-          });
-        }
-      })
-      .catch(() => {})
-      .finally(() => setRefreshingSubs(false));
-  }
 
   useEffect(() => {
     if (isAdmin && adminToken) {
-      fetchSubmissions();
+      fetch(apiUrl('/api/admin/submissions'), {
+        headers: { 'x-admin-token': adminToken },
+      })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.success) {
+            setSubmissions({
+              enquiries: data.enquiries || [],
+              applications: data.applications || [],
+              fraudReports: data.fraudReports || [],
+              grievances: data.grievances || [],
+            });
+          }
+        })
+        .catch(() => {});
       fetch(apiUrl('/api/health'))
         .then((res) => res.json())
         .then((data) => setHealthInfo(data))
@@ -111,173 +93,39 @@ export default function AdminDashboardPage() {
   }, [allSubmissionsFlat]);
 
   const totalSubmissionsCount = allSubmissionsFlat.length;
-
-  async function handleStatusChange(type, id, nextStatus) {
-    setUpdatingStatusId(id);
-    setErrorMsg('');
-    try {
-      const res = await fetch(apiUrl(`/api/admin/submissions/${type}/${id}/status`), {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-admin-token': adminToken,
-        },
-        body: JSON.stringify({ status: nextStatus }),
-      });
-      const data = await parseApiResponse(res);
-      if (!res.ok) throw new Error(data.message || 'Failed to update status');
-      setSubmissions((prev) => ({
-        ...prev,
-        [type]: prev[type].map((item) =>
-          item._id === id ? { ...item, status: nextStatus } : item
-        ),
-      }));
-    } catch (err) {
-      setErrorMsg(err.message);
-    } finally {
-      setUpdatingStatusId('');
-    }
-  }
-
-  const submissionSections = [
-    {
-      type: 'enquiries',
-      title: 'Enquiries & Quotes',
-      items: submissions.enquiries,
-      searchable: (it) =>
-        `${it.name} ${it.company} ${it.email} ${it.phone} ${it.serviceDivision} ${it.message}`,
-      renderDetails: (item) => (
-        <>
-          <p className="font-medium text-[15px] text-[#0b2545]">
-            {item.name}{' '}
-            <span className="font-normal text-[#64748b]">({item.company || 'Individual'})</span>
-            <span className="mx-2 text-[#cbd5e1]">•</span>
-            <span className="text-[#1b75bc]">{item.serviceDivision}</span>
-            {item.subService ? ` / ${item.subService}` : ''}
-          </p>
-          <p className="text-[13px] text-[#64748b] mt-0.5">
-            {item.email} • {item.phone}
-            {item.cityOrStates ? ` • ${item.cityOrStates}` : ''}
-            {item.monthlyVolume ? ` • Vol: ${item.monthlyVolume}` : ''}
-          </p>
-          <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-[4px] px-3 py-2">
-            {item.message}
-          </p>
-        </>
-      ),
-    },
-    {
-      type: 'applications',
-      title: 'Career Applications',
-      items: submissions.applications,
-      searchable: (it) => `${it.fullName} ${it.roleApplied} ${it.email} ${it.phone} ${it.city}`,
-      renderDetails: (item) => (
-        <>
-          <p className="font-medium text-[15px] text-[#0b2545]">
-            {item.fullName}
-            <span className="mx-2 text-[#cbd5e1]">•</span>
-            <span className="text-[#1b75bc]">{item.roleApplied}</span>
-          </p>
-          <p className="text-[13px] text-[#64748b] mt-0.5">
-            {item.email} • {item.phone} • {item.city}
-            {item.experienceYears ? ` • Exp: ${item.experienceYears}` : ''}
-          </p>
-          {item.portfolioOrResumeLink && (
-            <p className="text-[13px] text-[#1b75bc] mt-1 break-all">
-              Resume: {item.portfolioOrResumeLink}
-            </p>
-          )}
-          {item.notes && (
-            <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-[4px] px-3 py-2">
-              {item.notes}
-            </p>
-          )}
-        </>
-      ),
-    },
-    {
-      type: 'fraudReports',
-      title: 'Fraud Reports',
-      items: submissions.fraudReports,
-      searchable: (it) =>
-        `${it.reporterName} ${it.cityOrPinCode} ${it.phone} ${it.executiveNameOrId} ${it.description}`,
-      renderDetails: (item) => (
-        <>
-          <p className="font-medium text-[15px] text-[#0b2545]">
-            {item.reporterName}
-            <span className="mx-2 text-[#cbd5e1]">•</span>
-            <span className="text-[#1b75bc]">{item.cityOrPinCode}</span>
-          </p>
-          <p className="text-[13px] text-[#64748b] mt-0.5">
-            {item.phone}
-            {item.email ? ` • ${item.email}` : ''}
-            {item.executiveNameOrId ? ` • Exec: ${item.executiveNameOrId}` : ''}
-            {item.visitDate ? ` • Visit: ${item.visitDate}` : ''}
-          </p>
-          <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-[4px] px-3 py-2">
-            {item.description}
-          </p>
-        </>
-      ),
-    },
-    {
-      type: 'grievances',
-      title: 'Grievances',
-      items: submissions.grievances,
-      searchable: (it) => `${it.name} ${it.category} ${it.email} ${it.phone} ${it.details}`,
-      renderDetails: (item) => (
-        <>
-          <p className="font-medium text-[15px] text-[#0b2545]">
-            {item.name}
-            <span className="mx-2 text-[#cbd5e1]">•</span>
-            <span className="text-[#1b75bc]">{item.category}</span>
-          </p>
-          <p className="text-[13px] text-[#64748b] mt-0.5">
-            {item.email} • {item.phone}
-            {item.referenceNumber ? ` • Ref: ${item.referenceNumber}` : ''}
-          </p>
-          <p className="text-[14px] text-[#222] mt-2 bg-[#f8fafc] border border-[#cbd5e1] rounded-[4px] px-3 py-2">
-            {item.details}
-          </p>
-        </>
-      ),
-    },
-  ];
-
   const heroSlideCount = (settings.images?.heroBannerUrls || []).length;
   const divisionImgCount = Object.values(settings.images?.divisionImages || {}).filter(Boolean).length;
 
   return (
     <AdminShell
       title="Admin Dashboard"
-      subtitle="Monitor live system health, review customer submissions, and view Kroda’s operational directory."
+      subtitle="Monitor live system health, submission counts, and Kroda’s operational directory."
     >
       <div className="kroda-container py-10 flex flex-col gap-10">
-        {errorMsg && (
-          <div className="flex items-start gap-2.5 p-4 text-[14px] bg-red-50 border border-red-300 text-red-900">
-            <AlertCircle className="w-5 h-5 shrink-0 text-red-600" />
-            <span>{errorMsg}</span>
-          </div>
-        )}
-
         {/* Section 1: Live System & Queue Overview */}
         <section className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-heading text-[24px] font-medium text-[#0b2545]">
               System &amp; Queue Overview
             </h2>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/admin/manage?tab=submissions"
+                className="text-[14px] font-medium text-[#1b75bc] hover:underline"
+              >
+                Open Submissions ({totalSubmissionsCount}) →
+              </Link>
               <Link
                 to="/admin/manage?tab=images"
                 className="text-[14px] text-[#1b75bc] hover:underline"
               >
-                Manage Images &amp; Hero Slides →
+                Manage Images →
               </Link>
               <Link
                 to="/admin/manage?tab=contact"
                 className="text-[14px] text-[#1b75bc] hover:underline"
               >
-                Manage Contact Details →
+                Manage Contact →
               </Link>
             </div>
           </div>
@@ -332,192 +180,33 @@ export default function AdminDashboardPage() {
               </p>
             </div>
           </div>
-        </section>
 
-        {/* Section 2: Submissions & Status Management */}
-        <section className="flex flex-col gap-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <Inbox className="w-5 h-5 text-[#1b75bc]" />
-              <h2 className="font-heading text-[24px] font-medium text-[#0b2545]">
-                Customer &amp; Career Submissions ({totalSubmissionsCount})
-              </h2>
+          {/* Quick Submissions Summary Strip */}
+          <div className="bg-[#f2f5f9] border border-[#cbd5e1] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <Inbox className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
+              <div>
+                <p className="font-heading text-[17px] font-medium text-[#0b2545]">
+                  Customer &amp; Career Submissions ({totalSubmissionsCount})
+                </p>
+                <p className="text-[14px] text-[#64748b]">
+                  {submissions.enquiries.length} Enquiries &amp; Quotes •{' '}
+                  {submissions.applications.length} Career Applications •{' '}
+                  {submissions.fraudReports.length} Fraud Reports •{' '}
+                  {submissions.grievances.length} Grievances
+                </p>
+              </div>
             </div>
-            <button
-              type="button"
-              onClick={fetchSubmissions}
-              disabled={refreshingSubs}
-              className="inline-flex items-center gap-1.5 text-[13px] font-medium border border-[#cbd5e1] hover:border-[#1b75bc] bg-white px-3.5 py-2 rounded-[4px] cursor-pointer"
+            <Link
+              to="/admin/manage?tab=submissions"
+              className="bg-[var(--kroda-blue)] hover:opacity-95 text-white px-5 py-2.5 rounded-[4px] text-[14px] font-medium w-fit shrink-0"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${refreshingSubs ? 'animate-spin' : ''}`} />
-              {refreshingSubs ? 'Refreshing...' : 'Refresh Submissions'}
-            </button>
+              Manage Submissions →
+            </Link>
           </div>
-
-          {/* KPI Summary Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {[
-              { key: 'enquiries', label: 'Enquiries & Quotes', count: submissions.enquiries.length },
-              { key: 'applications', label: 'Career Applications', count: submissions.applications.length },
-              { key: 'fraudReports', label: 'Fraud Reports', count: submissions.fraudReports.length },
-              { key: 'grievances', label: 'Grievances', count: submissions.grievances.length },
-            ].map((card) => {
-              const active = subCategory === card.key;
-              return (
-                <button
-                  key={card.key}
-                  type="button"
-                  onClick={() => setSubCategory(active ? 'all' : card.key)}
-                  className={`text-left bg-white border p-4 transition-colors cursor-pointer ${
-                    active ? 'border-[#1b75bc] bg-[#f2f5f9]' : 'border-[#cbd5e1] hover:border-[#1b75bc]'
-                  }`}
-                >
-                  <p className="font-heading text-[24px] font-medium text-[#0b2545]">{card.count}</p>
-                  <p className="text-[14px] text-[#64748b] mt-0.5">{card.label}</p>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Search & Filter Toolbar */}
-          <div className="bg-[#f2f5f9] border border-[#cbd5e1] p-4 flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-2 text-[12px] border-b border-[#cbd5e1] pb-3">
-              <span className="font-medium text-[#0b2545]">Queue Breakdown:</span>
-              <span className="px-2.5 py-0.5 border bg-slate-100 text-slate-800 border-slate-300">
-                New: {statusCounts.new}
-              </span>
-              <span className="px-2.5 py-0.5 border bg-amber-50 text-amber-800 border-amber-300">
-                Pending: {statusCounts.pending}
-              </span>
-              <span className="px-2.5 py-0.5 border bg-sky-50 text-sky-800 border-sky-300">
-                Working: {statusCounts.working}
-              </span>
-              <span className="px-2.5 py-0.5 border bg-emerald-50 text-emerald-800 border-emerald-300">
-                Solved: {statusCounts.solved}
-              </span>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3">
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#64748b] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by name, email, phone, company, or message..."
-                  className="w-full border border-[#cbd5e1] bg-white rounded-[4px] pl-10 pr-3.5 py-2 text-[14px]"
-                />
-              </div>
-              <div className="flex items-center gap-2 shrink-0">
-                <span className="text-[13px] font-medium text-[#0b2545]">Status:</span>
-                <select
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  className="border border-[#cbd5e1] bg-white rounded-[4px] px-3 py-2 text-[13px]"
-                >
-                  <option value="all">All Statuses</option>
-                  <option value="new">New</option>
-                  <option value="pending">Pending</option>
-                  <option value="working">Working</option>
-                  <option value="solved">Solved</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2 pt-1">
-              {[
-                { id: 'all', label: 'All Types' },
-                { id: 'enquiries', label: 'Enquiries & Quotes' },
-                { id: 'applications', label: 'Career Applications' },
-                { id: 'fraudReports', label: 'Fraud Reports' },
-                { id: 'grievances', label: 'Grievances' },
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setSubCategory(tab.id)}
-                  className={`px-3 py-1.5 text-[13px] font-medium rounded-[4px] border cursor-pointer transition-colors ${
-                    subCategory === tab.id
-                      ? 'bg-[var(--kroda-navy)] text-white border-[var(--kroda-navy)]'
-                      : 'bg-white text-[#222] border-[#cbd5e1] hover:border-[#1b75bc]'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Submission Lists */}
-          {submissionSections
-            .filter((section) => subCategory === 'all' || subCategory === section.type)
-            .map((section) => {
-              const q = searchQuery.trim().toLowerCase();
-              const filteredItems = section.items.filter((it) => {
-                const matchesStatus =
-                  statusFilter === 'all' || (it.status || 'new') === statusFilter;
-                const matchesSearch =
-                  !q || section.searchable(it).toLowerCase().includes(q);
-                return matchesStatus && matchesSearch;
-              });
-              return (
-                <div key={section.type} className="bg-white border border-[#cbd5e1] p-5">
-                  <div className="flex items-center justify-between border-b border-[#cbd5e1] pb-3 mb-3">
-                    <h3 className="font-heading text-[18px] font-medium text-[#0b2545]">
-                      {section.title}
-                    </h3>
-                    <span className="text-[12px] font-medium bg-[#f2f5f9] border border-[#cbd5e1] text-[#0b2545] px-2.5 py-0.5">
-                      {filteredItems.length}
-                    </span>
-                  </div>
-
-                  {filteredItems.length === 0 ? (
-                    <p className="text-[14px] text-[#64748b] py-3">
-                      No records matching this filter.
-                    </p>
-                  ) : (
-                    <div className="divide-y divide-[#cbd5e1]">
-                      {filteredItems.map((item) => {
-                        const st = item.status || 'new';
-                        const badgeClasses = STATUS_STYLES[st] || STATUS_STYLES.new;
-                        return (
-                          <div
-                            key={item._id}
-                            className="py-4 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
-                          >
-                            <div className="flex-1">{section.renderDetails(item)}</div>
-                            <div className="flex items-center gap-2 shrink-0">
-                              <span
-                                className={`text-[11px] font-medium uppercase tracking-wider px-2.5 py-1 border ${badgeClasses}`}
-                              >
-                                {st}
-                              </span>
-                              <select
-                                value={st}
-                                disabled={updatingStatusId === item._id}
-                                onChange={(e) =>
-                                  handleStatusChange(section.type, item._id, e.target.value)
-                                }
-                                aria-label={`Change status for ${item._id}`}
-                                className="border border-[#cbd5e1] bg-white px-2.5 py-1.5 text-[13px] rounded-[4px] cursor-pointer"
-                              >
-                                <option value="new">New</option>
-                                <option value="pending">Pending</option>
-                                <option value="working">Working</option>
-                                <option value="solved">Solved</option>
-                              </select>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
         </section>
 
-        {/* Section 3: Operations & Directory */}
+        {/* Section 2: Operations & Directory */}
         <section className="flex flex-col gap-6 border-t border-[#cbd5e1] pt-8">
           <div className="bg-white border border-[#cbd5e1] p-6 flex flex-col gap-4">
             <div className="flex items-center gap-2.5 border-b border-[#cbd5e1] pb-3">
@@ -586,8 +275,8 @@ export default function AdminDashboardPage() {
                   Active Career Openings ({jobsList.length})
                 </h2>
               </div>
-              <Link to="/careers" className="text-[13px] text-[#1b75bc] hover:underline">
-                View Careers Page →
+              <Link to="/admin/manage?tab=cards" className="text-[13px] text-[#1b75bc] hover:underline">
+                Manage Job Openings →
               </Link>
             </div>
             <div className="divide-y divide-[#cbd5e1]">

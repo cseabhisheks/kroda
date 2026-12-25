@@ -30,6 +30,7 @@ import {
   SERVICE_DIVISIONS,
   INDUSTRIES,
   CLIENTS,
+  BUILTIN_TECHNOLOGIES,
 } from '../data/krodaData';
 import { useSite } from '../context/SiteContext';
 
@@ -319,7 +320,12 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
-            {[...INDUSTRIES, ...(settings.customContent?.industries || [])].map((ind) => {
+            {[
+              ...INDUSTRIES.filter(
+                (ind) => !(settings.customContent?.hiddenBuiltins?.industries || []).includes(ind.id)
+              ),
+              ...(settings.customContent?.industries || []),
+            ].map((ind) => {
               const indIcons = {
                 'financial-services': Landmark,
                 healthcare: HeartPulse,
@@ -359,27 +365,18 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <Link
-              to="/technology/verification-platform"
-              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors kroda-card-lift"
-            >
-              <ShieldCheck className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
-              <span className="text-[16px] text-[#222]">In-house apps with anti-fraud features</span>
-            </Link>
-            <Link
-              to="/technology"
-              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors kroda-card-lift"
-            >
-              <Globe className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
-              <span className="text-[16px] text-[#222]">In-house portals with client visibility</span>
-            </Link>
-            <Link
-              to="/technology"
-              className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors kroda-card-lift"
-            >
-              <Cpu className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
-              <span className="text-[16px] text-[#222]">Customizable CRM development</span>
-            </Link>
+            {BUILTIN_TECHNOLOGIES.filter(
+              (t) => !(settings.customContent?.hiddenBuiltins?.technologies || []).includes(t.id)
+            ).map((tech) => (
+              <Link
+                key={tech.id}
+                to={tech.linkTo}
+                className="bg-white border border-[#cbd5e1] hover:border-[#1b75bc] p-5 flex items-start gap-3 transition-colors kroda-card-lift"
+              >
+                <ShieldCheck className="w-5 h-5 text-[#1b75bc] shrink-0 mt-0.5" />
+                <span className="text-[16px] text-[#222]">{tech.homeLabel}</span>
+              </Link>
+            ))}
             {(settings.customContent?.technologies || []).map((tech) => (
               <Link
                 key={tech.id || tech.title}
@@ -406,7 +403,14 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {[...CLIENTS, ...(settings.customContent?.clients || [])].slice(0, 12).map((client) => (
+            {[
+              ...CLIENTS.filter(
+                (c) => !(settings.customContent?.hiddenBuiltins?.clients || []).includes(c.name)
+              ),
+              ...(settings.customContent?.clients || []),
+            ]
+              .slice(0, 12)
+              .map((client) => (
               <div key={client.id || client.name} className="bg-white border border-[#cbd5e1] p-4 flex flex-col gap-2.5 kroda-card-lift">
                 <CardIcon
                   icon={Briefcase}

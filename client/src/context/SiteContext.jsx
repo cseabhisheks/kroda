@@ -23,11 +23,19 @@ const DEFAULT_SETTINGS = {
     industryImages: {},
     clientImages: {},
     leadershipImages: {},
+    technologyImages: {},
   },
   customContent: {
+    hiddenBuiltins: {
+      industries: [],
+      technologies: [],
+      clients: [],
+      leadership: [],
+    },
     industries: [],
     technologies: [],
     clients: [],
+    leadership: [],
   },
   theme: {
     navy: '#0b2545',

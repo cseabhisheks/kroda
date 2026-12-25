@@ -46,8 +46,31 @@ const siteSettingsSchema = new mongoose.Schema(
         of: String,
         default: {},
       },
+      technologyImages: {
+        type: Map,
+        of: String,
+        default: {},
+      },
     },
     customContent: {
+      hiddenBuiltins: {
+        industries: { type: [String], default: [] },
+        technologies: { type: [String], default: [] },
+        clients: { type: [String], default: [] },
+        leadership: { type: [String], default: [] },
+      },
+      leadership: {
+        type: [
+          {
+            id: String,
+            name: String,
+            role: String,
+            focus: String,
+            imageUrl: String,
+          },
+        ],
+        default: [],
+      },
       industries: {
         type: [
           {
