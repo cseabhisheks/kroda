@@ -95,6 +95,7 @@ export function SiteProvider({ children }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [adminToken, setAdminToken] = useState(() => localStorage.getItem('kroda_admin_token') || '');
   const [isAdmin, setIsAdmin] = useState(false);
+  const [backendHealth, setBackendHealth] = useState({ status: 'checking', database: '' });
   const [userColorOverride, setUserColorOverride] = useState(
     () => localStorage.getItem('kroda_color_mode') || ''
   );
@@ -132,7 +133,24 @@ export function SiteProvider({ children }) {
     }
   }
 
+  async function checkBackendHealth() {
+    try {
+      const res = await fetch(apiUrl('/api/health'));
+      const data = await parseApiResponse(res);
+      if (res.ok && data?.status === 'ok') {
+        setBackendHealth({ status: 'live', database: data.database || '' });
+        return true;
+      }
+      setBackendHealth({ status: 'offline', database: '' });
+      return false;
+    } catch {
+      setBackendHealth({ status: 'offline', database: '' });
+      return false;
+    }
+  }
+
   useEffect(() => {
+    checkBackendHealth();
     fetchSettings();
   }, []);
 
@@ -242,6 +260,8 @@ export function SiteProvider({ children }) {
         isAdmin,
         isDark,
         adminToken,
+        backendHealth,
+        checkBackendHealth,
         toggleDarkMode,
         clearUserColorOverride,
         loginAdmin,
