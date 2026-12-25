@@ -109,6 +109,10 @@ const siteSettingsSchema = new mongoose.Schema(
         ],
         default: [],
       },
+      industryServices: {
+        type: mongoose.Schema.Types.Mixed,
+        default: {},
+      },
     },
     theme: {
       navy: { type: String, default: '#0b2545' },

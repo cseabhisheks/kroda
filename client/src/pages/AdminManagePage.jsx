@@ -95,7 +95,9 @@ export default function AdminManagePage() {
     technologies: [],
     clients: [],
     leadership: [],
+    industryServices: {},
   });
+  const [newIndustryServices, setNewIndustryServices] = useState({});
   const [newLeadership, setNewLeadership] = useState({
     name: '',
     role: '',
@@ -195,6 +197,10 @@ export default function AdminManagePage() {
       leadership: Array.isArray(settings.customContent?.leadership)
         ? settings.customContent.leadership
         : [],
+      industryServices:
+        settings.customContent?.industryServices && typeof settings.customContent.industryServices === 'object'
+          ? settings.customContent.industryServices
+          : {},
     });
   }, [settings]);
 
@@ -446,6 +452,97 @@ export default function AdminManagePage() {
     };
     await saveCustomSection(next, 'New Industry card added.');
     setNewIndustry({ title: '', summary: '', needs: '', imageUrl: '' });
+  }
+
+  function getIndustryServicesList(ind) {
+    const customList = customContent.industryServices?.[ind.id];
+    if (Array.isArray(customList)) return customList;
+    return (ind.relevantDivisions || []).map((divName) => ({
+      id: divName,
+      title: divName,
+      imageUrl: '',
+    }));
+  }
+
+  async function handleAddIndustryService(ind) {
+    const draft = newIndustryServices[ind.id] || { title: '', imageUrl: '' };
+    if (!draft.title.trim()) return;
+    const currentList = getIndustryServicesList(ind);
+    const nextList = [
+      ...currentList,
+      {
+        id: `svc-${Date.now()}`,
+        title: draft.title.trim(),
+        imageUrl: (draft.imageUrl || '').trim(),
+      },
+    ];
+    const next = {
+      ...customContent,
+      industryServices: {
+        ...(customContent.industryServices || {}),
+        [ind.id]: nextList,
+      },
+    };
+    await saveCustomSection(next, `Service added to ${ind.title}.`);
+    setNewIndustryServices((prev) => ({ ...prev, [ind.id]: { title: '', imageUrl: '' } }));
+  }
+
+  async function handleRemoveIndustryService(ind, serviceId) {
+    const currentList = getIndustryServicesList(ind);
+    const nextList = currentList.filter((s) => (s.id || s.title) !== serviceId);
+    const next = {
+      ...customContent,
+      industryServices: {
+        ...(customContent.industryServices || {}),
+        [ind.id]: nextList,
+      },
+    };
+    await saveCustomSection(next, `Service removed from ${ind.title}.`);
+  }
+
+  async function handleIndustryServiceImageChange(ind, serviceId, fileOrEmpty) {
+    setSaveMessage({ type: '', text: '' });
+    try {
+      let nextUrl = '';
+      if (fileOrEmpty && typeof fileOrEmpty !== 'string') {
+        setUploadingKey(`ind-svc-${ind.id}-${serviceId}`);
+        nextUrl = await uploadImageFile(fileOrEmpty);
+      }
+      const currentList = getIndustryServicesList(ind);
+      const nextList = currentList.map((s) =>
+        (s.id || s.title) === serviceId ? { ...s, imageUrl: nextUrl } : s
+      );
+      const next = {
+        ...customContent,
+        industryServices: {
+          ...(customContent.industryServices || {}),
+          [ind.id]: nextList,
+        },
+      };
+      await saveCustomSection(next, nextUrl ? 'Service image updated.' : 'Service image removed.');
+    } catch (err) {
+      setSaveMessage({ type: 'error', text: err.message });
+    } finally {
+      setUploadingKey('');
+    }
+  }
+
+  async function handleNewIndustryServiceImageUpload(indId, file) {
+    if (!file) return;
+    setUploadingKey(`new-ind-svc-${indId}`);
+    setSaveMessage({ type: '', text: '' });
+    try {
+      const url = await uploadImageFile(file);
+      setNewIndustryServices((prev) => ({
+        ...prev,
+        [indId]: { ...(prev[indId] || { title: '', imageUrl: '' }), imageUrl: url },
+      }));
+      setSaveMessage({ type: 'success', text: 'Service image uploaded.' });
+    } catch (err) {
+      setSaveMessage({ type: 'error', text: err.message });
+    } finally {
+      setUploadingKey('');
+    }
   }
 
   async function handleAddTech(e) {
@@ -1584,55 +1681,180 @@ export default function AdminManagePage() {
                         isBuiltin: false,
                         img: i.imageUrl || '',
                       })),
-                    ].map((ind) => (
-                      <div key={ind.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div className="flex items-center gap-3">
-                          {ind.img && (
-                            <img
-                              src={ind.img}
-                              alt={ind.title}
-                              className="w-10 h-10 object-cover border border-[#cbd5e1] shrink-0"
-                            />
-                          )}
-                          <div>
-                            <p className="font-medium text-[14px] text-[#0b2545]">{ind.title}</p>
-                            <p className="text-[12px] text-[#64748b]">{ind.summary}</p>
+                    ].map((ind) => {
+                      const servicesList = getIndustryServicesList(ind);
+                      const svcDraft = newIndustryServices[ind.id] || { title: '', imageUrl: '' };
+                      return (
+                      <div key={ind.id} className="py-4 flex flex-col gap-3">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            {ind.img && (
+                              <img
+                                src={ind.img}
+                                alt={ind.title}
+                                className="w-10 h-10 object-cover border border-[#cbd5e1] shrink-0"
+                              />
+                            )}
+                            <div>
+                              <p className="font-medium text-[14px] text-[#0b2545]">{ind.title}</p>
+                              <p className="text-[12px] text-[#64748b]">{ind.summary}</p>
+                            </div>
                           </div>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-2 shrink-0">
-                          <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2.5 py-1 rounded-[4px] cursor-pointer">
-                            <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
-                            <span>
-                              {uploadingKey === `card-industries-${ind.id}` ? 'Uploading...' : 'Image'}
-                            </span>
-                            <input
-                              type="file"
-                              accept="image/*"
-                              className="hidden"
-                              onChange={(e) =>
-                                handleCardImageChange('industries', ind.id, ind.isBuiltin, e.target.files?.[0])
-                              }
-                            />
-                          </label>
-                          {ind.img && (
+                          <div className="flex flex-wrap items-center gap-2 shrink-0">
+                            <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2.5 py-1 rounded-[4px] cursor-pointer">
+                              <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
+                              <span>
+                                {uploadingKey === `card-industries-${ind.id}` ? 'Uploading...' : 'Image'}
+                              </span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) =>
+                                  handleCardImageChange('industries', ind.id, ind.isBuiltin, e.target.files?.[0])
+                                }
+                              />
+                            </label>
+                            {ind.img && (
+                              <button
+                                type="button"
+                                onClick={() => handleCardImageChange('industries', ind.id, ind.isBuiltin, '')}
+                                className="text-[12px] border border-red-300 text-red-700 px-2.5 py-1 rounded-[4px] cursor-pointer"
+                              >
+                                Remove Image
+                              </button>
+                            )}
                             <button
                               type="button"
-                              onClick={() => handleCardImageChange('industries', ind.id, ind.isBuiltin, '')}
-                              className="text-[12px] border border-red-300 text-red-700 px-2.5 py-1 rounded-[4px] cursor-pointer"
+                              onClick={() => handleDeleteIndustry(ind.id, ind.isBuiltin)}
+                              className="text-[12px] text-red-600 hover:underline inline-flex items-center gap-1 px-2 py-1 cursor-pointer"
                             >
-                              Remove Image
+                              <Trash2 className="w-3.5 h-3.5" /> Delete Card
                             </button>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => handleDeleteIndustry(ind.id, ind.isBuiltin)}
-                            className="text-[12px] text-red-600 hover:underline inline-flex items-center gap-1 px-2 py-1 cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" /> Delete Card
-                          </button>
+                          </div>
+                        </div>
+
+                        {/* Services inside this Industry */}
+                        <div className="bg-[#f2f5f9] border border-[#cbd5e1] p-3 flex flex-col gap-2.5">
+                          <p className="text-[12px] font-medium text-[#0b2545]">
+                            Services inside {ind.title} ({servicesList.length})
+                          </p>
+                          <div className="flex flex-col gap-2">
+                            {servicesList.map((svc) => {
+                              const svcKey = svc.id || svc.title;
+                              return (
+                                <div
+                                  key={svcKey}
+                                  className="bg-white border border-[#cbd5e1] px-3 py-2 flex flex-wrap items-center justify-between gap-2"
+                                >
+                                  <div className="flex items-center gap-2.5 min-w-0">
+                                    {svc.imageUrl && (
+                                      <img
+                                        src={svc.imageUrl}
+                                        alt={svc.title}
+                                        className="w-7 h-7 object-contain border border-[#cbd5e1] bg-white shrink-0"
+                                      />
+                                    )}
+                                    <span className="text-[13px] text-[#0b2545] font-medium truncate">
+                                      {svc.title}
+                                    </span>
+                                  </div>
+                                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                                    <label className="inline-flex items-center gap-1 text-[11px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-[#f2f5f9] px-2 py-1 rounded-[4px] cursor-pointer">
+                                      <Upload className="w-3 h-3 text-[#1b75bc]" />
+                                      <span>
+                                        {uploadingKey === `ind-svc-${ind.id}-${svcKey}`
+                                          ? 'Uploading...'
+                                          : 'Image'}
+                                      </span>
+                                      <input
+                                        type="file"
+                                        accept="image/*"
+                                        className="hidden"
+                                        onChange={(e) =>
+                                          handleIndustryServiceImageChange(ind, svcKey, e.target.files?.[0])
+                                        }
+                                      />
+                                    </label>
+                                    {svc.imageUrl && (
+                                      <button
+                                        type="button"
+                                        onClick={() => handleIndustryServiceImageChange(ind, svcKey, '')}
+                                        className="text-[11px] border border-red-300 text-red-700 px-2 py-1 rounded-[4px] cursor-pointer"
+                                      >
+                                        Remove Image
+                                      </button>
+                                    )}
+                                    <button
+                                      type="button"
+                                      onClick={() => handleRemoveIndustryService(ind, svcKey)}
+                                      className="text-[11px] text-red-600 hover:underline inline-flex items-center gap-1 px-1.5 py-1 cursor-pointer"
+                                    >
+                                      <Trash2 className="w-3 h-3" /> Remove
+                                    </button>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                          <div className="flex flex-wrap items-center gap-2 pt-1">
+                            <input
+                              type="text"
+                              value={svcDraft.title}
+                              onChange={(e) =>
+                                setNewIndustryServices((prev) => ({
+                                  ...prev,
+                                  [ind.id]: { ...svcDraft, title: e.target.value },
+                                }))
+                              }
+                              placeholder={`Add service to ${ind.title}...`}
+                              className="flex-1 min-w-[160px] bg-white border border-[#cbd5e1] rounded-[4px] px-3 py-1.5 text-[13px]"
+                            />
+                            <label className="inline-flex items-center gap-1 text-[12px] border border-[#cbd5e1] hover:border-[#1b75bc] bg-white px-2.5 py-1.5 rounded-[4px] cursor-pointer">
+                              <Upload className="w-3.5 h-3.5 text-[#1b75bc]" />
+                              <span>
+                                {uploadingKey === `new-ind-svc-${ind.id}`
+                                  ? 'Uploading...'
+                                  : svcDraft.imageUrl
+                                    ? 'Image Ready'
+                                    : 'Upload Image'}
+                              </span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) =>
+                                  handleNewIndustryServiceImageUpload(ind.id, e.target.files?.[0])
+                                }
+                              />
+                            </label>
+                            {svcDraft.imageUrl && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setNewIndustryServices((prev) => ({
+                                    ...prev,
+                                    [ind.id]: { ...svcDraft, imageUrl: '' },
+                                  }))
+                                }
+                                className="text-[12px] border border-red-300 text-red-700 bg-white px-2 py-1.5 rounded-[4px] cursor-pointer"
+                              >
+                                Clear
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              disabled={saving || !svcDraft.title.trim()}
+                              onClick={() => handleAddIndustryService(ind)}
+                              className="inline-flex items-center gap-1 bg-[var(--kroda-blue)] disabled:opacity-50 text-white px-3 py-1.5 rounded-[4px] text-[12px] cursor-pointer"
+                            >
+                              <Plus className="w-3.5 h-3.5" /> Add Service
+                            </button>
+                          </div>
                         </div>
                       </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 </form>
               )}

@@ -15,7 +15,53 @@ const defaultJobs = require('../data/seedJobs');
 
 const router = express.Router();
 
-const activeAdminSessions = new Map();
+const revokedAdminTokens = new Set();
+
+function getAdminSessionKey() {
+  const baseSecret = env.admin.sessionSecret || `kroda-admin:${env.admin.password}`;
+  return crypto.createHash('sha256').update(baseSecret).digest();
+}
+
+function createAdminToken(ttlMs) {
+  const payload = {
+    role: 'admin',
+    iat: Date.now(),
+    exp: Date.now() + ttlMs,
+    nonce: crypto.randomBytes(12).toString('hex'),
+  };
+  const payloadB64 = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const sigB64 = crypto
+    .createHmac('sha256', getAdminSessionKey())
+    .update(payloadB64)
+    .digest('base64url');
+  return `${payloadB64}.${sigB64}`;
+}
+
+function verifyAdminToken(token) {
+  if (!isAdminAuthConfigured() || typeof token !== 'string' || !token.includes('.')) {
+    return false;
+  }
+  if (revokedAdminTokens.has(token)) {
+    return false;
+  }
+  const [payloadB64, sigB64] = token.split('.');
+  if (!payloadB64 || !sigB64) return false;
+  const expectedSigB64 = crypto
+    .createHmac('sha256', getAdminSessionKey())
+    .update(payloadB64)
+    .digest('base64url');
+  const expectedBuf = Buffer.from(expectedSigB64);
+  const actualBuf = Buffer.from(sigB64);
+  if (expectedBuf.length !== actualBuf.length || !crypto.timingSafeEqual(expectedBuf, actualBuf)) {
+    return false;
+  }
+  try {
+    const payload = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8'));
+    return payload?.role === 'admin' && typeof payload.exp === 'number' && payload.exp > Date.now();
+  } catch {
+    return false;
+  }
+}
 
 function verifyAdminPassword(candidate) {
   if (!isAdminAuthConfigured() || typeof candidate !== 'string' || !candidate) {
@@ -61,6 +107,7 @@ const DEFAULT_SETTINGS = {
     technologies: [],
     clients: [],
     leadership: [],
+    industryServices: {},
   },
   theme: {
     navy: '#0b2545',
@@ -88,9 +135,7 @@ function isDbConnected() {
 
 function requireAdmin(req, res, next) {
   const token = req.headers['x-admin-token'];
-  const session = token ? activeAdminSessions.get(token) : null;
-  if (!session || session.expiresAt <= Date.now()) {
-    if (token) activeAdminSessions.delete(token);
+  if (!verifyAdminToken(token)) {
     return res.status(401).json({ success: false, message: 'Admin authentication required.' });
   }
   return next();
@@ -180,6 +225,10 @@ function normalizeSettings(doc) {
       leadership: Array.isArray(plain.customContent?.leadership)
         ? plain.customContent.leadership
         : [],
+      industryServices:
+        plain.customContent?.industryServices && typeof plain.customContent.industryServices === 'object'
+          ? plain.customContent.industryServices
+          : {},
     },
     theme: {
       ...DEFAULT_SETTINGS.theme,
@@ -209,15 +258,14 @@ router.post('/admin/login', (req, res) => {
   if (!verifyAdminPassword(password)) {
     return res.status(401).json({ success: false, message: 'Invalid admin password.' });
   }
-  const token = crypto.randomBytes(32).toString('hex');
   const ttlMs = env.admin.sessionTtlHours * 60 * 60 * 1000;
-  activeAdminSessions.set(token, { expiresAt: Date.now() + ttlMs });
+  const token = createAdminToken(ttlMs);
   return res.json({ success: true, token, message: 'Admin authenticated.' });
 });
 
 router.post('/admin/logout', (req, res) => {
   const token = req.headers['x-admin-token'];
-  if (token) activeAdminSessions.delete(token);
+  if (token) revokedAdminTokens.add(token);
   return res.json({ success: true });
 });
 
@@ -333,6 +381,10 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
           leadership: Array.isArray(customContent.leadership)
             ? customContent.leadership
             : doc.customContent?.leadership || [],
+          industryServices:
+            customContent.industryServices && typeof customContent.industryServices === 'object'
+              ? customContent.industryServices
+              : doc.customContent?.industryServices || {},
         };
       }
       if (customContent) {
@@ -422,6 +474,10 @@ router.put('/site-settings', requireAdmin, async (req, res) => {
         leadership: Array.isArray(customContent.leadership)
           ? customContent.leadership
           : memoryStore.siteSettings.customContent.leadership,
+        industryServices:
+          customContent.industryServices && typeof customContent.industryServices === 'object'
+            ? customContent.industryServices
+            : memoryStore.siteSettings.customContent.industryServices || {},
       };
     }
     if (theme) {

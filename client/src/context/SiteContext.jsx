@@ -36,6 +36,7 @@ const DEFAULT_SETTINGS = {
     technologies: [],
     clients: [],
     leadership: [],
+    industryServices: {},
   },
   theme: {
     navy: '#0b2545',

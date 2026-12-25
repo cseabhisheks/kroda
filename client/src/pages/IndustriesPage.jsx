@@ -89,15 +89,29 @@ export default function IndustriesPage() {
                     <strong>Typical Needs:</strong> {ind.needs}
                   </p>
                   <div className="flex flex-wrap gap-2 pt-1">
-                    {(ind.relevantDivisions || []).map((divName) => {
-                      const match = SERVICE_DIVISIONS.find((d) => d.title === divName);
+                    {(Array.isArray(settings.customContent?.industryServices?.[ind.id])
+                      ? settings.customContent.industryServices[ind.id]
+                      : (ind.relevantDivisions || []).map((divName) => ({
+                          id: divName,
+                          title: divName,
+                          imageUrl: '',
+                        }))
+                    ).map((svc) => {
+                      const match = SERVICE_DIVISIONS.find((d) => d.title === svc.title);
                       return (
                         <Link
-                          key={divName}
-                          to={match ? `/services/${match.slug}` : '/our-services'}
-                          className="text-[13px] bg-white border border-[#cbd5e1] hover:border-[#1b75bc] text-[#0b2545] px-3 py-1.5"
+                          key={svc.id || svc.title}
+                          to={svc.linkTo || (match ? `/services/${match.slug}` : '/our-services')}
+                          className="inline-flex items-center gap-2 text-[13px] bg-white border border-[#cbd5e1] hover:border-[#1b75bc] text-[#0b2545] px-3 py-1.5"
                         >
-                          {divName} →
+                          {svc.imageUrl && (
+                            <img
+                              src={svc.imageUrl}
+                              alt={svc.title}
+                              className="w-5 h-5 object-contain rounded-[2px] border border-[#cbd5e1] bg-white shrink-0"
+                            />
+                          )}
+                          <span>{svc.title} →</span>
                         </Link>
                       );
                     })}

@@ -15,6 +15,7 @@ const env = {
     .filter(Boolean),
   admin: {
     password: (process.env.ADMIN_PASSWORD || '').trim(),
+    sessionSecret: (process.env.ADMIN_SESSION_SECRET || '').trim(),
     sessionTtlHours: parsePositiveInt(process.env.ADMIN_SESSION_TTL_HOURS, 12),
   },
 };
